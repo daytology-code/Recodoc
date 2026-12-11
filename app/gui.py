@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
 )
 
 from domain.updater import APP_VERSION, ReleaseInfo
-from system.config import AppConfig, load_config
+from system.config import AppConfig, load_config, save_config
 from system.logger import mask_sensitive
 from system.power_manager import PowerManager, shutdown_countdown
 from system.startup import is_startup_registered, register_startup, remove_startup
@@ -677,33 +677,33 @@ class RecordMedWindow(QMainWindow):
         rp_layout.addLayout(self._make_toggle_row("오늘 마지막 세션 (완료 후 PC 종료)", False, "chk_last", None))
         rp_layout.addLayout(self._make_toggle_row("Windows 시작 시 자동 실행", self._safe_check_startup(), "chk_startup", self.toggle_startup))
 
-        pro_row = QFrame()
-        pro_row.setObjectName("ScheduleRow")
-        pro_row.setToolTip(
-            "AI 자동 요약(SOAP)은 추후 유료 API(Pro) 플랜으로 오픈될 예정입니다.\n"
-            "현재는 로컬 자동 녹음 · 고속 전사 · 빈공간 타임스탬프 모드로 동작합니다."
+        ai_row = QFrame()
+        ai_row.setObjectName("ScheduleRow")
+        ai_row.setToolTip(
+            "100% 로컬 Ollama LLM으로 의사/환자 화자 구분 및 SOAP 요약을 무료로 생성합니다.\n"
+            "좌측 'AI 요약 · 모델' 탭에서 PC 사양에 맞는 모델을 선택해 다운로드할 수 있습니다."
         )
-        pro_layout = QHBoxLayout(pro_row)
-        pro_layout.setContentsMargins(12, 7, 10, 7)
-        pro_layout.setSpacing(6)
-        lock_ic = QLabel()
-        lock_ic.setPixmap(make_pixmap("lock", color=TOKENS["primary"], size=13))
-        pro_layout.addWidget(lock_ic)
-        pro_lbl = QLabel("AI 자동 요약")
-        pro_lbl.setStyleSheet(f"color: {TOKENS['text_secondary']}; font-weight: 600; font-size: 12px;")
-        pro_layout.addWidget(pro_lbl)
-        pro_tag = QLabel("PRO · 예정")
-        pro_tag.setStyleSheet(
+        ai_layout = QHBoxLayout(ai_row)
+        ai_layout.setContentsMargins(12, 7, 10, 7)
+        ai_layout.setSpacing(6)
+        ai_ic = QLabel()
+        ai_ic.setPixmap(make_pixmap("cpu", color=TOKENS["primary"], size=13))
+        ai_layout.addWidget(ai_ic)
+        ai_lbl = QLabel("로컬 AI 요약 (화자·SOAP)")
+        ai_lbl.setStyleSheet(f"color: {TOKENS['text_primary']}; font-weight: 600; font-size: 12px;")
+        ai_layout.addWidget(ai_lbl)
+        ai_tag = QLabel("무료 · 로컬")
+        ai_tag.setStyleSheet(
             f"color: {TOKENS['primary']}; background: rgba(100, 127, 168, 0.16); "
             "border: 1px solid rgba(100, 127, 168, 0.32); border-radius: 6px; "
             "padding: 1px 6px; font-size: 10px; font-weight: 700;"
         )
-        pro_layout.addWidget(pro_tag)
-        pro_layout.addStretch(1)
-        self.chk_pro_summary = ToggleSwitch(checked=self.config.ai_summary_enabled)
-        self.chk_pro_summary.setEnabled(False)
-        pro_layout.addWidget(self.chk_pro_summary)
-        rp_layout.addWidget(pro_row)
+        ai_layout.addWidget(ai_tag)
+        ai_layout.addStretch(1)
+        self.chk_ai_summary = ToggleSwitch(checked=self.config.ai_summary_enabled)
+        self.chk_ai_summary.toggled.connect(self.toggle_ai_summary)
+        ai_layout.addWidget(self.chk_ai_summary)
+        rp_layout.addWidget(ai_row)
 
         rp_layout.addStretch(1)
 
@@ -939,9 +939,9 @@ class RecordMedWindow(QMainWindow):
         encoder_ok = importlib.util.find_spec("av") is not None
         self.sb_encoder.setText("오디오 인코더: 내장(Opus)" if encoder_ok else "오디오 인코더: 미감지")
         if self.config.ai_summary_enabled:
-            self.sb_ai.setText(f"Recodoc v{APP_VERSION} · Ollama ({self.config.ollama_model}) · faster-whisper")
+            self.sb_ai.setText(f"Recodoc v{APP_VERSION} · 로컬 AI 요약 ({self.config.ollama_model}) · faster-whisper")
         else:
-            self.sb_ai.setText(f"Recodoc v{APP_VERSION} · 로컬 전사 (faster-whisper) · AI 요약 Pro 잠금")
+            self.sb_ai.setText(f"Recodoc v{APP_VERSION} · 로컬 전사 전용 (faster-whisper) · 로컬 AI 요약 꺼짐")
         sched = self.config.schedule
         if sched.enabled:
             self.sb_next.setText(f"자동 스케줄 활성 (월~금 {sched.am_start}–{sched.am_end} / {sched.pm_start}–{sched.pm_end})")
@@ -1085,6 +1085,17 @@ class RecordMedWindow(QMainWindow):
             self.chk_startup.setChecked(self._safe_check_startup())
             self.chk_startup.blockSignals(False)
             QMessageBox.critical(self, "자동 실행 설정 실패", mask_sensitive(exc))
+
+    def toggle_ai_summary(self, checked: bool) -> None:
+        self.config.ai_summary_enabled = bool(checked)
+        save_config(self.config, self.controller.config_path)
+        self._refresh_system_status()
+        if checked:
+            self.append_log(
+                f"로컬 AI 요약(화자 구분 + SOAP)이 켜졌습니다. (모델: {self.config.ollama_model})"
+            )
+        else:
+            self.append_log("로컬 AI 요약이 꺼졌습니다. (전사 전용 모드)")
 
     def start(self, label: str = "MANUAL", *, scheduled: bool = False, is_last_session: bool | None = None) -> None:
         try:

@@ -1,6 +1,6 @@
 [project]
 name = "recodoc"
-version = "1.2.7"
+version = "1.2.8"
 description = "Local-first clinical recording workflow foundation"
 requires-python = ">=3.11"
 dependencies = []

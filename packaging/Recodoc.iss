@@ -1,8 +1,8 @@
 ﻿[Setup]
 AppId={{8F6E2A14-4C9B-4B73-A9D2-7E5C1B09F341}
 AppName=Recodoc
-AppVersion=1.2.7
-AppVerName=Recodoc 1.2.7
+AppVersion=1.2.8
+AppVerName=Recodoc 1.2.8
 AppPublisher=Recodoc
 DefaultDirName={localappdata}\Programs\Recodoc
 DefaultGroupName=Recodoc
@@ -10,7 +10,7 @@ DisableProgramGroupPage=yes
 DisableWelcomePage=no
 PrivilegesRequired=lowest
 OutputDir=..\dist
-OutputBaseFilename=Recodoc_Setup_v1.2.7
+OutputBaseFilename=Recodoc_Setup_v1.2.8
 SetupIconFile=..\assets\recodoc.ico
 UninstallDisplayIcon={app}\Recodoc.exe
 Compression=lzma2/max
@@ -27,10 +27,10 @@ ArchitecturesInstallIn64BitMode=x64compatible
 [Messages]
 SetupWindowTitle=Recodoc 설치
 WelcomeLabel1=Recodoc 설치를 시작합니다
-WelcomeLabel2=녹음부터 기록까지, 더 간결하게.%n%n이 마법사는 로컬 AI 기반 진료 녹음·전사·요약 프로그램 Recodoc 1.2.7을 설치합니다.%n모든 음성과 기록 데이터는 외부 서버로 전송되지 않고 PC 내부에 안전하게 보관됩니다.
+WelcomeLabel2=녹음부터 기록까지, 더 간결하게.%n%n이 마법사는 로컬 AI 기반 진료 녹음·전사·요약 프로그램 Recodoc 1.2.8을 설치합니다.%n모든 음성과 기록 데이터는 외부 서버로 전송되지 않고 PC 내부에 안전하게 보관됩니다.
 FinishedHeadingLabel=Recodoc 설치가 완료되었습니다
-FinishedLabelNoIcons=Recodoc 1.2.7 설치를 마쳤습니다.%n지금 바로 로컬 진료 녹음과 AI 요약 워크플로를 시작할 수 있습니다.
-FinishedLabel=Recodoc 1.2.7 설치를 마쳤습니다.%n지금 바로 실행하거나 바탕화면 바로가기로 시작할 수 있습니다.
+FinishedLabelNoIcons=Recodoc 1.2.8 설치를 마쳤습니다.%n지금 바로 로컬 진료 녹음과 AI 요약 워크플로를 시작할 수 있습니다.
+FinishedLabel=Recodoc 1.2.8 설치를 마쳤습니다.%n지금 바로 실행하거나 바탕화면 바로가기로 시작할 수 있습니다.
 
 [InstallDelete]
 Type: files; Name: "{app}\bin\ffmpeg.exe"
@@ -193,6 +193,7 @@ begin
     end;
   end;
 end;
+
 
 
 

@@ -1,8 +1,8 @@
 ﻿{
-    "version":  "1.2.7",
+    "version":  "1.2.8",
     "released_at":  "2026-12-11",
-    "size_mb":  78.61,
-    "download_url":  "https://github.com/daytology-code/Recodoc/releases/download/v1.2.7/Recodoc_Setup_v1.2.7.exe",
-    "sha256":  "3828c9cfb02830ad43d65be65927c7b0c4432d88bc9619660d3541013fb1e94c",
-    "notes":  "홈페이지와 100% 일치하는 3열 Linear 워크스페이스(좌측 사이드바·대형 타이머·파형 카드·우측 스케줄/Pro 패널)로 디자인 전면 개편"
+    "size_mb":  78.62,
+    "download_url":  "https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe",
+    "sha256":  "c7f3dc812971f8376a777108a55c0b08222d80f22045aec53dba6c59472a1f11",
+    "notes":  "100% 로컬·완전 무료 전환, 사양별 로컬 LLM(EXAONE 3.5 포함 5종) 선택, 의사/환자 화자 구분 + SOAP 4항목 요약 프롬프트 고도화"
 }

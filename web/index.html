@@ -27,7 +27,7 @@
       </nav>
       <div class="nav-actions">
         <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">EN</button>
-        <a class="btn btn-primary btn-sm" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.7/Recodoc_Setup_v1.2.7.exe" data-i18n="nav_download">무료 다운로드</a>
+        <a class="btn btn-primary btn-sm" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe" data-i18n="nav_download">무료 다운로드</a>
       </div>
     </div>
   </header>
@@ -41,15 +41,15 @@
           <p class="hero-kr" data-i18n="hero_kr">녹음부터 기록까지, 더 간결하게.</p>
           <p class="hero-sub" data-i18n="hero_sub">진료실 대화를 외부 서버 전송 없이 내 PC에서 자동 녹음·고속 전사하고, 공백 시점 타임스탬프로 정리하는 의료진 전용 로컬 기록 플랫폼입니다.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.7/Recodoc_Setup_v1.2.7.exe">
+            <a class="btn btn-primary" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe">
               <span data-i18n="cta_primary">무료로 시작하기</span>
-              <span data-version style="opacity: 0.72; font-size: 0.84rem;">v1.2.7</span>
+              <span data-version style="opacity: 0.72; font-size: 0.84rem;">v1.2.8</span>
             </a>
             <a class="btn btn-secondary" href="#features" data-i18n="cta_secondary">기능 살펴보기</a>
           </div>
           <div class="hero-meta">
             <span data-i18n="meta_os">Windows 10 / 11 (64비트)</span>
-            <span data-size>78.61 MB</span>
+            <span data-size>78.62 MB</span>
             <span data-i18n="meta_stack">로컬 고속 전사 · 별도 프로그램 설치 불필요 · 자동 업데이트</span>
           </div>
         </div>
@@ -64,7 +64,7 @@
             <aside class="dash-sidebar" aria-hidden="true">
               <div class="dash-nav-item active"><span data-i18n="dash_nav_rec">진료 녹음</span><span data-i18n="dash_nav_live">진행 중</span></div>
               <div class="dash-nav-item"><span data-i18n="dash_nav_hist">저장된 기록</span><span data-i18n="dash_nav_cnt">12건</span></div>
-              <div class="dash-nav-item"><span data-i18n="dash_nav_ai">AI 요약</span><span>PRO</span></div>
+              <div class="dash-nav-item"><span data-i18n="dash_nav_ai">AI 요약 · 모델</span><span data-i18n="dash_nav_ai_tag">로컬</span></div>
               <div class="dash-nav-item"><span data-i18n="dash_nav_log">시스템 로그</span><span data-i18n="dash_nav_err">오류 0</span></div>
               <div class="dash-meta-box">
                 <div style="color:#fff; font-weight:600; margin-bottom:4px;" data-i18n="dash_storage_title">로컬 저장소</div>
@@ -116,7 +116,7 @@
             </div>
 
             <div class="dash-summary">
-              <h3><span data-i18n="hero_sum_title">AI 진료 요약 (Pro 예정)</span><span style="color:var(--dash-muted); font-weight:400;" data-i18n="hero_sum_preview">미리보기</span></h3>
+              <h3><span data-i18n="hero_sum_title">로컬 AI 화자 구분 · SOAP 요약</span><span style="color:var(--dash-muted); font-weight:400;" data-i18n="hero_sum_preview">100% 로컬</span></h3>
               <div class="soap-item">
                 <div class="soap-label" data-i18n="hero_soap_s_lbl">S · 주요 호소</div>
                 <div class="soap-text" data-i18n="hero_soap_s_txt">어제 저녁부터 발생한 인후통, 마른 기침 및 37.2°C 미열 호소.</div>
@@ -170,13 +170,13 @@
 
           <article class="value-card">
             <div>
-              <h3><span data-i18n="v3_title">3. AI 진료 요약</span> <span style="font-size:0.78rem; color:var(--accent); font-weight:600;" data-i18n="v3_badge">(Pro · 유료 API 예정)</span></h3>
-              <p data-i18n="v3_desc">기본 버전은 별도 LLM 설치 없이 전사 전용으로 즉시 실행됩니다. 구조화된 4항목(SOAP) AI 자동 요약 기능은 추후 유료 API 플랜으로 오픈될 예정입니다.</p>
+              <h3><span data-i18n="v3_title">3. 사양별 로컬 AI · 화자 분리 & SOAP</span> <span style="font-size:0.78rem; color:var(--accent); font-weight:600;" data-i18n="v3_badge">(100% 무료 · 로컬)</span></h3>
+              <p data-i18n="v3_desc">외부 전송 없이 내 PC 사양에 맞는 로컬 LLM(Qwen 3B/7B/14B, EXAONE 3.5, Gemma 3)을 골라 의사/환자 화자 구분과 SOAP 4항목 요약을 무료로 생성합니다.</p>
             </div>
             <div class="mini-preview">
-              <div class="mini-row"><strong data-i18n="v3_r1_k">기본 무료 모드</strong><span data-i18n="v3_r1_v">자동 녹음 · 전사 · 타임스탬프</span></div>
-              <div class="mini-row"><strong data-i18n="v3_r2_k">Pro 요약 (예정)</strong><span data-i18n="v3_r2_v">주요 호소 · 문진 · 진찰 · 처치</span></div>
-              <div class="mini-row"><strong data-i18n="v3_r3_k">설치 부담</strong><span data-i18n="v3_r3_v">별도 AI 모델 다운로드 불필요</span></div>
+              <div class="mini-row"><strong data-i18n="v3_r1_k">저사양 · CPU</strong><span data-i18n="v3_r1_v">Qwen 2.5 3B (2.0 GB · 4GB VRAM)</span></div>
+              <div class="mini-row"><strong data-i18n="v3_r2_k">표준 · 한국어 특화</strong><span data-i18n="v3_r2_v">Qwen 2.5 7B / EXAONE 3.5 7.8B</span></div>
+              <div class="mini-row"><strong data-i18n="v3_r3_k">고사양 정밀</strong><span data-i18n="v3_r3_v">Gemma 3 12B / Qwen 2.5 14B</span></div>
             </div>
           </article>
 
@@ -215,8 +215,8 @@
           </div>
           <div class="workflow-step">
             <div class="wf-index">03</div>
-            <h3 class="wf-title" data-i18n="wf3_title">정리 · ORGANIZE</h3>
-            <p class="wf-desc" data-i18n="wf3_desc">전사 원문과 내장 Opus 오디오를 세션별로 정리합니다. (AI SOAP 요약은 Pro 플랜 예정)</p>
+            <h3 class="wf-title" data-i18n="wf3_title">요약 · SUMMARIZE</h3>
+            <p class="wf-desc" data-i18n="wf3_desc">선택한 로컬 LLM으로 의사/환자 화자 구분과 SOAP 4항목 요약을 외부 전송 없이 생성합니다.</p>
           </div>
           <div class="workflow-step">
             <div class="wf-index">04</div>
@@ -238,7 +238,7 @@
         <div class="showcase-tabs" role="tablist" aria-label="Product interface views">
           <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-target="view-dashboard" data-i18n="sc_tab_dash">녹음 대시보드</button>
           <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-transcription" data-i18n="sc_tab_tr">타임스탬프 전사</button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-soap" data-i18n="sc_tab_soap">AI 요약 (Pro 예정)</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-soap" data-i18n="sc_tab_soap">로컬 화자·SOAP 요약</button>
           <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-history" data-i18n="sc_tab_hist">저장된 기록</button>
         </div>
 
@@ -328,14 +328,14 @@
       <div class="container">
         <h2 data-i18n="final_heading">모든 진료 기록을 가치 있게.</h2>
         <p data-i18n="final_sub">Windows 10/11용 Recodoc 경량 설치 파일. Opus 인코더 내장, 중복 실행 방지 및 자동 업데이트를 지원합니다.</p>
-        <a class="btn btn-accent" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.7/Recodoc_Setup_v1.2.7.exe">
+        <a class="btn btn-accent" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe">
           <span data-i18n="final_cta">지금 무료로 시작하기</span>
-          (<span data-version>v1.2.7</span> · <span data-size>78.61 MB</span>)
+          (<span data-version>v1.2.8</span> · <span data-size>78.62 MB</span>)
         </a>
 
         <div class="checksum-strip">
           <span>SHA-256:</span>
-          <code data-sha256>3828c9cfb02830ad43d65be65927c7b0c4432d88bc9619660d3541013fb1e94c</code>
+          <code data-sha256>c7f3dc812971f8376a777108a55c0b08222d80f22045aec53dba6c59472a1f11</code>
           <button type="button" id="copy-sha256" class="btn btn-secondary btn-sm">해시 복사</button>
         </div>
       </div>

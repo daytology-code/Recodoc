@@ -138,9 +138,9 @@ def run_pipeline(session_id: str, session_dir: str, db_path: str, output_dir: st
             text = "\n\n".join(summaries)
         else:
             text = (
-                "[AI 자동 요약 — Pro 유료 기능 잠금]\n"
-                "현재 기본 버전은 로컬 자동 녹음 · 고속 전사 · 빈공간 타임스탬프 정리 모드로 동작합니다.\n"
-                "AI SOAP 요약 기능은 추후 유료 API 플랜으로 오픈될 예정입니다."
+                "[로컬 AI 요약 꺼짐 — 전사 전용 모드]\n"
+                "우측 설정에서 '로컬 AI 요약 (화자·SOAP)'을 켜고 'AI 요약 · 모델' 탭에서 PC 사양에 맞는 로컬 LLM을 선택하면 "
+                "외부 전송 없이 의사/환자 화자 구분과 SOAP 요약을 무료로 자동 생성할 수 있습니다."
             )
         (ctx.values["session_dir"] / "transcript.txt").write_text(transcript, encoding="utf-8")
         (ctx.values["session_dir"] / "summary.txt").write_text(text, encoding="utf-8")

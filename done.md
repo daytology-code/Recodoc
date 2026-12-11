@@ -159,3 +159,9 @@
   - 레이아웃 전면 개편 ([gui_theme.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_theme.py), [gui_widgets.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_widgets.py), [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)): 구 크롬 탭/주소창 제거 → 홈페이지 제품 프레임과 동일한 `40px` 상단 크롬(`#161920`) + `204px` 좌측 사이드바(`#14171E` + 하단 `로컬 저장소` 카드) + `1.35fr` 중앙 스테이지(`#111318` 대형 32px 타이머·컴팩트 다이얼·`#171B22` 파형 카드·파이프라인·활동 로그) + `1fr` 우측 스케줄/Pro 패널(`#14171E`) 적용 (`1120×690`)
   - 빌드 및 E2E 검증: [Recodoc_Setup_v1.2.7.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.7.exe) (`78.61 MB`), 단위 테스트 8/8 통과, 오프스크린 시각 검증 통과, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과
   - 웹 매니페스트 동기화 및 GitHub `main` + `v1.2.7` 태그 푸시 완료
+
+- **[2026-12-11] Phase 33 — 100% 로컬 전용 · 완전 무료 전환 · 사양별 LLM(화자 분리 + SOAP) 고도화 (`Recodoc_Setup_v1.2.8.exe`)**
+  - 사양별 로컬 LLM 카탈로그 (TDD): [ai_models.py](file:///c:/Users/neff/Desktop/Dev/record_med/domain/ai_models.py) — 저사양·CPU(`qwen2.5:3b`), 표준(`qwen2.5:7b`), 한국어 특화(`exaone3.5:7.8b`), 고사양(`gemma3:12b`), 최고정밀(`qwen2.5:14b`) 5종 + VRAM 자동 추천
+  - 화자 구분 + SOAP 요약 프롬프트 (TDD): [summary_worker.py](file:///c:/Users/neff/Desktop/Dev/record_med/ai/summary_worker.py) — `[화자 구분 대화 정리 (의사/환자)]` + `[SOAP 진료 요약 (S/O/A/P)]` 구조 고도화
+  - 완전 무료 UI 및 웹 동기화: [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)(`로컬 AI 요약 (화자·SOAP) [무료 · 로컬]` 토글 해제), [pipeline.py](file:///c:/Users/neff/Desktop/Dev/record_med/tasks/pipeline.py), [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html), [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js)
+  - 빌드·검증·배포: [Recodoc_Setup_v1.2.8.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.8.exe) (`78.62 MB`), 단위 테스트 10/10 통과, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과, GitHub `main` + `v1.2.8` 태그 푸시 완료

@@ -1,16 +1,19 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+import ctypes
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import urllib.request
 
 from ai.summary_worker import validate_ollama_endpoint
 from app.launcher import ensure_ollama_running
+from domain.ai_models import HardwareProfile
 
 _DEFAULT_BASE = "http://127.0.0.1:11434"
 _OLLAMA_DOWNLOAD_URL = "https://ollama.com/download/OllamaSetup.exe"
@@ -43,6 +46,46 @@ def detect_gpu_info() -> tuple[str, float | None]:
     except Exception:
         pass
     return "CPU / 내장 GPU", None
+
+
+def detect_total_ram_gb() -> float | None:
+    """Return total installed physical RAM in GB using Windows GlobalMemoryStatusEx."""
+    if sys.platform != "win32":
+        return None
+    try:
+        class _MemoryStatusEx(ctypes.Structure):
+            _fields_ = [
+                ("dwLength", ctypes.c_ulong),
+                ("dwMemoryLoad", ctypes.c_ulong),
+                ("ullTotalPhys", ctypes.c_ulonglong),
+                ("ullAvailPhys", ctypes.c_ulonglong),
+                ("ullTotalPageFile", ctypes.c_ulonglong),
+                ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong),
+                ("ullAvailVirtual", ctypes.c_ulonglong),
+                ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+            ]
+
+        status = _MemoryStatusEx()
+        status.dwLength = ctypes.sizeof(_MemoryStatusEx)
+        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+            return round(status.ullTotalPhys / (1024 ** 3), 1)
+    except Exception:
+        pass
+    return None
+
+
+def detect_hardware_profile() -> HardwareProfile:
+    """Detect GPU/VRAM, system RAM, and CPU core count for automatic LLM recommendation."""
+    gpu_name, vram_gb = detect_gpu_info()
+    ram_gb = detect_total_ram_gb()
+    cores = os.cpu_count() or 1
+    return HardwareProfile(
+        gpu_name=gpu_name,
+        vram_gb=vram_gb,
+        ram_gb=ram_gb,
+        cpu_cores=cores,
+    )
 
 
 def is_ollama_installed() -> bool:

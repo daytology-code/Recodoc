@@ -4,6 +4,14 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
+class HardwareProfile:
+    gpu_name: str
+    vram_gb: float | None
+    ram_gb: float | None
+    cpu_cores: int
+
+
+@dataclass(frozen=True)
 class ModelSpec:
     name: str
     display_name: str
@@ -52,12 +60,19 @@ RECOMMENDED_MODELS: tuple[ModelSpec, ...] = (
 
 
 def recommend_model_for_vram(vram_gb: float | None) -> str:
-    if vram_gb is None:
+    return recommend_model_for_hardware(vram_gb=vram_gb, ram_gb=None)
+
+
+def recommend_model_for_hardware(*, vram_gb: float | None, ram_gb: float | None) -> str:
+    if vram_gb is not None:
+        if vram_gb < 7.0:
+            return "qwen2.5:3b-instruct-q4_K_M"
+        if vram_gb >= 15.5:
+            return "qwen2.5:14b-instruct-q4_K_M"
+        if vram_gb >= 11.5:
+            return "gemma3:12b"
         return "qwen2.5:7b-instruct-q4_K_M"
-    if vram_gb < 7.0:
+    # CPU / integrated GPU fallback using total system RAM
+    if ram_gb is not None and ram_gb < 15.0:
         return "qwen2.5:3b-instruct-q4_K_M"
-    if vram_gb >= 15.5:
-        return "qwen2.5:14b-instruct-q4_K_M"
-    if vram_gb >= 11.5:
-        return "gemma3:12b"
     return "qwen2.5:7b-instruct-q4_K_M"

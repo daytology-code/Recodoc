@@ -165,3 +165,9 @@
   - 화자 구분 + SOAP 요약 프롬프트 (TDD): [summary_worker.py](file:///c:/Users/neff/Desktop/Dev/record_med/ai/summary_worker.py) — `[화자 구분 대화 정리 (의사/환자)]` + `[SOAP 진료 요약 (S/O/A/P)]` 구조 고도화
   - 완전 무료 UI 및 웹 동기화: [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)(`로컬 AI 요약 (화자·SOAP) [무료 · 로컬]` 토글 해제), [pipeline.py](file:///c:/Users/neff/Desktop/Dev/record_med/tasks/pipeline.py), [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html), [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js)
   - 빌드·검증·배포: [Recodoc_Setup_v1.2.8.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.8.exe) (`78.62 MB`), 단위 테스트 10/10 통과, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과, GitHub `main` + `v1.2.8` 태그 푸시 완료
+
+- **[2026-12-11] Phase 34 — PC 사양(GPU/VRAM·RAM·CPU) 자동 감지 · 맞춤 모델 1클릭 추천 & 웹 "100% 완전 무료" 강조 (`Recodoc_Setup_v1.2.9.exe`)**
+  - PC 사양 자동 감지·추천 (TDD/DDD): [ai_models.py](file:///c:/Users/neff/Desktop/Dev/record_med/domain/ai_models.py)(`HardwareProfile`, `recommend_model_for_hardware`), [model_manager.py](file:///c:/Users/neff/Desktop/Dev/record_med/ai/model_manager.py)(`detect_hardware_profile`: `nvidia-smi` GPU/VRAM + Windows `GlobalMemoryStatusEx` RAM + CPU 코어)
+  - 앱 UI 개선: [gui_models_tab.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_models_tab.py) — 감지된 전체 PC 사양 배너 표시 및 **「추천 모델 설치」** 1클릭 버튼 추가
+  - 웹 랜딩 페이지 반영: [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html), [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js) 한/영 양쪽에 100% 완전 무료(구독료 0원) 및 PC 사양 자동 감지 맞춤 AI 모델 추천 강조
+  - 빌드·검증·배포: [Recodoc_Setup_v1.2.9.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.9.exe) (`78.62 MB`), 단위 테스트 12/12 통과, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과, GitHub `main` + `v1.2.9` 태그 푸시 완료

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RECODOC. — 녹음부터 기록까지, 더 간결하게.</title>
-  <meta name="description" content="진료실 대화를 외부 전송 없이 내 PC에서 자동 녹음하고, 15초 공백 타임스탬프로 깔끔하게 전사·보관하는 의료진 전용 로컬 기록 플랫폼 Recodoc." />
+  <meta name="description"
+    content="진료실 대화를 외부 전송 없이 내 PC에서 자동 녹음하고, 15초 공백 타임스탬프로 깔끔하게 전사·보관하는 의료진 전용 로컬 기록 플랫폼 Recodoc." />
   <link rel="icon" type="image/png" href="./assets/recodoc.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
+
 <body>
   <header class="site-header">
     <div class="container nav-inner">
@@ -27,7 +30,9 @@
       </nav>
       <div class="nav-actions">
         <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">EN</button>
-        <a class="btn btn-primary btn-sm" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe" data-i18n="nav_download">무료 다운로드</a>
+        <a class="btn btn-primary btn-sm" data-download-link
+          href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.9/Recodoc_Setup_v1.2.9.exe"
+          data-i18n="nav_download">무료 다운로드</a>
       </div>
     </div>
   </header>
@@ -39,33 +44,39 @@
         <div class="hero-copy">
           <h1 data-i18n="hero_title">모든 진료 대화, 빠짐없는 기록.</h1>
           <p class="hero-kr" data-i18n="hero_kr">녹음부터 기록까지, 더 간결하게.</p>
-          <p class="hero-sub" data-i18n="hero_sub">진료실 대화를 외부 서버 전송 없이 내 PC에서 자동 녹음·고속 전사하고, 공백 시점 타임스탬프로 정리하는 의료진 전용 로컬 기록 플랫폼입니다.</p>
+          <p class="hero-sub" data-i18n="hero_sub">구독료 0원, 100% 완전 무료. 진료실 대화를 외부 서버 전송 없이 내 PC에서 자동 녹음·전사하고, PC 사양을 자동 감지해 맞춤 로컬 AI 요약 모델까지 추천하는 의료진 전용 플랫폼입니다.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe">
+            <a class="btn btn-primary" data-download-link
+              href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.9/Recodoc_Setup_v1.2.9.exe">
               <span data-i18n="cta_primary">무료로 시작하기</span>
-              <span data-version style="opacity: 0.72; font-size: 0.84rem;">v1.2.8</span>
+              <span data-version style="opacity: 0.72; font-size: 0.84rem;">v1.2.9</span>
             </a>
             <a class="btn btn-secondary" href="#features" data-i18n="cta_secondary">기능 살펴보기</a>
           </div>
           <div class="hero-meta">
             <span data-i18n="meta_os">Windows 10 / 11 (64비트)</span>
             <span data-size>78.62 MB</span>
-            <span data-i18n="meta_stack">로컬 고속 전사 · 별도 프로그램 설치 불필요 · 자동 업데이트</span>
+            <span data-i18n="meta_stack">100% 완전 무료 · PC 사양 자동 감지 모델 추천 · 외부 전송 0%</span>
           </div>
         </div>
 
         <!-- Realistic Dark Product Interface (Charcoal #111318) -->
         <div class="product-frame" aria-label="Recodoc desktop workspace preview">
           <div class="frame-chrome">
-            <span class="frame-title"><span class="status-dot"></span> <span data-i18n="frame_title">RECODOC. — 진료실 워크스페이스</span></span>
+            <span class="frame-title"><span class="status-dot"></span> <span data-i18n="frame_title">RECODOC. — 진료실
+                워크스페이스</span></span>
             <span data-i18n="frame_sched">오전 진료 · 09:00 – 13:10 (KST) · 30분 자동 분할</span>
           </div>
           <div class="frame-grid">
             <aside class="dash-sidebar" aria-hidden="true">
-              <div class="dash-nav-item active"><span data-i18n="dash_nav_rec">진료 녹음</span><span data-i18n="dash_nav_live">진행 중</span></div>
-              <div class="dash-nav-item"><span data-i18n="dash_nav_hist">저장된 기록</span><span data-i18n="dash_nav_cnt">12건</span></div>
-              <div class="dash-nav-item"><span data-i18n="dash_nav_ai">AI 요약 · 모델</span><span data-i18n="dash_nav_ai_tag">로컬</span></div>
-              <div class="dash-nav-item"><span data-i18n="dash_nav_log">시스템 로그</span><span data-i18n="dash_nav_err">오류 0</span></div>
+              <div class="dash-nav-item active"><span data-i18n="dash_nav_rec">진료 녹음</span><span
+                  data-i18n="dash_nav_live">진행 중</span></div>
+              <div class="dash-nav-item"><span data-i18n="dash_nav_hist">저장된 기록</span><span
+                  data-i18n="dash_nav_cnt">12건</span></div>
+              <div class="dash-nav-item"><span data-i18n="dash_nav_ai">AI 요약 · 모델</span><span
+                  data-i18n="dash_nav_ai_tag">로컬</span></div>
+              <div class="dash-nav-item"><span data-i18n="dash_nav_log">시스템 로그</span><span data-i18n="dash_nav_err">오류
+                  0</span></div>
               <div class="dash-meta-box">
                 <div style="color:#fff; font-weight:600; margin-bottom:4px;" data-i18n="dash_storage_title">로컬 저장소</div>
                 <div data-i18n="dash_storage_path">\\원내-NAS\진료기록</div>
@@ -76,7 +87,8 @@
             <div class="dash-main">
               <div class="dash-rec-head">
                 <div>
-                  <div style="font-size:0.75rem; color:var(--dash-muted); margin-bottom:2px;" data-i18n="dash_elapsed_meta">녹음 경과 · 24.6 MB · 30분 단위 저장</div>
+                  <div style="font-size:0.75rem; color:var(--dash-muted); margin-bottom:2px;"
+                    data-i18n="dash_elapsed_meta">녹음 경과 · 24.6 MB · 30분 단위 저장</div>
                   <div class="dash-timer">01:23:11</div>
                 </div>
                 <span class="dash-badge" data-i18n="dash_rec_badge">녹음 중</span>
@@ -84,39 +96,58 @@
 
               <div class="dash-wave-box">
                 <svg viewBox="0 0 460 44" width="100%" height="44" fill="none" aria-hidden="true">
-                  <line x1="0" y1="22" x2="460" y2="22" stroke="#2a2f3a"/>
+                  <line x1="0" y1="22" x2="460" y2="22" stroke="#2a2f3a" />
                   <g fill="#ffffff" opacity="0.88">
-                    <rect x="14" y="16" width="3" height="12" rx="1.5"/><rect x="26" y="10" width="3" height="24" rx="1.5"/>
-                    <rect x="38" y="14" width="3" height="16" rx="1.5"/><rect x="50" y="18" width="3" height="8" rx="1.5"/>
-                    <rect x="62" y="12" width="3" height="20" rx="1.5"/><rect x="74" y="6" width="3" height="32" rx="1.5"/>
-                    <rect x="86" y="15" width="3" height="14" rx="1.5"/><rect x="98" y="17" width="3" height="10" rx="1.5"/>
-                    <rect x="122" y="11" width="3" height="22" rx="1.5"/><rect x="134" y="8" width="3" height="28" rx="1.5"/>
-                    <rect x="146" y="14" width="3" height="16" rx="1.5"/><rect x="158" y="19" width="3" height="6" rx="1.5"/>
-                    <rect x="182" y="12" width="3" height="20" rx="1.5"/><rect x="194" y="9" width="3" height="26" rx="1.5"/>
-                    <rect x="206" y="15" width="3" height="14" rx="1.5"/><rect x="230" y="13" width="3" height="18" rx="1.5"/>
-                    <rect x="242" y="10" width="3" height="24" rx="1.5"/><rect x="254" y="16" width="3" height="12" rx="1.5"/>
+                    <rect x="14" y="16" width="3" height="12" rx="1.5" />
+                    <rect x="26" y="10" width="3" height="24" rx="1.5" />
+                    <rect x="38" y="14" width="3" height="16" rx="1.5" />
+                    <rect x="50" y="18" width="3" height="8" rx="1.5" />
+                    <rect x="62" y="12" width="3" height="20" rx="1.5" />
+                    <rect x="74" y="6" width="3" height="32" rx="1.5" />
+                    <rect x="86" y="15" width="3" height="14" rx="1.5" />
+                    <rect x="98" y="17" width="3" height="10" rx="1.5" />
+                    <rect x="122" y="11" width="3" height="22" rx="1.5" />
+                    <rect x="134" y="8" width="3" height="28" rx="1.5" />
+                    <rect x="146" y="14" width="3" height="16" rx="1.5" />
+                    <rect x="158" y="19" width="3" height="6" rx="1.5" />
+                    <rect x="182" y="12" width="3" height="20" rx="1.5" />
+                    <rect x="194" y="9" width="3" height="26" rx="1.5" />
+                    <rect x="206" y="15" width="3" height="14" rx="1.5" />
+                    <rect x="230" y="13" width="3" height="18" rx="1.5" />
+                    <rect x="242" y="10" width="3" height="24" rx="1.5" />
+                    <rect x="254" y="16" width="3" height="12" rx="1.5" />
                   </g>
-                  <rect x="276" y="4" width="3" height="36" rx="1.5" fill="#647fa8"/>
+                  <rect x="276" y="4" width="3" height="36" rx="1.5" fill="#647fa8" />
                   <g fill="#647fa8">
-                    <rect x="292" y="14" width="3" height="16" rx="1.5"/><rect x="304" y="8" width="3" height="28" rx="1.5"/>
-                    <rect x="316" y="12" width="3" height="20" rx="1.5"/><rect x="328" y="16" width="3" height="12" rx="1.5"/>
-                    <rect x="340" y="10" width="3" height="24" rx="1.5"/><rect x="352" y="15" width="3" height="14" rx="1.5"/>
-                    <rect x="364" y="17" width="3" height="10" rx="1.5"/><rect x="376" y="12" width="3" height="20" rx="1.5"/>
-                    <rect x="388" y="15" width="3" height="14" rx="1.5"/><rect x="412" y="13" width="3" height="18" rx="1.5"/>
-                    <rect x="424" y="16" width="3" height="12" rx="1.5"/><rect x="436" y="18" width="3" height="8" rx="1.5"/>
+                    <rect x="292" y="14" width="3" height="16" rx="1.5" />
+                    <rect x="304" y="8" width="3" height="28" rx="1.5" />
+                    <rect x="316" y="12" width="3" height="20" rx="1.5" />
+                    <rect x="328" y="16" width="3" height="12" rx="1.5" />
+                    <rect x="340" y="10" width="3" height="24" rx="1.5" />
+                    <rect x="352" y="15" width="3" height="14" rx="1.5" />
+                    <rect x="364" y="17" width="3" height="10" rx="1.5" />
+                    <rect x="376" y="12" width="3" height="20" rx="1.5" />
+                    <rect x="388" y="15" width="3" height="14" rx="1.5" />
+                    <rect x="412" y="13" width="3" height="18" rx="1.5" />
+                    <rect x="424" y="16" width="3" height="12" rx="1.5" />
+                    <rect x="436" y="18" width="3" height="8" rx="1.5" />
                   </g>
                 </svg>
               </div>
 
               <div class="dash-transcript">
-                <div class="tr-line"><span class="tr-time">09:15:20</span><span data-i18n="hero_tr_1">"어제 저녁부터 목이 따갑고 마른 기침이 이어집니다. 미열이 37.2도 정도 있었습니다."</span></div>
-                <div class="tr-line"><span class="tr-time">09:16:04</span><span data-i18n="hero_tr_2">"편도 부종이 경미하게 확인됩니다. 급성 인후염 소견으로 3일분 처방해 드리겠습니다."</span></div>
-                <div class="tr-line"><span class="tr-time">09:20:45</span><span data-i18n="hero_tr_3">(공백 4분 41초 후 대화 시작) "안녕하세요, 지난번 혈압약 처방받으러 왔습니다."</span></div>
+                <div class="tr-line"><span class="tr-time">09:15:20</span><span data-i18n="hero_tr_1">"어제 저녁부터 목이 따갑고 마른
+                    기침이 이어집니다. 미열이 37.2도 정도 있었습니다."</span></div>
+                <div class="tr-line"><span class="tr-time">09:16:04</span><span data-i18n="hero_tr_2">"편도 부종이 경미하게
+                    확인됩니다. 급성 인후염 소견으로 3일분 처방해 드리겠습니다."</span></div>
+                <div class="tr-line"><span class="tr-time">09:20:45</span><span data-i18n="hero_tr_3">(공백 4분 41초 후 대화
+                    시작) "안녕하세요, 지난번 혈압약 처방받으러 왔습니다."</span></div>
               </div>
             </div>
 
             <div class="dash-summary">
-              <h3><span data-i18n="hero_sum_title">로컬 AI 화자 구분 · SOAP 요약</span><span style="color:var(--dash-muted); font-weight:400;" data-i18n="hero_sum_preview">100% 로컬</span></h3>
+              <h3><span data-i18n="hero_sum_title">로컬 AI 화자 구분 · SOAP 요약</span><span
+                  style="color:var(--dash-muted); font-weight:400;" data-i18n="hero_sum_preview">100% 로컬</span></h3>
               <div class="soap-item">
                 <div class="soap-label" data-i18n="hero_soap_s_lbl">S · 주요 호소</div>
                 <div class="soap-text" data-i18n="hero_soap_s_txt">어제 저녁부터 발생한 인후통, 마른 기침 및 37.2°C 미열 호소.</div>
@@ -147,48 +178,65 @@
           <article class="value-card">
             <div>
               <h3 data-i18n="v1_title">1. 자동 진료 녹음</h3>
-              <p data-i18n="v1_desc">평일 오전·오후 및 토요일 진료 스케줄에 맞춰 자동으로 녹음합니다. 30분 단위 분할 저장과 5초 주기 디스크 동기화로 정전 시에도 녹음을 안전하게 보호합니다.</p>
+              <p data-i18n="v1_desc">평일 오전·오후 및 토요일 진료 스케줄에 맞춰 자동으로 녹음합니다. 30분 단위 분할 저장과 5초 주기 디스크 동기화로 정전 시에도 녹음을 안전하게
+                보호합니다.</p>
             </div>
             <div class="mini-preview">
-              <div class="mini-row"><strong data-i18n="v1_r1_k">평일 오전</strong><span data-i18n="v1_r1_v">09:00 – 13:10 · 자동 녹음</span></div>
-              <div class="mini-row"><strong data-i18n="v1_r2_k">평일 오후</strong><span data-i18n="v1_r2_v">14:00 – 18:10 · 완료 후 종료</span></div>
-              <div class="mini-row"><strong data-i18n="v1_r3_k">토요일 오전</strong><span data-i18n="v1_r3_v">09:00 – 13:10 · 완료 후 종료</span></div>
+              <div class="mini-row"><strong data-i18n="v1_r1_k">평일 오전</strong><span data-i18n="v1_r1_v">09:00 – 13:10 ·
+                  자동 녹음</span></div>
+              <div class="mini-row"><strong data-i18n="v1_r2_k">평일 오후</strong><span data-i18n="v1_r2_v">14:00 – 18:10 ·
+                  완료 후 종료</span></div>
+              <div class="mini-row"><strong data-i18n="v1_r3_k">토요일 오전</strong><span data-i18n="v1_r3_v">09:00 – 13:10 ·
+                  완료 후 종료</span></div>
             </div>
           </article>
 
           <article class="value-card">
             <div>
               <h3 data-i18n="v2_title">2. 로컬 고속 전사 · 공백 타임스탬프</h3>
-              <p data-i18n="v2_desc">faster-whisper 로컬 음성인식과 VAD 필터를 적용해 정확하게 전사합니다. 15초 이상 공백 뒤 대화가 재개되면 문단을 나누고 실제 시각 타임스탬프를 자동 삽입합니다.</p>
+              <p data-i18n="v2_desc">faster-whisper 로컬 음성인식과 VAD 필터를 적용해 정확하게 전사합니다. 15초 이상 공백 뒤 대화가 재개되면 문단을 나누고 실제 시각
+                타임스탬프를 자동 삽입합니다.</p>
             </div>
             <div class="mini-preview">
-              <div class="mini-row"><strong>[09:15:20 | +00:15:20]</strong><span data-i18n="v2_r1_v">공백 감지 문단 분리</span></div>
-              <div class="mini-row"><strong data-i18n="v2_r2_k">중단 복구</strong><span data-i18n="v2_r2_v">문장 단위 SQLite WAL 체크포인트</span></div>
-              <div class="mini-row"><strong data-i18n="v2_r3_k">가속 엔진</strong><span data-i18n="v2_r3_v">GPU(CUDA) 자동 · CPU int8 폴백</span></div>
+              <div class="mini-row"><strong>[09:15:20 | +00:15:20]</strong><span data-i18n="v2_r1_v">공백 감지 문단 분리</span>
+              </div>
+              <div class="mini-row"><strong data-i18n="v2_r2_k">중단 복구</strong><span data-i18n="v2_r2_v">문장 단위 SQLite WAL
+                  체크포인트</span></div>
+              <div class="mini-row"><strong data-i18n="v2_r3_k">가속 엔진</strong><span data-i18n="v2_r3_v">GPU(CUDA) 자동 ·
+                  CPU int8 폴백</span></div>
             </div>
           </article>
 
           <article class="value-card">
             <div>
-              <h3><span data-i18n="v3_title">3. 사양별 로컬 AI · 화자 분리 & SOAP</span> <span style="font-size:0.78rem; color:var(--accent); font-weight:600;" data-i18n="v3_badge">(100% 무료 · 로컬)</span></h3>
-              <p data-i18n="v3_desc">외부 전송 없이 내 PC 사양에 맞는 로컬 LLM(Qwen 3B/7B/14B, EXAONE 3.5, Gemma 3)을 골라 의사/환자 화자 구분과 SOAP 4항목 요약을 무료로 생성합니다.</p>
+              <h3><span data-i18n="v3_title">3. 사양별 로컬 AI · 화자 분리 & SOAP</span> <span
+                  style="font-size:0.78rem; color:var(--accent); font-weight:600;" data-i18n="v3_badge">(100% 무료 ·
+                  로컬)</span></h3>
+              <p data-i18n="v3_desc">앱이 내 PC의 GPU·VRAM·RAM 사양을 자동 검색해 최적의 로컬 LLM(Qwen 3B/7B/14B, EXAONE 3.5, Gemma 3)을 추천합니다. 외부 전송 없이 화자 구분과 SOAP 요약을 100% 무료로 이용하세요.</p>
             </div>
             <div class="mini-preview">
-              <div class="mini-row"><strong data-i18n="v3_r1_k">저사양 · CPU</strong><span data-i18n="v3_r1_v">Qwen 2.5 3B (2.0 GB · 4GB VRAM)</span></div>
-              <div class="mini-row"><strong data-i18n="v3_r2_k">표준 · 한국어 특화</strong><span data-i18n="v3_r2_v">Qwen 2.5 7B / EXAONE 3.5 7.8B</span></div>
-              <div class="mini-row"><strong data-i18n="v3_r3_k">고사양 정밀</strong><span data-i18n="v3_r3_v">Gemma 3 12B / Qwen 2.5 14B</span></div>
+              <div class="mini-row"><strong data-i18n="v3_r1_k">저사양 · CPU</strong><span data-i18n="v3_r1_v">Qwen 2.5 3B
+                  (2.0 GB · 4GB VRAM)</span></div>
+              <div class="mini-row"><strong data-i18n="v3_r2_k">표준 · 한국어 특화</strong><span data-i18n="v3_r2_v">Qwen 2.5
+                  7B / EXAONE 3.5 7.8B</span></div>
+              <div class="mini-row"><strong data-i18n="v3_r3_k">고사양 정밀</strong><span data-i18n="v3_r3_v">Gemma 3 12B /
+                  Qwen 2.5 14B</span></div>
             </div>
           </article>
 
           <article class="value-card">
             <div>
               <h3 data-i18n="v4_title">4. 안전한 기록 보관 · 관리</h3>
-              <p data-i18n="v4_desc">날짜별 세션 이력 조회, 내장 Opus 32kbps 경량 압축, 원내 NAS/공유폴더 원클릭 열기, 그리고 SHA-256 해시 검증 후 임시 파일 자동 정리를 지원합니다.</p>
+              <p data-i18n="v4_desc">날짜별 세션 이력 조회, 내장 Opus 32kbps 경량 압축, 원내 NAS/공유폴더 원클릭 열기, 그리고 SHA-256 해시 검증 후 임시 파일
+                자동 정리를 지원합니다.</p>
             </div>
             <div class="mini-preview">
-              <div class="mini-row"><strong>2026/12/11/session_AM</strong><span style="color:#46a758;" data-i18n="v4_r1_v">검증 완료 (.verified)</span></div>
-              <div class="mini-row"><strong data-i18n="v4_r2_k">보관 형식</strong><span data-i18n="v4_r2_v">Opus 32kbps + transcript.txt</span></div>
-              <div class="mini-row"><strong data-i18n="v4_r3_k">자동 정리</strong><span data-i18n="v4_r3_v">해시 검증 통과 후 임시 WAV 삭제</span></div>
+              <div class="mini-row"><strong>2026/12/11/session_AM</strong><span style="color:#46a758;"
+                  data-i18n="v4_r1_v">검증 완료 (.verified)</span></div>
+              <div class="mini-row"><strong data-i18n="v4_r2_k">보관 형식</strong><span data-i18n="v4_r2_v">Opus 32kbps +
+                  transcript.txt</span></div>
+              <div class="mini-row"><strong data-i18n="v4_r3_k">자동 정리</strong><span data-i18n="v4_r3_v">해시 검증 통과 후 임시
+                  WAV 삭제</span></div>
             </div>
           </article>
         </div>
@@ -236,10 +284,14 @@
         </div>
 
         <div class="showcase-tabs" role="tablist" aria-label="Product interface views">
-          <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-target="view-dashboard" data-i18n="sc_tab_dash">녹음 대시보드</button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-transcription" data-i18n="sc_tab_tr">타임스탬프 전사</button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-soap" data-i18n="sc_tab_soap">로컬 화자·SOAP 요약</button>
-          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-history" data-i18n="sc_tab_hist">저장된 기록</button>
+          <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-target="view-dashboard"
+            data-i18n="sc_tab_dash">녹음 대시보드</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-transcription"
+            data-i18n="sc_tab_tr">타임스탬프 전사</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-soap"
+            data-i18n="sc_tab_soap">로컬 화자·SOAP 요약</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-history"
+            data-i18n="sc_tab_hist">저장된 기록</button>
         </div>
 
         <div class="product-frame">
@@ -247,17 +299,25 @@
             <div class="showcase-split">
               <div class="dash-card">
                 <h4 data-i18n="sc_dash_c1_title">세션 제어 및 상태</h4>
-                <div class="mini-row"><strong data-i18n="sc_dash_r1_k">진행 세션</strong><span>20261211_090000_AM</span></div>
-                <div class="mini-row"><strong data-i18n="sc_dash_r2_k">분할 저장</strong><span data-i18n="sc_dash_r2_v">30분 단위 (5초 디스크 동기화)</span></div>
-                <div class="mini-row"><strong data-i18n="sc_dash_r3_k">환자 구분</strong><span data-i18n="sc_dash_r3_v">F9 단축키 · 2분 무음 자동 감지</span></div>
-                <div class="mini-row"><strong data-i18n="sc_dash_r4_k">후처리 엔진</strong><span data-i18n="sc_dash_r4_v">7단계 내구성 파이프라인</span></div>
+                <div class="mini-row"><strong data-i18n="sc_dash_r1_k">진행 세션</strong><span>20261211_090000_AM</span>
+                </div>
+                <div class="mini-row"><strong data-i18n="sc_dash_r2_k">분할 저장</strong><span data-i18n="sc_dash_r2_v">30분
+                    단위 (5초 디스크 동기화)</span></div>
+                <div class="mini-row"><strong data-i18n="sc_dash_r3_k">환자 구분</strong><span data-i18n="sc_dash_r3_v">F9
+                    단축키 · 2분 무음 자동 감지</span></div>
+                <div class="mini-row"><strong data-i18n="sc_dash_r4_k">후처리 엔진</strong><span data-i18n="sc_dash_r4_v">7단계
+                    내구성 파이프라인</span></div>
               </div>
               <div class="dash-card">
                 <h4 data-i18n="sc_dash_c2_title">자동 진료 스케줄 (한국시간)</h4>
-                <div class="mini-row"><strong data-i18n="sc_sched_r1_k">평일 오전</strong><span data-i18n="sc_sched_r1_v">09:00 – 13:10 (13:50 후처리 중단)</span></div>
-                <div class="mini-row"><strong data-i18n="sc_sched_r2_k">평일 오후</strong><span data-i18n="sc_sched_r2_v">14:00 – 18:10 (완료 후 PC 자동 종료)</span></div>
-                <div class="mini-row"><strong data-i18n="sc_sched_r3_k">토요일 오전</strong><span data-i18n="sc_sched_r3_v">09:00 – 13:10 (완료 후 PC 자동 종료)</span></div>
-                <div class="mini-row"><strong data-i18n="sc_sched_r4_k">일요일</strong><span data-i18n="sc_sched_r4_v">휴진 (꺼짐)</span></div>
+                <div class="mini-row"><strong data-i18n="sc_sched_r1_k">평일 오전</strong><span
+                    data-i18n="sc_sched_r1_v">09:00 – 13:10 (13:50 후처리 중단)</span></div>
+                <div class="mini-row"><strong data-i18n="sc_sched_r2_k">평일 오후</strong><span
+                    data-i18n="sc_sched_r2_v">14:00 – 18:10 (완료 후 PC 자동 종료)</span></div>
+                <div class="mini-row"><strong data-i18n="sc_sched_r3_k">토요일 오전</strong><span
+                    data-i18n="sc_sched_r3_v">09:00 – 13:10 (완료 후 PC 자동 종료)</span></div>
+                <div class="mini-row"><strong data-i18n="sc_sched_r4_k">일요일</strong><span data-i18n="sc_sched_r4_v">휴진
+                    (꺼짐)</span></div>
               </div>
             </div>
           </div>
@@ -266,28 +326,46 @@
             <div class="dash-card">
               <h4 data-i18n="sc_tr_title">공백 타임스탬프 전사 결과 (transcript.txt · 예시)</h4>
               <div class="dash-transcript">
-                <div class="tr-line"><span class="tr-time">09:00:00</span><span data-i18n="sc_tr_1">안녕하세요, 어디가 불편해서 오셨나요?</span></div>
-                <div class="tr-line"><span class="tr-time">09:01:12</span><span data-i18n="sc_tr_2">혈압약은 매일 아침 빠짐없이 드시고 계신가요? 어지러움은 없으셨고요?</span></div>
-                <div class="tr-line"><span class="tr-time">09:08:34</span><span data-i18n="sc_tr_3">(공백 5분 20초 후 대화 시작) 다음 환자분 들어오세요. 목 감기 증상이 있으시다고요?</span></div>
+                <div class="tr-line"><span class="tr-time">09:00:00</span><span data-i18n="sc_tr_1">안녕하세요, 어디가 불편해서
+                    오셨나요?</span></div>
+                <div class="tr-line"><span class="tr-time">09:01:12</span><span data-i18n="sc_tr_2">혈압약은 매일 아침 빠짐없이 드시고
+                    계신가요? 어지러움은 없으셨고요?</span></div>
+                <div class="tr-line"><span class="tr-time">09:08:34</span><span data-i18n="sc_tr_3">(공백 5분 20초 후 대화 시작)
+                    다음 환자분 들어오세요. 목 감기 증상이 있으시다고요?</span></div>
               </div>
             </div>
           </div>
 
           <div id="view-soap" class="showcase-panel">
             <div class="showcase-split">
-              <div class="soap-item"><div class="soap-label" data-i18n="sc_soap_1_k">1. 주요 호소 (Subjective)</div><div class="soap-text" data-i18n="sc_soap_1_v">정기 고혈압 약물 처방 및 경과 확인을 위해 내원. 두통·어지러움 없음.</div></div>
-              <div class="soap-item"><div class="soap-label" data-i18n="sc_soap_2_k">2. 문진 내용 (History)</div><div class="soap-text" data-i18n="sc_soap_2_v">기존 혈압약 매일 아침 규칙적 복용 중. 특이 부작용 호소 없음.</div></div>
-              <div class="soap-item"><div class="soap-label" data-i18n="sc_soap_3_k">3. 진찰 및 평가 (Assessment)</div><div class="soap-text" data-i18n="sc_soap_3_v">금일 혈압 126/78 mmHg로 조절 양호.</div></div>
-              <div class="soap-item"><div class="soap-label" data-i18n="sc_soap_4_k">4. 처치 및 계획 (Plan)</div><div class="soap-text" data-i18n="sc_soap_4_v">기존 혈압약 동일 용량 30일분 유지 처방. 한 달 후 재내원 안내.</div></div>
+              <div class="soap-item">
+                <div class="soap-label" data-i18n="sc_soap_1_k">1. 주요 호소 (Subjective)</div>
+                <div class="soap-text" data-i18n="sc_soap_1_v">정기 고혈압 약물 처방 및 경과 확인을 위해 내원. 두통·어지러움 없음.</div>
+              </div>
+              <div class="soap-item">
+                <div class="soap-label" data-i18n="sc_soap_2_k">2. 문진 내용 (History)</div>
+                <div class="soap-text" data-i18n="sc_soap_2_v">기존 혈압약 매일 아침 규칙적 복용 중. 특이 부작용 호소 없음.</div>
+              </div>
+              <div class="soap-item">
+                <div class="soap-label" data-i18n="sc_soap_3_k">3. 진찰 및 평가 (Assessment)</div>
+                <div class="soap-text" data-i18n="sc_soap_3_v">금일 혈압 126/78 mmHg로 조절 양호.</div>
+              </div>
+              <div class="soap-item">
+                <div class="soap-label" data-i18n="sc_soap_4_k">4. 처치 및 계획 (Plan)</div>
+                <div class="soap-text" data-i18n="sc_soap_4_v">기존 혈압약 동일 용량 30일분 유지 처방. 한 달 후 재내원 안내.</div>
+              </div>
             </div>
           </div>
 
           <div id="view-history" class="showcase-panel">
             <div class="dash-card">
               <h4 data-i18n="sc_hist_title">무결성 검증 보관함 (예시)</h4>
-              <div class="mini-row"><strong>2026/12/11/session_090000_AM</strong><span data-i18n="sc_hist_v">Opus 8개 · transcript.txt · 검증 완료</span></div>
-              <div class="mini-row"><strong>2026/12/10/session_140000_PM</strong><span data-i18n="sc_hist_v">Opus 8개 · transcript.txt · 검증 완료</span></div>
-              <div class="mini-row"><strong>2026/12/10/session_090000_AM</strong><span data-i18n="sc_hist_v">Opus 8개 · transcript.txt · 검증 완료</span></div>
+              <div class="mini-row"><strong>2026/12/11/session_090000_AM</strong><span data-i18n="sc_hist_v">Opus 8개 ·
+                  transcript.txt · 검증 완료</span></div>
+              <div class="mini-row"><strong>2026/12/10/session_140000_PM</strong><span data-i18n="sc_hist_v">Opus 8개 ·
+                  transcript.txt · 검증 완료</span></div>
+              <div class="mini-row"><strong>2026/12/10/session_090000_AM</strong><span data-i18n="sc_hist_v">Opus 8개 ·
+                  transcript.txt · 검증 완료</span></div>
             </div>
           </div>
         </div>
@@ -305,7 +383,8 @@
         <div class="security-grid">
           <div class="security-item">
             <h3 data-i18n="sec1_title">100% 로컬 우선 처리</h3>
-            <p data-i18n="sec1_desc">음성 녹음, Opus 압축, Whisper 전사가 모두 원내 PC 내부에서만 실행됩니다. 기본 모드에서는 진료 음성이 외부 서버로 전송되지 않습니다.</p>
+            <p data-i18n="sec1_desc">음성 녹음, Opus 압축, Whisper 전사가 모두 원내 PC 내부에서만 실행됩니다. 기본 모드에서는 진료 음성이 외부 서버로 전송되지 않습니다.
+            </p>
           </div>
           <div class="security-item">
             <h3 data-i18n="sec2_title">개인정보 자동 마스킹 로그</h3>
@@ -327,15 +406,16 @@
     <section class="final-cta">
       <div class="container">
         <h2 data-i18n="final_heading">모든 진료 기록을 가치 있게.</h2>
-        <p data-i18n="final_sub">Windows 10/11용 Recodoc 경량 설치 파일. Opus 인코더 내장, 중복 실행 방지 및 자동 업데이트를 지원합니다.</p>
-        <a class="btn btn-accent" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.8/Recodoc_Setup_v1.2.8.exe">
+        <p data-i18n="final_sub">구독료 없이 100% 완전 무료. Windows 10/11용 경량 설치 파일로 PC 사양 자동 맞춤 AI 모델 추천과 자동 업데이트를 지원합니다.</p>
+        <a class="btn btn-accent" data-download-link
+          href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.9/Recodoc_Setup_v1.2.9.exe">
           <span data-i18n="final_cta">지금 무료로 시작하기</span>
-          (<span data-version>v1.2.8</span> · <span data-size>78.62 MB</span>)
+          (<span data-version>v1.2.9</span> · <span data-size>78.62 MB</span>)
         </a>
 
         <div class="checksum-strip">
           <span>SHA-256:</span>
-          <code data-sha256>c7f3dc812971f8376a777108a55c0b08222d80f22045aec53dba6c59472a1f11</code>
+          <code data-sha256>45db7ff70e06bdb17fe363b391896d6b5e8db710daedfb1bfe68de381db4400d</code>
           <button type="button" id="copy-sha256" class="btn btn-secondary btn-sm">해시 복사</button>
         </div>
       </div>
@@ -357,4 +437,5 @@
 
   <script src="./app.js"></script>
 </body>
+
 </html>

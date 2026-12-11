@@ -17,13 +17,13 @@ from PySide6.QtWidgets import (
 
 from ai.model_manager import (
     delete_model,
-    detect_gpu_info,
+    detect_hardware_profile,
     install_ollama_silent,
     is_ollama_installed,
     list_installed_models,
     pull_model,
 )
-from domain.ai_models import RECOMMENDED_MODELS, recommend_model_for_vram
+from domain.ai_models import RECOMMENDED_MODELS, recommend_model_for_hardware
 from system.logger import mask_sensitive
 from .gui_icons import make_icon
 from .gui_theme import TOKENS
@@ -68,7 +68,9 @@ class AIModelManagerPage(QWidget):
         self._hw_detected = False
         self._gpu_name: str = "감지 대기"
         self._vram_gb: float | None = None
-        self._recommended_name: str = recommend_model_for_vram(None)
+        self._ram_gb: float | None = None
+        self._cpu_cores: int = 1
+        self._recommended_name: str = recommend_model_for_hardware(vram_gb=None, ram_gb=None)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self._build()
 
@@ -105,12 +107,19 @@ class AIModelManagerPage(QWidget):
 
         self.btn_install_ollama = QPushButton("Ollama 자동 설치")
         self.btn_install_ollama.setObjectName("PrimaryBtn")
-        self.btn_install_ollama.setIcon(make_icon("download", color=TOKENS["mint"], size=14))
+        self.btn_install_ollama.setIcon(make_icon("download", color="#FFFFFF", size=14))
         self.btn_install_ollama.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_install_ollama.clicked.connect(self._install_ollama)
         status_row.addWidget(self.btn_install_ollama)
 
-        btn_refresh = QPushButton("목록 새로고침")
+        self.btn_install_recommended = QPushButton("내 PC 추천 모델 설치")
+        self.btn_install_recommended.setObjectName("PrimaryBtn")
+        self.btn_install_recommended.setIcon(make_icon("download", color="#FFFFFF", size=13))
+        self.btn_install_recommended.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_install_recommended.clicked.connect(self._pull_recommended)
+        status_row.addWidget(self.btn_install_recommended)
+
+        btn_refresh = QPushButton("사양·목록 새로고침")
         btn_refresh.setObjectName("TonalBtn")
         btn_refresh.setIcon(make_icon("refresh", color=TOKENS["text_primary"], size=14))
         btn_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -210,10 +219,16 @@ class AIModelManagerPage(QWidget):
 
     def refresh_models(self) -> None:
         if not self._hw_detected:
-            self._gpu_name, self._vram_gb = detect_gpu_info()
-            self._recommended_name = recommend_model_for_vram(self._vram_gb)
-            vram_text = f"{self._gpu_name} ({self._vram_gb:.1f} GB VRAM)" if self._vram_gb else self._gpu_name
-            self.hw_label.setText(f"하드웨어: {vram_text}")
+            prof = detect_hardware_profile()
+            self._gpu_name = prof.gpu_name
+            self._vram_gb = prof.vram_gb
+            self._ram_gb = prof.ram_gb
+            self._cpu_cores = prof.cpu_cores
+            self._recommended_name = recommend_model_for_hardware(vram_gb=prof.vram_gb, ram_gb=prof.ram_gb)
+            gpu_part = f"{self._gpu_name} ({self._vram_gb:.1f} GB VRAM)" if self._vram_gb else self._gpu_name
+            ram_part = f" · RAM {self._ram_gb:.0f} GB" if self._ram_gb else ""
+            self.hw_label.setText(f"내 PC 사양: {gpu_part}{ram_part} · {self._cpu_cores}코어  |  추천: {self._recommended_name}")
+            self.btn_install_recommended.setText(f"추천 모델 설치 ({self._recommended_name.split(':')[0]})")
             self._hw_detected = True
         installed_ok = is_ollama_installed()
         self.btn_install_ollama.setVisible(not installed_ok)
@@ -260,8 +275,21 @@ class AIModelManagerPage(QWidget):
         return str(item.data(Qt.ItemDataRole.UserRole)) if item is not None else None
 
     def _set_busy(self, busy: bool) -> None:
-        for btn in (self.btn_install_ollama, self.btn_use, self.btn_pull, self.btn_delete, self.btn_custom_pull):
+        for btn in (
+            self.btn_install_ollama,
+            self.btn_install_recommended,
+            self.btn_use,
+            self.btn_pull,
+            self.btn_delete,
+            self.btn_custom_pull,
+        ):
             btn.setEnabled(not busy)
+
+    def _pull_recommended(self) -> None:
+        if not is_ollama_installed():
+            self._install_ollama()
+            return
+        self._start_worker("pull", self._recommended_name)
 
     def _start_worker(self, action: str, model_name: str = "") -> None:
         if self._worker and self._worker.isRunning():

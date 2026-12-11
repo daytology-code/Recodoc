@@ -84,7 +84,7 @@ class RecordingDial(QWidget):
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        self.setFixedSize(156, 156)
+        self.setFixedSize(76, 76)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self._recording = False
         self._angle_deg = 210.0
@@ -107,14 +107,14 @@ class RecordingDial(QWidget):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         cx, cy = self.width() / 2.0, self.height() / 2.0
-        outer_r = min(cx, cy) - 8.0
-        ring_r = outer_r - 11.0
+        outer_r = min(cx, cy) - 3.0
+        ring_r = outer_r - 7.0
 
-        # 48 subtle precision ticks
-        painter.setPen(QPen(QColor("#2F3542"), 1.1))
-        for i in range(48):
-            rad = math.radians(i * (360.0 / 48.0))
-            p1 = QPointF(cx + (outer_r - 4.5) * math.cos(rad), cy + (outer_r - 4.5) * math.sin(rad))
+        # 36 subtle precision ticks
+        painter.setPen(QPen(QColor("#2F3542"), 1.0))
+        for i in range(36):
+            rad = math.radians(i * (360.0 / 36.0))
+            p1 = QPointF(cx + (outer_r - 3.0) * math.cos(rad), cy + (outer_r - 3.0) * math.sin(rad))
             p2 = QPointF(cx + outer_r * math.cos(rad), cy + outer_r * math.sin(rad))
             painter.drawLine(p1, p2)
 
@@ -142,8 +142,8 @@ class RecordingDial(QWidget):
 
         # Center Microphone SVG
         mic_color = TOKENS["danger"] if self._recording else "#FFFFFF"
-        pm = make_pixmap("mic", color=mic_color, size=44)
-        painter.drawPixmap(int(cx - 22), int(cy - 22), pm)
+        pm = make_pixmap("mic", color=mic_color, size=24)
+        painter.drawPixmap(int(cx - 12), int(cy - 12), pm)
         painter.end()
 
 

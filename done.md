@@ -141,3 +141,21 @@
   - 전사 전용 기본 모드 & Pro 잠금 (TDD): [config.py](file:///c:/Users/neff/Desktop/Dev/record_med/system/config.py)(`ai_summary_enabled=False`, `transcript_gap_seconds=15.0`), [pipeline.py](file:///c:/Users/neff/Desktop/Dev/record_med/tasks/pipeline.py), [controller.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/controller.py) — 기본 모드에서 Ollama/LLM 호출 없이 전사·타임스탬프·무결성 검증까지 완결
   - UI & 빠른 시작: [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)(`AI 자동 요약 [PRO · 예정]` 잠금 토글 행, 단계명 `4 정리`), [gui_splash.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_splash.py)·[launcher.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/launcher.py)(기본 모드에서 Ollama 8초 부팅 대기 제거)
   - 빌드 및 E2E 검증: [Recodoc_Setup_v1.2.6.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.6.exe) (`78.62 MB`), 단위 테스트 8/8 통과, AST 미사용 import 0건, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과
+
+- **[2026-12-11] Phase 30 — GitHub 저장소(`daytology-code/Recodoc`) 업로드 및 Pages/Releases 연동 설정**
+  - 보안·용량 차단: [.gitignore](file:///c:/Users/neff/Desktop/Dev/record_med/.gitignore) 강화 (`work/`, `output/`, `dist/`, `build/`, `config.json`, 오디오·DB·로그·실행파일 완전 제외)
+  - 배포 자동화·실 URL 연결: [.github/workflows/pages.yml](file:///c:/Users/neff/Desktop/Dev/record_med/.github/workflows/pages.yml) 추가, [latest.json](file:///c:/Users/neff/Desktop/Dev/record_med/web/latest.json)·[index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html)·[app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js)·[config.py](file:///c:/Users/neff/Desktop/Dev/record_med/system/config.py)를 GitHub Releases/Pages 주소로 연결
+  - 업로드 완료: 커밋 `4402a4e` (63개 파일, 민감/대용량 파일 0건) → `https://github.com/daytology-code/Recodoc.git` `main` 브랜치 및 `v1.2.6` 태그 푸시 완료
+
+- **[2026-12-11] Phase 31 — 웹 랜딩 페이지 전면 한국어 기본화 및 GitHub 반영**
+  - [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html), [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js): 기본 언어 한국어(`lang="ko"`) 전환, 전 섹션(히어로·다크 워크스페이스·핵심 기능 4카드·4단계 워크플로우·4탭 쇼케이스·보안·CTA·푸터) 한국어 카피 전면 개편 및 `v1.2.6` 스펙(전사 전용 기본·15초 공백 타임스탬프·AI 요약 Pro 오픈 예정) 동기화
+  - GitHub `origin/main` 푸시 완료 (`0ce0e1a`)
+
+- **[2026-12-11] Phase 31 (보완) — 웹 랜딩 페이지 영문(EN) 모드 100% 전체 번역 연동**
+  - [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html), [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js): 총 135개 `data-i18n` 키(문서 제목·네비게이션·히어로·다크 워크스페이스 예시·핵심 기능 4카드·4단계 워크플로우·4탭 쇼케이스·보안 4카드·CTA·푸터) 100% 한/영 동시 전환 구현 및 누락 키 0건 검증 (`MISSING_KO=[]`, `MISSING_EN=[]`)
+  - GitHub `origin/main` 푸시 완료 (`40df2fd`)
+
+- **[2026-12-11] Phase 32 — 홈페이지 비율·스타일 100% 일치 3열 Linear 데스크톱 UI 개편 (`Recodoc_Setup_v1.2.7.exe`)**
+  - 레이아웃 전면 개편 ([gui_theme.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_theme.py), [gui_widgets.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_widgets.py), [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)): 구 크롬 탭/주소창 제거 → 홈페이지 제품 프레임과 동일한 `40px` 상단 크롬(`#161920`) + `204px` 좌측 사이드바(`#14171E` + 하단 `로컬 저장소` 카드) + `1.35fr` 중앙 스테이지(`#111318` 대형 32px 타이머·컴팩트 다이얼·`#171B22` 파형 카드·파이프라인·활동 로그) + `1fr` 우측 스케줄/Pro 패널(`#14171E`) 적용 (`1120×690`)
+  - 빌드 및 E2E 검증: [Recodoc_Setup_v1.2.7.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.7.exe) (`78.61 MB`), 단위 테스트 8/8 통과, 오프스크린 시각 검증 통과, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과
+  - 웹 매니페스트 동기화 및 GitHub `main` + `v1.2.7` 태그 푸시 완료

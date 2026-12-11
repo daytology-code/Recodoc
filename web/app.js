@@ -9,55 +9,55 @@
   };
 
   const I18N = {
-    en: {
-      nav_features: "Features",
-      nav_workflow: "Workflow",
-      nav_showcase: "Product",
-      nav_security: "Security",
-      nav_download: "Get Started",
-      hero_title: "Every conversation. Every detail.",
-      hero_kr: "녹음부터 기록까지, 더 간결하게.",
-      hero_sub: "AI-powered local clinical recording and documentation platform built for doctors, clinics, and hospitals.",
-      cta_primary: "Get Started",
-      cta_secondary: "Explore Features",
-      val_heading: "Spend less time documenting. More time focusing.",
-      val_sub: "An integrated desktop workflow designed to stay quiet during consultation and finish documentation automatically.",
-      wf_heading: "From consultation to structured record.",
-      wf_sub: "Four deterministic stages run locally on your workstation without cloud audio upload.",
-      sc_heading: "Built for real clinical sessions.",
-      sc_sub: "Inspect every stage of the desktop interface—from live 30-minute segmented recording to structured SOAP summaries.",
-      sec_heading: "Your conversations deserve the highest level of care.",
-      sec_sub: "Designed around local-first processing, explicit integrity checks, and privacy-conscious clinical defaults.",
-      final_heading: "Make every recording count.",
-      final_sub: "Download Recodoc for Windows 10/11. Includes bundled FFmpeg, in-app local LLM manager, and automatic updates.",
-      final_cta: "Start Your Workflow",
-    },
     ko: {
       nav_features: "핵심 기능",
       nav_workflow: "워크플로우",
       nav_showcase: "화면 미리보기",
       nav_security: "보안·프라이버시",
-      nav_download: "다운로드",
+      nav_download: "무료 다운로드",
       hero_title: "모든 진료 대화, 빠짐없는 기록.",
-      hero_kr: "Every conversation. Every detail.",
-      hero_sub: "진료실 대화를 외부 전송 없이 내 PC에서 자동 녹음·전사·요약하는 의료진 전용 로컬 AI 문서화 플랫폼입니다.",
+      hero_kr: "녹음부터 기록까지, 더 간결하게.",
+      hero_sub: "진료실 대화를 외부 서버 전송 없이 내 PC에서 자동 녹음·고속 전사하고, 공백 시점 타임스탬프로 정리하는 의료진 전용 로컬 기록 플랫폼입니다.",
       cta_primary: "무료로 시작하기",
       cta_secondary: "기능 살펴보기",
       val_heading: "기록에 쓰는 시간은 줄이고, 환자에게 더 집중하세요.",
-      val_sub: "진료 중에는 조용히 녹음하고, 진료가 끝나면 전사·요약·검증까지 자동으로 완료합니다.",
-      wf_heading: "녹음에서 구조화된 진료 기록까지.",
-      wf_sub: "모든 처리가 클라우드 업로드 없이 진료실 PC 내부에서 순차적으로 실행됩니다.",
+      val_sub: "진료 중에는 조용히 녹음하고, 진료가 끝나면 전사·타임스탬프 정리·검증까지 자동으로 완료합니다.",
+      wf_heading: "녹음에서 정리된 진료 기록까지.",
+      wf_sub: "모든 처리가 외부 클라우드 업로드 없이 진료실 PC 내부에서 4단계로 자동 실행됩니다.",
       sc_heading: "실제 진료 환경에 맞춘 인터페이스.",
-      sc_sub: "실시간 파형, 타임스탬프 전사, 4항목 진료 요약, 세션 이력까지 하나의 데스크톱 앱에서 관리합니다.",
+      sc_sub: "실시간 녹음 대시보드, 공백 타임스탬프 전사, Pro 요약 미리보기, 검증된 기록 이력까지 한눈에 확인하세요.",
       sec_heading: "환자와의 대화는 가장 높은 수준의 보호가 필요합니다.",
-      sec_sub: "로컬 우선 아키텍처, SHA-256 무결성 검증, 개인정보 마스킹 로그를 기본으로 설계했습니다.",
+      sec_sub: "외부 전송 없는 로컬 우선 아키텍처, SHA-256 무결성 검증, 개인정보 마스킹 로그를 기본으로 설계했습니다.",
       final_heading: "모든 진료 기록을 가치 있게.",
-      final_sub: "Windows 10/11용 Recodoc 설치 파일. FFmpeg 내장, 앱 내 AI 모델 관리 및 자동 업데이트를 지원합니다.",
-      final_cta: "지금 워크플로우 시작",
+      final_sub: "Windows 10/11용 Recodoc 경량 설치 파일. Opus 인코더 내장, 중복 실행 방지 및 자동 업데이트를 지원합니다.",
+      final_cta: "지금 무료로 시작하기",
+    },
+    en: {
+      nav_features: "Features",
+      nav_workflow: "Workflow",
+      nav_showcase: "Product",
+      nav_security: "Security",
+      nav_download: "Download",
+      hero_title: "Every conversation. Every detail.",
+      hero_kr: "녹음부터 기록까지, 더 간결하게.",
+      hero_sub: "Local-first clinical recording and fast speech-to-text platform with pause-aware timestamps—built for doctors and clinics.",
+      cta_primary: "Get Started Free",
+      cta_secondary: "Explore Features",
+      val_heading: "Spend less time documenting. More time focusing.",
+      val_sub: "Stay quiet during consultation and finish transcription, timestamping, and verification automatically.",
+      wf_heading: "From consultation to organized record.",
+      wf_sub: "Four deterministic stages run locally on your clinic workstation without cloud audio upload.",
+      sc_heading: "Built for real clinical sessions.",
+      sc_sub: "Inspect every stage of the desktop interface—from live 30-minute segmented recording to timestamped transcripts.",
+      sec_heading: "Your conversations deserve the highest level of care.",
+      sec_sub: "Designed around local-first processing, SHA-256 integrity checks, and privacy-filtered logs.",
+      final_heading: "Make every recording count.",
+      final_sub: "Lightweight Windows 10/11 installer with built-in Opus encoding, single-instance guard, and automatic updates.",
+      final_cta: "Download for Windows",
     },
   };
 
-  let currentLang = "en";
+  let currentLang = "ko";
 
   function applyLang(lang) {
     currentLang = lang;
@@ -68,7 +68,9 @@
       if (dict[key]) el.textContent = dict[key];
     });
     const toggle = document.getElementById("lang-toggle");
-    if (toggle) toggle.textContent = lang === "en" ? "한국어" : "EN";
+    if (toggle) toggle.textContent = lang === "ko" ? "EN" : "한국어";
+    const copyBtn = document.getElementById("copy-sha256");
+    if (copyBtn) copyBtn.textContent = lang === "ko" ? "해시 복사" : "Copy SHA-256";
   }
 
   function applyManifest(data) {
@@ -119,7 +121,7 @@
   const langBtn = document.getElementById("lang-toggle");
   if (langBtn) {
     langBtn.addEventListener("click", () => {
-      applyLang(currentLang === "en" ? "ko" : "en");
+      applyLang(currentLang === "ko" ? "en" : "ko");
     });
   }
 
@@ -131,9 +133,9 @@
       if (!el) return;
       try {
         await navigator.clipboard.writeText(el.textContent.trim());
-        copyBtn.textContent = currentLang === "en" ? "Copied" : "복사됨";
+        copyBtn.textContent = currentLang === "ko" ? "복사됨" : "Copied";
         setTimeout(() => {
-          copyBtn.textContent = currentLang === "en" ? "Copy SHA-256" : "해시 복사";
+          copyBtn.textContent = currentLang === "ko" ? "해시 복사" : "Copy SHA-256";
         }, 1800);
       } catch (_err) {
         // Ignore clipboard denial
@@ -141,6 +143,6 @@
     });
   }
 
-  applyLang("en");
+  applyLang("ko");
   loadLatest();
 })();

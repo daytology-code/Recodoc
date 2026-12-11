@@ -1,0 +1,8 @@
+﻿{
+    "version":  "1.2.6",
+    "released_at":  "2026-12-11",
+    "size_mb":  78.62,
+    "download_url":  "https://github.com/daytology-code/Recodoc/releases/download/v1.2.6/Recodoc_Setup_v1.2.6.exe",
+    "sha256":  "96e729a736c0d9e4bce10024c988589361d13fd09f89480d3a5bfe100abf2aed",
+    "notes":  "전사 전용 기본 모드(무설치 즉시 실행), 15초 공백 문단 타임스탬프, AI 요약 Pro 유료 기능 잠금"
+}

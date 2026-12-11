@@ -1,0 +1,16 @@
+[project]
+name = "recodoc"
+version = "1.2.6"
+description = "Local-first clinical recording workflow foundation"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+audio = ["sounddevice>=0.5"]
+ai = ["faster-whisper>=1.1", "av>=14"]
+windows-credentials = ["keyring>=25.0"]
+test = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

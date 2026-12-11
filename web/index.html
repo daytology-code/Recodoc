@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RECODOC. — Every conversation. Every detail.</title>
+  <meta name="description" content="AI-powered local clinical recording, speech-to-text transcription, and structured SOAP documentation platform for doctors, clinics, and hospitals." />
+  <link rel="icon" type="image/png" href="./assets/recodoc.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="#top">
+        <img src="./assets/recodoc.png" alt="Recodoc logo" />
+        <span>RECODOC.</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#workflow" data-i18n="nav_workflow">Workflow</a>
+        <a href="#showcase" data-i18n="nav_showcase">Product</a>
+        <a href="#security" data-i18n="nav_security">Security</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">한국어</button>
+        <a class="btn btn-primary btn-sm" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.6/Recodoc_Setup_v1.2.6.exe" data-i18n="nav_download">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <h1 data-i18n="hero_title">Every conversation. Every detail.</h1>
+          <p class="hero-kr" data-i18n="hero_kr">녹음부터 기록까지, 더 간결하게.</p>
+          <p class="hero-sub" data-i18n="hero_sub">AI-powered local clinical recording and documentation platform built for doctors, clinics, and hospitals.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.6/Recodoc_Setup_v1.2.6.exe">
+              <span data-i18n="cta_primary">Get Started</span>
+              <span data-version style="opacity: 0.72; font-size: 0.84rem;">v1.2.6</span>
+            </a>
+            <a class="btn btn-secondary" href="#features" data-i18n="cta_secondary">Explore Features</a>
+          </div>
+          <div class="hero-meta">
+            <span>Windows 10 / 11 (64-bit)</span>
+            <span data-size>78.62 MB</span>
+            <span>Local STT + Ollama LLM · Auto Updates</span>
+          </div>
+        </div>
+
+        <!-- Realistic Dark Product Interface (Charcoal #111318) -->
+        <div class="product-frame" aria-label="Recodoc desktop workspace preview">
+          <div class="frame-chrome">
+            <span class="frame-title"><span class="status-dot"></span> RECODOC. — Clinical Workspace</span>
+            <span>AM Session · 09:00 – 13:10 KST · 30m Segments</span>
+          </div>
+          <div class="frame-grid">
+            <aside class="dash-sidebar" aria-hidden="true">
+              <div class="dash-nav-item active"><span>Recording</span><span>Live</span></div>
+              <div class="dash-nav-item"><span>Saved History</span><span>12</span></div>
+              <div class="dash-nav-item"><span>AI Models</span><span>Qwen 7B</span></div>
+              <div class="dash-nav-item"><span>System Logs</span><span>0 err</span></div>
+              <div class="dash-meta-box">
+                <div style="color:#fff; font-weight:600; margin-bottom:4px;">Local Storage</div>
+                <div>\\Clinic-NAS\Records</div>
+                <div style="margin-top:6px; color:#647fa8;">SHA-256 Verified</div>
+              </div>
+            </aside>
+
+            <div class="dash-main">
+              <div class="dash-rec-head">
+                <div>
+                  <div style="font-size:0.75rem; color:var(--dash-muted); margin-bottom:2px;">ELAPSED · 24.6 MB · 30m SEGMENTS</div>
+                  <div class="dash-timer">01:23:11</div>
+                </div>
+                <span class="dash-badge">REC ACTIVE</span>
+              </div>
+
+              <div class="dash-wave-box">
+                <svg viewBox="0 0 460 44" width="100%" height="44" fill="none" aria-hidden="true">
+                  <line x1="0" y1="22" x2="460" y2="22" stroke="#2a2f3a"/>
+                  <g fill="#ffffff" opacity="0.88">
+                    <rect x="14" y="16" width="3" height="12" rx="1.5"/><rect x="26" y="10" width="3" height="24" rx="1.5"/>
+                    <rect x="38" y="14" width="3" height="16" rx="1.5"/><rect x="50" y="18" width="3" height="8" rx="1.5"/>
+                    <rect x="62" y="12" width="3" height="20" rx="1.5"/><rect x="74" y="6" width="3" height="32" rx="1.5"/>
+                    <rect x="86" y="15" width="3" height="14" rx="1.5"/><rect x="98" y="17" width="3" height="10" rx="1.5"/>
+                    <rect x="122" y="11" width="3" height="22" rx="1.5"/><rect x="134" y="8" width="3" height="28" rx="1.5"/>
+                    <rect x="146" y="14" width="3" height="16" rx="1.5"/><rect x="158" y="19" width="3" height="6" rx="1.5"/>
+                    <rect x="182" y="12" width="3" height="20" rx="1.5"/><rect x="194" y="9" width="3" height="26" rx="1.5"/>
+                    <rect x="206" y="15" width="3" height="14" rx="1.5"/><rect x="230" y="13" width="3" height="18" rx="1.5"/>
+                    <rect x="242" y="10" width="3" height="24" rx="1.5"/><rect x="254" y="16" width="3" height="12" rx="1.5"/>
+                  </g>
+                  <rect x="276" y="4" width="3" height="36" rx="1.5" fill="#647fa8"/>
+                  <g fill="#647fa8">
+                    <rect x="292" y="14" width="3" height="16" rx="1.5"/><rect x="304" y="8" width="3" height="28" rx="1.5"/>
+                    <rect x="316" y="12" width="3" height="20" rx="1.5"/><rect x="328" y="16" width="3" height="12" rx="1.5"/>
+                    <rect x="340" y="10" width="3" height="24" rx="1.5"/><rect x="352" y="15" width="3" height="14" rx="1.5"/>
+                    <rect x="364" y="17" width="3" height="10" rx="1.5"/><rect x="376" y="12" width="3" height="20" rx="1.5"/>
+                    <rect x="388" y="15" width="3" height="14" rx="1.5"/><rect x="412" y="13" width="3" height="18" rx="1.5"/>
+                    <rect x="424" y="16" width="3" height="12" rx="1.5"/><rect x="436" y="18" width="3" height="8" rx="1.5"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="dash-transcript">
+                <div class="tr-line"><span class="tr-time">09:15:20</span><span>"어제 저녁부터 목이 따갑고 마른 기침이 이어집니다. 미열이 37.2도 정도 있었습니다."</span></div>
+                <div class="tr-line"><span class="tr-time">09:16:04</span><span>"편도 부종이 경미하게 확인됩니다. 급성 인후염 소견으로 3일분 처방해 드리겠습니다."</span></div>
+                <div class="tr-line"><span class="tr-time">09:20:45</span><span>"증상이 3일 이상 지속되거나 고열이 나면 다시 내원해 주세요."</span></div>
+              </div>
+            </div>
+
+            <div class="dash-summary">
+              <h3><span>AI Clinical Summary</span><span style="color:var(--dash-muted); font-weight:400;">Sample Preview</span></h3>
+              <div class="soap-item">
+                <div class="soap-label">S · Chief Complaint</div>
+                <div class="soap-text">어제 저녁부터 발생한 인후통, 마른 기침 및 37.2°C 미열 호소.</div>
+              </div>
+              <div class="soap-item">
+                <div class="soap-label">O · Assessment</div>
+                <div class="soap-text">편도 경미한 부종 확인. 급성 인후염 소견.</div>
+              </div>
+              <div class="soap-item">
+                <div class="soap-label">P · Plan</div>
+                <div class="soap-text">소염진통제 3일분 처방, 수분 섭취 안내. 3일 후 증상 지속 시 재내원.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Core Value Proposition -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="val_heading">Spend less time documenting. More time focusing.</h2>
+          <p data-i18n="val_sub">An integrated desktop workflow designed to stay quiet during consultation and finish documentation automatically.</p>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card">
+            <div>
+              <h3>1. Recording</h3>
+              <p>Automatic schedule-driven audio capture with 30-minute segmentation, 5-second fsync durability, and automatic WAV header recovery.</p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-row"><strong>Mon – Fri AM</strong><span>09:00 – 13:10 · Auto</span></div>
+              <div class="mini-row"><strong>Mon – Fri PM</strong><span>14:00 – 18:10 · Shutdown</span></div>
+              <div class="mini-row"><strong>Saturday AM</strong><span>09:00 – 13:10 · Shutdown</span></div>
+            </div>
+          </article>
+
+          <article class="value-card">
+            <div>
+              <h3>2. Transcription</h3>
+              <p>Accurate local speech-to-text conversion via faster-whisper with VAD filtering, database checkpoints, and periodic timestamps.</p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-row"><strong>[09:15:20 | +00:15:20]</strong><span>VAD Active</span></div>
+              <div class="mini-row"><strong>Checkpoint</strong><span>Sentence-level SQLite WAL</span></div>
+              <div class="mini-row"><strong>Acceleration</strong><span>CUDA Auto + CPU int8 Fallback</span></div>
+            </div>
+          </article>
+
+          <article class="value-card">
+            <div>
+              <h3>3. AI Summary</h3>
+              <p>Structured 4-part clinical documentation generated locally via Ollama with automatic patient splitting (markers, 120s silence, 30m buckets).</p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-row"><strong>Model</strong><span>qwen2.5:7b-instruct-q4_K_M</span></div>
+              <div class="mini-row"><strong>Structure</strong><span>호소 · 문진 · 진찰 · 처치</span></div>
+              <div class="mini-row"><strong>VRAM Policy</strong><span>Instant unload (keep_alive: 0)</span></div>
+            </div>
+          </article>
+
+          <article class="value-card">
+            <div>
+              <h3>4. Management</h3>
+              <p>Centralized recording history, in-app summary & transcript viewer, 1-click NAS folder access, and SHA-256 verified output cleanup.</p>
+            </div>
+            <div class="mini-preview">
+              <div class="mini-row"><strong>2026/12/11/session_AM</strong><span style="color:#46a758;">.verified</span></div>
+              <div class="mini-row"><strong>Archive Format</strong><span>Opus 32kbps + summary.txt</span></div>
+              <div class="mini-row"><strong>Cleanup</strong><span>Local WAV purged after hash check</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Product Workflow -->
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="wf_heading">From consultation to structured record.</h2>
+          <p data-i18n="wf_sub">Four deterministic stages run locally on your workstation without cloud audio upload.</p>
+        </div>
+        <div class="workflow-track">
+          <div class="workflow-step">
+            <div class="wf-index">01</div>
+            <h3 class="wf-title">RECORD</h3>
+            <p class="wf-desc">Uninterrupted WASAPI capture split cleanly into 30-minute segments with 5-second disk sync.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="wf-index">02</div>
+            <h3 class="wf-title">TRANSCRIBE</h3>
+            <p class="wf-desc">Full-timeline local STT with resumable checkpoints and automatic wall-clock timestamps.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="wf-index">03</div>
+            <h3 class="wf-title">SUMMARIZE</h3>
+            <p class="wf-desc">Patient-segmented clinical summarization using your chosen local Ollama model.</p>
+          </div>
+          <div class="workflow-step">
+            <div class="wf-index">04</div>
+            <h3 class="wf-title">DOCUMENT</h3>
+            <p class="wf-desc">Atomic transfer to local or NAS storage, SHA-256 verification, and safe temporary cleanup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Product Showcase -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="sc_heading">Built for real clinical sessions.</h2>
+          <p data-i18n="sc_sub">Inspect every stage of the desktop interface—from live 30-minute segmented recording to structured SOAP summaries.</p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="Product interface views">
+          <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-target="view-dashboard">Recording Dashboard</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-transcription">Transcription</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-soap">AI Summary Note</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-target="view-history">Recording History</button>
+        </div>
+
+        <div class="product-frame">
+          <div id="view-dashboard" class="showcase-panel active">
+            <div class="showcase-split">
+              <div class="dash-card">
+                <h4>Session Control & Telemetry</h4>
+                <div class="mini-row"><strong>Active Session</strong><span>20261211_090000_AM</span></div>
+                <div class="mini-row"><strong>Segment Interval</strong><span>30 minutes (5s fsync)</span></div>
+                <div class="mini-row"><strong>Patient Markers</strong><span>F9 Hotkey · 120s Silence Fallback</span></div>
+                <div class="mini-row"><strong>Post-Processing</strong><span>7-Stage Durable Pipeline</span></div>
+              </div>
+              <div class="dash-card">
+                <h4>Automated Clinic Schedule (KST)</h4>
+                <div class="mini-row"><strong>Weekday AM</strong><span>09:00 – 13:10 (Pause 13:50)</span></div>
+                <div class="mini-row"><strong>Weekday PM</strong><span>14:00 – 18:10 (Auto Shutdown)</span></div>
+                <div class="mini-row"><strong>Saturday AM</strong><span>09:00 – 13:10 (Auto Shutdown)</span></div>
+                <div class="mini-row"><strong>Sunday</strong><span>Off</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="view-transcription" class="showcase-panel">
+            <div class="dash-card">
+              <h4>Timestamped Transcript Preview (transcript.txt · Sample)</h4>
+              <div class="dash-transcript">
+                <div class="tr-line"><span class="tr-time">09:00:00</span><span>[환자 구간 1 · 0–480초] 안녕하세요, 어디가 불편해서 오셨나요?</span></div>
+                <div class="tr-line"><span class="tr-time">09:05:12</span><span>혈압약은 매일 아침 빠짐없이 드시고 계신가요? 어지러움은 없으셨고요?</span></div>
+                <div class="tr-line"><span class="tr-time">09:10:34</span><span>오늘 혈압 126/78로 안정적입니다. 동일 용량으로 30일분 처방하겠습니다.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="view-soap" class="showcase-panel">
+            <div class="showcase-split">
+              <div class="soap-item"><div class="soap-label">1. 주요 호소 (Subjective)</div><div class="soap-text">정기 고혈압 약물 처방 및 경과 확인을 위해 내원. 두통·어지러움 없음.</div></div>
+              <div class="soap-item"><div class="soap-label">2. 문진 내용 (History)</div><div class="soap-text">기존 혈압약 매일 아침 규칙적 복용 중. 특이 부작용 호소 없음.</div></div>
+              <div class="soap-item"><div class="soap-label">3. 진찰 및 평가 (Assessment)</div><div class="soap-text">금일 혈압 126/78 mmHg로 조절 양호.</div></div>
+              <div class="soap-item"><div class="soap-label">4. 처치 및 계획 (Plan)</div><div class="soap-text">기존 혈압약 동일 용량 30일분 유지 처방. 한 달 후 재내원 안내.</div></div>
+            </div>
+          </div>
+
+          <div id="view-history" class="showcase-panel">
+            <div class="dash-card">
+              <h4>Verified Output Archive (Sample)</h4>
+              <div class="mini-row"><strong>2026/12/11/session_090000_AM</strong><span>8 Opus · summary.txt · .verified</span></div>
+              <div class="mini-row"><strong>2026/12/10/session_140000_PM</strong><span>8 Opus · summary.txt · .verified</span></div>
+              <div class="mini-row"><strong>2026/12/10/session_090000_AM</strong><span>8 Opus · summary.txt · .verified</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Security & Privacy -->
+    <section id="security" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="sec_heading">Your conversations deserve the highest level of care.</h2>
+          <p data-i18n="sec_sub">Designed around local-first processing, explicit integrity checks, and privacy-conscious clinical defaults.</p>
+        </div>
+
+        <div class="security-grid">
+          <div class="security-item">
+            <h3>Local-First Processing</h3>
+            <p>Audio capture, Whisper STT, and Ollama LLM inference execute locally on your clinic PC with localhost-only endpoint enforcement.</p>
+          </div>
+          <div class="security-item">
+            <h3>Privacy-Filtered Logs</h3>
+            <p>Sensitive identifiers such as patient names, phone numbers, and resident IDs are automatically masked before writing to logs.</p>
+          </div>
+          <div class="security-item">
+            <h3>SHA-256 Verified Cleanup</h3>
+            <p>Temporary plaintext WAV and text artifacts are purged only after destination files pass full size and SHA-256 verification.</p>
+          </div>
+          <div class="security-item">
+            <h3>Controlled Access & Uninstall</h3>
+            <p>Uses Windows Credential Manager for secrets and supports selective removal (program-only or full local data wipe).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Final CTA -->
+    <section class="final-cta">
+      <div class="container">
+        <h2 data-i18n="final_heading">Make every recording count.</h2>
+        <p data-i18n="final_sub">Download Recodoc for Windows 10/11. Includes bundled FFmpeg, in-app local LLM manager, and automatic updates.</p>
+        <a class="btn btn-accent" data-download-link href="https://github.com/daytology-code/Recodoc/releases/download/v1.2.6/Recodoc_Setup_v1.2.6.exe">
+          <span data-i18n="final_cta">Start Your Workflow</span>
+          (<span data-version>v1.2.6</span> · <span data-size>78.62 MB</span>)
+        </a>
+
+        <div class="checksum-strip">
+          <span>SHA-256:</span>
+          <code data-sha256>68aeac07cd0e797ed3c9c083dc0b767e92c71da0a36e804cef996eba2158ddc7</code>
+          <button type="button" id="copy-sha256" class="btn btn-secondary btn-sm">Copy SHA-256</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand-mark" style="font-size:0.86rem;">RECODOC.</span>
+      <div class="footer-links">
+        <a href="#top">Product</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#security">Security</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#security">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

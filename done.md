@@ -1,0 +1,143 @@
+# Done Log
+
+## 2026-12-10
+- **코드·아키텍처·보안·UI/UX 종합 검증 완료**
+  - 테스트 스위트 검증 (`python -m pytest` 25/25 passed, `pyproject.toml` `pythonpath` 누락 확인)
+  - 전 모듈(`system/`, `storage/`, `recording/`, `ai/`, `tasks/`, `app/`) 정적 코드 리뷰 및 `v1_1_2_tdd.md` 명세 대조
+  - 치명적 기능 결함 6건, 보안/개인정보(PHI) 취약점 7건, UI/UX 디자인 개선점 7건 도출 및 리포트 정리
+- **TDD · DDD 기반 코드·보안·디자인 전면 수정 및 검증 완료**
+  - **DDD 계층 분리**: `domain/models.py` (`SessionStatus`, `Session`, `BLOCKING_STATUSES`), `domain/repositories.py` (`SessionRepository`) 신설 및 `system/database.py` Repository 메서드 구현
+  - **치명적 버그 수정**: `pyproject.toml` `pythonpath` 추가, `system/scheduler.py` 연장 종료(`extend`) 이벤트 발행, `system/power_manager.py` `RECORDING`/`PROCESSING` 종료 차단, `tasks/pipeline.py` `timeline.wav` 중복 포함 방지 및 검증 후 로컬 PHI(`timeline.wav`, `transcript.txt`, `summary.txt`, `*.opus`) 파기, `recording/recorder_proc.py` 예외 시 `finally` 안전 정리
+  - **보안 강화**: `system/logger.py` 마스킹 패턴 강화 및 전 모듈 에러 마스킹 연동, `ai/summary_worker.py` 로컬호스트 화이트리스트(`validate_ollama_endpoint`) 및 `<transcript>` 프롬프트 샌드박싱, `storage/output_storage.py` `verify_session` Path Traversal 차단, `recording/encoder.py` `resolve()`+`timeout`, `system/startup.py` `task_name` 검증
+  - **컨트롤러 및 임상용 UI/UX 개편**: `app/controller.py` 비블로킹 중단·자동/수동 스케줄 분리·`update_schedule`·`should_trigger_shutdown` 구현, `app/gui.py` 모던 라이트 카드 UI·고시인성 REC 배지·2행 스케줄 그리드·버튼 상태 제어·7단계 진행률 바·`F9`/`Ctrl+R` 단축키·30초 자동 종료 카운트다운·녹음 중 창 닫기 확인 구현
+  - **검증 결과**: `pytest` **37/37 passed (1.38s)**, Tkinter `GUI_SMOKE_OK` 통과
+- **Ollama 설치 및 `qwen2.5:7b-instruct-q4_K_M` 모델 배포·연동 검증 완료**
+  - GPU 사양 확인: NVIDIA GeForce RTX 4070 SUPER (12GB VRAM)
+  - Ollama 0.40.21 설치 및 로컬 서버(`127.0.0.1:11434`) 가동
+  - `qwen2.5:7b-instruct-q4_K_M` (4.7GB) 다운로드 및 무결성 확인
+  - `ai.summary_worker.summarize()` 실전 요약 테스트 통과 및 `keep_alive: 0` VRAM 자동 해제(`ollama ps` 비어 있음) 확인
+- **FFmpeg 설치, 런타임 의존성 완비 및 실전 E2E 버그 2건 TDD 수정 완료**
+  - `ffmpeg 9.1-essentials` 설치 (`%LOCALAPPDATA%\Programs\ffmpeg\bin`) 및 사용자 `PATH` 영구 등록
+  - `keyring` 패키지 설치 (`sounddevice`, `faster_whisper`, `keyring` 전원 준비 완료)
+  - 실전 검증 중 발견한 런타임 버그 2건 TDD 수정:
+    1. `recording/encoder.py`: `.opus.tmp` 출력 시 `-f opus` 명시 추가 (실전 WAV→Opus 395 bytes 변환 성공)
+    2. `storage/credentials.py`: `WinVaultKeyring` (`keyring.backends.Windows`) 인식하도록 모듈명 포함 검증 수정
+  - 전체 테스트: `pytest` **39/39 passed (1.75s)**
+- **병원 실전 운영 고도화(요일별 스케줄 · 전사 타임스탬프 · 120초 무음 분할 · Windows 자동 실행) 완료**
+  - `system/config.py`, `system/scheduler.py`, `config.json`: 월~금(`09:00`~`13:10` / `13:50` 후처리 일시중단 / `14:00`~`18:10` 완료 후 자동 종료), 토요일(`09:00`~`13:10` 완료 후 자동 종료), 일요일 휴무 적용
+  - `ai/transcript_formatter.py`, `tasks/pipeline.py`: 전사문에 `[HH:MM:SS | +경과시간]` 주기적(5분) 및 30초 이상 침묵 후 자동 타임스탬프 삽입 + 120초 이상 무음 구간 자동 감지해 환자 분할 연동
+  - `system/startup.py`, `app/controller.py`, `app/gui.py`: `pythonw.exe` 기반 Windows 시작 시 자동 실행 등록/해제/조회 기능 및 GUI 체크박스 연동
+  - 검증: `pytest` **43/43 passed (1.74s)**, `GUI_SMOKE_OK` 통과
+- **저장 폴더 열기 기능 및 크롬 브라우저 스타일 UI 개편·실행 완료**
+  - `app/controller.py`: `open_output_dir()` 구현 (폴더 검증/생성 후 Windows 탐색기 실행)
+  - `app/gui.py`: Google Chrome 라이트 테마 스타일 적용 (상단 탭 바, Omnibox 주소창 저장 폴더 경로 + `[📂 폴더 열기]`/`[폴더 변경]` + `Ctrl+O` 단축키, 퀵 제어 바, Material 카드 UI)
+  - 검증 및 실행: `pytest` **44/44 passed (1.75s)**, `GUI_SMOKE_OK`, 새 크롬 스타일 앱 실행 완료
+- **`pbakaus/impeccable` 원칙 기반 PySide6 Chrome Refresh UI 전면 업그레이드 완료**
+  - `pbakaus/impeccable` 다운로드 및 `mode-operate.md`, `craft-floor.md` 디자인 원칙 적용
+  - `app/gui_icons.py`: 1.75px stroke 일관된 인라인 SVG 아이콘 시스템 구축 (이모지 전면 제거)
+  - `app/gui_theme.py`: Chrome Refresh 쿨 블루 틴트 팔레트(`#D3E3FD`/`#EDF2FA`/`#0B57D0`), WCAG ≥ 4.5:1 대비, 커스텀 스크롤바·포커스 링 QSS 구축
+  - `app/gui.py`: PySide6 `RecordMedWindow` 구현 — Chrome 쉘(둥근 탭 + Pill Omnibox + `[폴더 열기]`), 2단 Operate 워크스페이스, 7단계 수평 파이프라인 스테퍼, 요일별 진료 시간표, 오프셋 소프트 그림자
+  - 검증 및 실행: `tests/test_m8_impeccable_ui.py` 추가, `pytest` **47/47 passed (2.09s)**, 새 PySide6 앱 실행 완료
+- **상용 앱 수준 UI/UX 정밀 폴리싱 완료 (시각 캡처 검증 기반)**
+  - `app/gui_widgets.py`: Material 3 / Chrome 애니메이션 `ToggleSwitch`, 실시간 오디오 파형 `WaveformStrip` 구현
+  - `app/gui.py`, `app/gui_theme.py`, `app/gui_icons.py`: 진짜 크롬 멀티 탭(`진료 녹음` / `저장된 기록` — 요약·전사문 앱 내 미리보기), Omnibox 경로 복사·새로고침 아이콘, 둥근 툴바 버튼 보정, 연결선 7단계 스테퍼, 둥근 행 진료 시간표, 하단 시스템 상태 바(`AI 엔진`·`FFmpeg`·`자동 스케줄`) 완성
+  - 검증 및 실행: `pytest` **47/47 passed (2.03s)**, `ui_before.png` → `ui_after.png` 시각 검증 완료, 최종 앱 실행 중
+- **원클릭 실행 런처 및 바탕화면 바로가기 구성 완료**
+  - `app/launcher.py`: FFmpeg/Ollama `PATH` 자동 보정 + Ollama 미실행 시 콘솔 없이(`CREATE_NO_WINDOW`) 백그라운드 자동 기동 + 프로젝트 루트 작업 디렉토리 고정
+  - `RecordMed.pyw`, `RecordMed.bat`, `main.py` 통합 및 `system/startup.py` 연동
+  - Windows 바탕화면 바로가기 생성: `C:\Users\neff\Desktop\Record Med.lnk` (콘솔 창 없이 즉시 실행)
+  - 검증: `tests/test_m9_launcher.py` 추가, `pytest` **50/50 passed (2.00s)**
+- **Ollama 연결 거부(`WinError 10061`) 자동 복구 및 「오류·시스템 로그」 탭 추가 완료**
+  - `app/launcher.py`, `ai/summary_worker.py`: Ollama 미실행 시 `ollama serve` 자동 기동 및 최대 15초 응답 대기 후 요약 호출 (`WinError 10061` 원천 차단)
+  - `system/logger.py`, `system/database.py`, `app/controller.py`: `work/record_med.log` 마스킹 로테이션 파일 로거, DB 오류 조회(`get_task_errors`), 실패 세션 원클릭 재처리(`retry_failed_sessions`) 구현
+  - `app/gui.py`, `app/gui_icons.py`: 크롬 3번째 탭 **「오류·시스템 로그」** 추가 (DB 오류 내역 + `[실패 세션 재처리]` + 상세 파일 로그 뷰어 + `[로그 복사]`)
+  - 검증: `tests/test_m10_ollama_autostart_and_log_tab.py` 추가, `pytest` **54/54 passed (2.18s)**, `OLLAMA_LIVE: True` 확인
+- **터미널 창 깜빡임 완전 제거 및 Chrome 스타일 스플래시 로딩 화면 구현 완료**
+  - `system/startup.py`, `recording/encoder.py`: 모든 `subprocess.run`에 `CREATE_NO_WINDOW` 플래그 적용 (앱 실행 및 Opus 인코딩 시 검은 콘솔 창 깜빡임 완전 제거)
+  - `RecordMed.vbs`: 콘솔 창 없이 바로 실행되는 VBScript 런처 추가 (바탕화면 `Record Med` 바로가기 역시 `pythonw.exe` 직결로 무콘솔 실행)
+  - `app/gui_splash.py`, `app/launcher.py`: 프레임리스 둥근 카드 + 슬림 Chrome Blue 로딩 선(`SplashScreen`) 및 백그라운드 `BootWorker`로 FFmpeg/Ollama 준비 후 메인 창 매끄럽게 전환
+  - 검증: `tests/test_m11_no_console_and_splash.py` 추가, `pytest` **57/57 passed (0 warnings, 2.16s)**
+- **최종 코드 최적화 · 오류 검증 · 테스트/중복 파일 정리 완료**
+  - 정적 AST 분석 및 미사용 import 4건 제거 (`ai/stt_worker.py`, `system/database.py`, `tasks/pipeline.py`, `tasks/task_manager.py`)
+  - UI 핫패스 최적화: `app/gui_icons.py` SVG 렌더링 `@lru_cache` 적용, `app/gui.py` `_set_badge()` 상태 변경 시에만 갱신 및 비녹음 시 `glob` 디스크 스캔 생략
+  - 최적화 직후 최종 회귀 검증: `pytest` **57/57 passed (0 warnings, 2.21s)**
+  - 정리 완료: `tests/` 디렉토리 및 중복/구형 파일(`RecordMed.bat`, `RecordMed.vbs`, `v1_1_2_tdd.md`) 제거
+  - 최종 검증: 전체 `compileall` + `py_compile RecordMed.pyw` + `FINAL_SMOKE_OK` 통과
+- **레퍼런스 기반 다크 더스크(Dark Dusk) · 민트 · 앰버 디자인 전면 개편 완료**
+  - `app/gui_theme.py`, `app/gui.py`: 깊은 슬레이트 블루↔웜 모브/플럼 대각선 그라데이션 배경, 반투명 다크 글래스 패널, 얇은 라이트 산세리프 타이포그래피 적용
+  - `app/gui_widgets.py`, `app/controller.py`: 48눈금 + 앰버→시안 아크 + 흰 노브 + 민트 마이크 `RecordingDial`(클릭 토글), 인라인 민트 텔레메트리(`시간 | MB | 구간·마커`), 좌측 순백/우측 앰버 듀얼 톤 `WaveformStrip`, 민트 `ToggleSwitch` 구현
+  - `app/gui_splash.py`: 동일한 다크 더스크 그라데이션 + 민트 로딩 선으로 스플래시 화면 통일
+  - 기존 기능/버튼(3개 탭, 폴더 열기/변경/복사, 녹음 시작/종료/다음환자/연장, 7단계 스테퍼, 요일 스케줄, 자동 종료/자동 실행, 마스킹 로그) 100% 보존 및 `ui_dusk_after.png` 시각 검증 완료
+- **프레임리스(Frameless) 위젯 헤더 및 커스텀 닫기(`✕`) 버튼 적용 완료**
+  - `app/gui.py`, `app/gui_icons.py`, `app/gui_theme.py`: Windows 기본 제목 표시줄 제거(`FramelessWindowHint`), 상단 탭 바 드래그 이동·더블클릭 최대화(`_DraggableTabStrip`), 우측 커스텀 최소화(`—`)/최대화(`□`)/닫기(`✕`) 버튼, 우측 하단 `QSizeGrip` 추가
+  - 검증: `compileall` + `FRAMELESS_SMOKE_OK` 통과 및 실행 완료
+  - 네 귀퉁이 18px 안티앨리어싱 둥근 모서리(`WA_TranslucentBackground` + `QPainterPath.addRoundedRect` + 상/하단 바 라운딩 + 1px 반투명 헤어라인 테두리) 적용 및 `ROUNDED_CORNERS_OK` 확인
+- **상용 리브랜딩(`Recodoc`), 커스텀 아이콘 제작 및 Windows 설치 파일(`Recodoc_Setup_v1.1.exe`) 빌드 완료**
+  - `assets/recodoc.ico`, `assets/recodoc.png`: 다크 더스크 그라데이션 + 앰버→시안→민트 아크 + 민트 마이크 + 메디컬 크로스 16~256px 멀티 해상도 상용 아이콘 제작 및 시각 검증
+  - 전 모듈 `Recodoc` 리브랜딩 (`Recodoc.pyw`, `app/gui.py`, `app/gui_splash.py`, `app/launcher.py`, `system/startup.py`, `storage/credentials.py`), `multiprocessing.freeze_support()` 및 frozen 실행 시 `%LOCALAPPDATA%\Recodoc` 안전 경로 분기 적용
+  - PyInstaller 독립 실행 패키지 `dist/Recodoc/Recodoc.exe` (`bin/ffmpeg.exe` + `setup_ollama.bat` 번들) 빌드 완료
+  - Inno Setup 6 Windows 단일 설치 마법사 **`dist/Recodoc_Setup_v1.1.exe`** 빌드 완료 (시작 메뉴 · 바탕화면 바로가기 · 프로그램 제거 · 로컬 AI 원클릭 설치 옵션 포함)
+  - 바탕화면 `Recodoc.lnk` 생성 및 `Recodoc.exe` 실행 검증 완료
+- **초경량 설치 파일(`118.98 MB`) 빌드 · 설치 화면 퍼센트 바 · 앱 내장 「AI 모델」 다운로드/업데이트 시스템 완료**
+  - `domain/ai_models.py`, `ai/model_manager.py`: PC GPU/VRAM 자동 감지 및 맞춤 모델 추천, Ollama 자동 무인 설치, `POST /api/pull` 기반 실시간 `%` 스트리밍 다운로드·버전 업데이트·삭제 구현
+  - `app/gui_models_tab.py`, `app/gui.py`, `system/config.py`, `app/controller.py`: 상단 **「AI 모델」** 탭(실시간 퍼센트 바 · 추천/설치 목록 · 새 모델 직접 추가 · 동적 모델 전환) 구현 및 TDD 5/5 통과 후 임시 테스트 정리
+  - `packaging/Recodoc.iss`: 설치 마법사 진행 바 하단에 실시간 **`Recodoc 설치 진행 중... 0% ~ 100%`** 퍼센트 표시 추가
+  - 격리된 최소 가상환경 빌드 결과: **`dist/Recodoc_Setup_v1.2.exe` (118.98 MB)** — 기존 1,809 MB 대비 **93.4% 경량화** 달성 및 `Recodoc.exe` 실행 확인 완료
+
+## 2026-12-11
+- **`STT worker exited with code 1` 근본 원인 수정 및 `Recodoc_Setup_v1.2.exe` 재빌드 완료**
+  - 원인: `venv_recodoc_build`의 최신 `PyAV(av)`에서 `faster-whisper` 내부 `av.open(..., metadata_errors="ignore")`가 `TypeError` 발생 + frozen 빌드 CUDA DLL 경로 탐색 및 `stt_error` 상세 메시지 전파 미흡
+  - `ai/stt_worker.py`: 16kHz PCM WAV를 `wave`+`numpy`로 직접 로드해 `PyAV` 의존성 완전 우회, `_register_cuda_dll_dirs()`, `--windowed` `_ensure_stdio()`, CUDA 실패 시 `cpu/int8` 자동 폴백 추가
+  - `tasks/pipeline.py`: `stt_error` 이벤트 상세 원인을 DB 및 로그에 그대로 전파하도록 개선
+  - 검증 및 재빌드: 오늘 실제 녹음 `segment_0000.wav` CUDA 전사 성공(`REAL_STT_TEST_OK`), **`dist/Recodoc_Setup_v1.2.exe` (118.97 MB)** 재빌드 및 `Recodoc.exe` 실행 완료
+- **녹음 분할 단위 30분(`segment_minutes = 30`) 적용 및 무중단 설치 파일(`v1.2.1`) 빌드 완료**
+  - `system/config.py`, `recording/recorder_proc.py`, `app/controller.py`, `config.json`: 기본 분할 단위를 1분 → **30분(1800초)**으로 변경 (`config.json`에서 조정 가능)
+  - 14:00 오후 진료 녹음을 중단시키지 않고 격리 빌드 완료 → **`dist/Recodoc_Setup_v1.2.1.exe` (118.97 MB)** (`SAFE_BUILD_V121_OK`)
+- **최종 코드 최적화 · 전수 오류 검증 · 설치 파일 실전 E2E 검증 완료**
+  - 코드 최적화: `app/gui_widgets.py` 미사용 import 2건 제거, `ai/stt_worker.py` `_load_wav_audio()` 중간 버퍼 즉시 해제 및 제자리 연산으로 피크 RAM ~460MB 절감, `app/gui_models_tab.py` GPU 정보 지연 조회(Lazy) 적용으로 부팅 속도 향상, 구형 `Recodoc_Setup_v1.2.exe` 정리
+  - 코드·UI 오류 검증: `compileall` + 전수 AST(이슈 0건) + 4개 탭 스모크 테스트(`CODE_AND_UI_ALL_OK`) 통과
+  - 설치 파일 실전 E2E 검증: `Recodoc_Setup_v1.2.1.exe` 임시 샌드박스 무인 설치(`INSTALL_EXIT:0`) → 필수 5대 파일(`Recodoc.exe`, `bin\ffmpeg.exe`, `assets\recodoc.ico`, `setup_ollama.bat`, `unins000.exe`) 누락 0건 → 무인 제거(`UNINSTALL_EXIT:0`, `INSTALLER_E2E_VERIFIED_OK`) 통과
+- **선택형 언인스톨(프로그램만 제거 / 모든 정보 제거) 및 `Recodoc_Setup_v1.2.2.exe` 빌드·실전 검증 완료**
+  - `packaging/Recodoc.iss`: 제어판/시작 메뉴 `Recodoc 제거` 실행 시 Windows 자동 실행 작업(`schtasks`) 자동 삭제 + 선택 다이얼로그(`[아니오] 프로그램만 제거` vs `[예] 설정·DB·로그·로컬 녹음 데이터까지 완전 삭제`) 구현
+  - 직전 코드 최적화 포함 무중단 빌드 → **`dist/Recodoc_Setup_v1.2.2.exe` (118.98 MB)**
+  - 실전 샌드박스 E2E 검증: `MODE1_PROGRAM_ONLY_OK:True`, `MODE2_PURGE_ALL_OK:True` 통과
+- **Recodoc 공식 랜딩 페이지(`web/`) · 앱 자동 업데이트 시스템 · 1클릭 릴리스 스크립트 완성**
+  - 자동 업데이트 (`domain/updater.py`, `system/updater.py`, `system/config.py`, `app/gui.py`): 백그라운드 `latest.json` 체크(HTTPS 강제) → 상단 민트 배너 안내 → 녹음/후처리 중 안전 차단 → 실시간 `%` 다운로드 + SHA-256 무결성 검증 → `/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS` 자동 설치·재시작
+  - 1클릭 릴리스 스크립트 (`packaging/release.ps1`): 버전 업 → PyInstaller/Inno Setup 빌드 → SHA-256 자동 계산 → `web/latest.json` 자동 갱신
+  - 공식 랜딩 페이지 (`web/index.html`, `web/styles.css`, `web/app.js`, `web/latest.json`, `web/assets/recodoc.png`): Recodoc 다크 더스크 브랜드 시스템, 시맨틱/반응형/인쇄/모션감소 준수, 실제 v1.2.2 SHA-256 연동
+  - 검증: `test_m13_updater.py` 3/3 통과 후 임시 테스트 정리, `compileall` + `WEB_AND_UPDATER_ALL_OK` 통과
+- **「Windows 시작 시 자동 실행」 토글 오류 수정 완료**
+  - 원인: `schtasks /Create /SC ONLOGON`이 일반 사용자 권한에서 액세스 거부 및 한글 CP949 디코딩 오류 발생
+  - 수정: `system/startup.py`를 Windows 사용자 시작프로그램 레지스트리(`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, `winreg`)로 전환해 관리자 권한 없이 즉시·무오류 등록/해제 지원, `packaging/Recodoc.iss` 언인스톨 시 레지스트리 자동 정리 추가
+  - 검증: 전 토글(자동 스케줄·토요일·시작 시 자동 실행) ON/OFF 왕복 검증 `ALL_TOGGLES_OK_ZERO_ERRORS` 통과
+
+- **[2026-12-11] Phase 25 — Apple + Linear + Notion 프리미엄 웹 랜딩 페이지 전면 개편 및 데스크톱 앱 Charcoal 톤 통일**
+  - 마케팅 웹 (`web/index.html`, `web/styles.css`, `web/app.js`): Warm White (`#F5F5F3`) / Near Black (`#171717`) / Muted Blue (`#647FA8`) + Charcoal (`#111318`) 제품 프레임, EN 기본 + KR 실시간 토글, 6개 섹션(Hero, 2열 Value Proposition, 4단계 Workflow, 4탭 인터랙티브 Showcase, Security & Privacy, Final CTA + `latest.json` SHA-256 검증) 구축
+  - 데스크톱 앱 (`app/gui_theme.py`, `app/gui_widgets.py`, `app/gui_splash.py`, `app/gui.py`): Charcoal (`#111318`) / Surface (`#1C2028`) / Border (`#2A2F3A`) / Muted Blue (`#647FA8`) 통합 디자인 적용, `RecordingDial`·`WaveformStrip`·`ToggleSwitch`·`SplashScreen`·가로/세로 스크롤바 톤 통일
+  - 검증: `compileall` 통과, AST 미사용 import 0건, PySide6 오프스크린 4탭+스플래시 스모크 테스트 및 렌더링 스크린샷 시각 점검 완료 (진행 중인 진료 녹음 프로세스 무간섭)
+
+- **[2026-12-11] Phase 26 — 웹 디자인 기반 Inno Setup 설치 마법사 리디자인 및 `Recodoc_Setup_v1.2.3.exe` 빌드/검증**
+  - 커스텀 설치 마법사 그래픽 생성: [setup_wizard_sidebar.bmp](file:///c:/Users/neff/Desktop/Dev/record_med/assets/setup_wizard_sidebar.bmp) (Charcoal `#111318` + `RECODOC.` + Muted Blue 파형 + `"Every conversation. Every detail."`) 및 [setup_wizard_small.bmp](file:///c:/Users/neff/Desktop/Dev/record_med/assets/setup_wizard_small.bmp)
+  - 설치 마법사 스타일링 ([Recodoc.iss](file:///c:/Users/neff/Desktop/Dev/record_med/packaging/Recodoc.iss), [release.ps1](file:///c:/Users/neff/Desktop/Dev/record_med/packaging/release.ps1)): Warm White (`#F5F5F3`) 캔버스, Near Black (`#171717`) / Gray (`#777777`) / Muted Blue (`#647FA8`) 타이포그래피·진행률 퍼센트 표시, `"녹음부터 기록까지, 더 간결하게."` 문구 통일
+  - `v1.2.3` 빌드 및 웹 동기화: [Recodoc_Setup_v1.2.3.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.3.exe) (`119.04 MB`, SHA-256 `a355ce931dfefa51dd4efffe9444258d9ecd87b4c73d48dfaa9aef5f22897420`), [latest.json](file:///c:/Users/neff/Desktop/Dev/record_med/web/latest.json) · [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html) · [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js) 동기화
+  - 검증: 격리 샌드박스 설치·제거 E2E 통과 (`INSTALL_EXIT: 0`, `UNINSTALL_EXIT: 0`, `SANDBOX_CLEAN: True`)
+
+- **[2026-12-11] Phase 27 — 코드 검증·최적화 및 배포 파일 경량화 (`Recodoc_Setup_v1.2.4.exe`)**
+  - 외부 `ffmpeg.exe` (`105.5 MB`) 완전 제거: [encoder.py](file:///c:/Users/neff/Desktop/Dev/record_med/recording/encoder.py)를 `faster-whisper` 의존성으로 이미 포함되는 `PyAV`(`libopus`) 직접 인코딩으로 교체(TDD)
+  - 코드·구조 정리: 중복 진입점 `main.py` 삭제, [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)·[gui_splash.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_splash.py)·[launcher.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/launcher.py)·[README.md](file:///c:/Users/neff/Desktop/Dev/record_med/README.md)·[pyproject.toml](file:///c:/Users/neff/Desktop/Dev/record_med/pyproject.toml) FFmpeg 잔여 참조 정리
+  - 동결 자가 진단 추가: [selftest.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/selftest.py) 및 [Recodoc.pyw](file:///c:/Users/neff/Desktop/Dev/record_med/Recodoc.pyw) `--self-test` 옵션
+  - 패키징 경량화 ([release.ps1](file:///c:/Users/neff/Desktop/Dev/record_med/packaging/release.ps1), [Recodoc.iss](file:///c:/Users/neff/Desktop/Dev/record_med/packaging/Recodoc.iss)): 미사용 Qt DLL(`opengl32sw.dll`, `Qt6Quick`, `Qt6Qml`, `Qt6Pdf`, `Qt6Network` 등)·플러그인·비한국어 번역·`hf_xet` 제거 및 `[InstallDelete]` 구버전 잔재 정리 추가
+  - 경량화 결과: 압축 전 번들 `454.5 MB → 291.9 MB` (`-35.8%`), 설치파일 [Recodoc_Setup_v1.2.4.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.4.exe) `119.04 MB → 78.65 MB` (`-33.9%`)
+  - 검증: `compileall` 0 오류, AST 미사용 import 0건(36개 파일), 단위 테스트 3/3 통과, PySide6 오프스크린 4탭 스모크 통과, 샌드박스 설치 + 동결 `Recodoc.exe --self-test`(`RESULT: PASS`) + 완전 제거 E2E 통과
+
+- **[2026-12-11] Phase 28 — 중복 실행 방지 · Charcoal 브랜드 아이콘 통일 · HiDPI 그래픽/폰트 해상도 개선 (`Recodoc_Setup_v1.2.5.exe`)**
+  - 중복 실행 방지 (TDD/DDD): [single_instance.py](file:///c:/Users/neff/Desktop/Dev/record_med/system/single_instance.py) Windows Named Mutex(`Local\Recodoc_SingleInstance_Mutex`) 구현 및 [launcher.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/launcher.py) 연동 — 이미 실행 중이면 새 창을 띄우지 않고 기존 `Recodoc` 창을 복원·전면 활성화
+  - 브랜드 아이콘 통일: [recodoc.ico](file:///c:/Users/neff/Desktop/Dev/record_med/assets/recodoc.ico) (`16~256px` 멀티해상도), [recodoc.png](file:///c:/Users/neff/Desktop/Dev/record_med/assets/recodoc.png), [web/assets/recodoc.png](file:///c:/Users/neff/Desktop/Dev/record_med/web/assets/recodoc.png)를 Charcoal(`#111318`) + White + Muted Blue(`#647FA8`) 미니멀 5바 파형 엠블럼으로 전면 교체
+  - HiDPI 그래픽·글씨체 고해상도화: [launcher.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/launcher.py)(`PassThrough` HiDPI + `PreferFullHinting`·`PreferQuality`), [gui_icons.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_icons.py)(SVG 2x DPR 렌더링), [gui_splash.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_splash.py)(스플래시 로고 2x DPR), [gui_widgets.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_widgets.py)(`SmoothPixmapTransform`), [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)(얇은 `Segoe UI Light` 제거)
+  - 빌드 및 E2E 검증: [Recodoc_Setup_v1.2.5.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.5.exe) (`78.6 MB`), 단위 테스트 4/4 통과, AST 미사용 import 0건(37개 파일), 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과
+
+- **[2026-12-11] Phase 29 — 전사 전용 기본 모드 · Pro AI 요약 유료 잠금 · 15초 공백 타임스탬프 강화 (`Recodoc_Setup_v1.2.6.exe`)**
+  - 공백 감지 타임스탬프 (TDD): [transcript_formatter.py](file:///c:/Users/neff/Desktop/Dev/record_med/ai/transcript_formatter.py) — `15초` 이상 무음 공백 후 대화 재개 시 빈 줄 문단 분리 + `[HH:MM:SS | +MM:SS] (공백 ... 후 대화 시작)` 헤더 자동 삽입
+  - 전사 전용 기본 모드 & Pro 잠금 (TDD): [config.py](file:///c:/Users/neff/Desktop/Dev/record_med/system/config.py)(`ai_summary_enabled=False`, `transcript_gap_seconds=15.0`), [pipeline.py](file:///c:/Users/neff/Desktop/Dev/record_med/tasks/pipeline.py), [controller.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/controller.py) — 기본 모드에서 Ollama/LLM 호출 없이 전사·타임스탬프·무결성 검증까지 완결
+  - UI & 빠른 시작: [gui.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui.py)(`AI 자동 요약 [PRO · 예정]` 잠금 토글 행, 단계명 `4 정리`), [gui_splash.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_splash.py)·[launcher.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/launcher.py)(기본 모드에서 Ollama 8초 부팅 대기 제거)
+  - 빌드 및 E2E 검증: [Recodoc_Setup_v1.2.6.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.6.exe) (`78.62 MB`), 단위 테스트 8/8 통과, AST 미사용 import 0건, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과

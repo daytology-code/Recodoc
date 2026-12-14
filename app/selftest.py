@@ -7,9 +7,12 @@ import tempfile
 import traceback
 import wave
 
-import av
-
-from recording.encoder import encode_opus
+try:
+    import av
+    _AV_IMPORT_ERROR: Exception | None = None
+except ImportError as _exc:  # PyAV 누락 시에도 셀프테스트 리포트는 생성되어야 함
+    av = None
+    _AV_IMPORT_ERROR = _exc
 
 
 def _generate_sine_wav(path: Path, *, sample_rate: int = 16000, seconds: float = 1.0) -> None:
@@ -41,6 +44,10 @@ def run_selftest(report_path: str | Path) -> int:
             lines.append(f"FAIL {name}: {exc}\n{traceback.format_exc()}")
 
     def _check_opus() -> str:
+        if av is None:
+            raise RuntimeError(f"PyAV(av) 모듈 누락: {_AV_IMPORT_ERROR}")
+        from recording.encoder import encode_opus
+
         with tempfile.TemporaryDirectory(prefix="recodoc_selftest_") as td:
             td_path = Path(td)
             wav_p = td_path / "tone.wav"

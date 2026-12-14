@@ -2,16 +2,46 @@ from __future__ import annotations
 
 import math
 
-from PySide6.QtCore import Property, QEasingCurve, QPointF, QPropertyAnimation, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtCore import Property, QEasingCurve, QEvent, QObject, QPointF, QPropertyAnimation, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QIcon, QPainter, QPen
 from PySide6.QtWidgets import QAbstractButton, QWidget
 
 from .gui_icons import make_pixmap
 from .gui_theme import TOKENS
 
 
+def waveform_envelope(x: float, head_x: float, width: float) -> float:
+    """Gaussian envelope around the play head; safe when width <= 0 (no ZeroDivisionError)."""
+    spread = width * 0.35
+    if spread <= 0:
+        return 1.0
+    return 0.35 + 0.65 * math.exp(-((x - head_x) / spread) ** 2)
+
+
+class _HoverIconFilter(QObject):
+    """Swaps a button icon on hover (Qt's QIcon.Active mode is focus-based, not hover-based)."""
+
+    def __init__(self, button: QAbstractButton, normal: QIcon, hover: QIcon):
+        super().__init__(button)
+        self._normal = normal
+        self._hover = hover
+
+    def eventFilter(self, obj, event) -> bool:
+        etype = event.type()
+        if etype == QEvent.Type.Enter:
+            obj.setIcon(self._hover)
+        elif etype == QEvent.Type.Leave:
+            obj.setIcon(self._normal)
+        return False
+
+
+def install_hover_icon(button: QAbstractButton, normal: QIcon, hover: QIcon) -> None:
+    button.setIcon(normal)
+    button.installEventFilter(_HoverIconFilter(button, normal, hover))
+
+
 class ToggleSwitch(QAbstractButton):
-    """Restrained Linear-style pill toggle switch (Charcoal track + Muted Blue active)."""
+    """Restrained pill toggle switch (light track + Muted Blue active), matching the web palette."""
 
     def __init__(self, parent: QWidget | None = None, *, checked: bool = False):
         super().__init__(parent)
@@ -55,13 +85,13 @@ class ToggleSwitch(QAbstractButton):
         w, h = self.width(), self.height()
 
         if self.isChecked():
-            track_color = QColor(TOKENS["primary"] if self.isEnabled() else "#3B4659")
+            track_color = QColor(TOKENS["primary"] if self.isEnabled() else "#B9C4D6")
             border_color = track_color
             knob_color = QColor("#FFFFFF")
         else:
-            track_color = QColor("#111318")
-            border_color = QColor("#363D4B")
-            knob_color = QColor("#A5A9B2")
+            track_color = QColor("#E4E4DF")
+            border_color = QColor("#D4D4CE")
+            knob_color = QColor("#FFFFFF")
 
         track_rect = QRectF(1.0, 1.0, w - 2.0, h - 2.0)
         painter.setPen(QPen(border_color, 1.0))
@@ -78,7 +108,7 @@ class ToggleSwitch(QAbstractButton):
 
 
 class RecordingDial(QWidget):
-    """Minimalist precision recording dial in Charcoal + Muted Blue (red when active)."""
+    """Minimalist precision recording dial in Warm White + Muted Blue (red when active)."""
 
     clicked = Signal()
 
@@ -111,7 +141,7 @@ class RecordingDial(QWidget):
         ring_r = outer_r - 7.0
 
         # 36 subtle precision ticks
-        painter.setPen(QPen(QColor("#2F3542"), 1.0))
+        painter.setPen(QPen(QColor("#D8D8D2"), 1.0))
         for i in range(36):
             rad = math.radians(i * (360.0 / 36.0))
             p1 = QPointF(cx + (outer_r - 3.0) * math.cos(rad), cy + (outer_r - 3.0) * math.sin(rad))
@@ -119,7 +149,7 @@ class RecordingDial(QWidget):
             painter.drawLine(p1, p2)
 
         # Base hairline ring
-        painter.setPen(QPen(QColor("#262B36"), 1.6))
+        painter.setPen(QPen(QColor("#D4D4CE"), 1.6))
         painter.setBrush(Qt.BrushStyle.NoBrush)
         arc_rect = QRectF(cx - ring_r, cy - ring_r, ring_r * 2.0, ring_r * 2.0)
         painter.drawEllipse(arc_rect)
@@ -132,23 +162,23 @@ class RecordingDial(QWidget):
         span = max(24.0, self._angle_deg) if self._recording else 210.0
         painter.drawArc(arc_rect, int(115 * 16), int(-span * 16))
 
-        # Crisp white indicator knob
+        # Crisp Near-Black indicator knob
         tip_rad = math.radians(-(115.0 - span))
         kx = cx + ring_r * math.cos(tip_rad)
         ky = cy + ring_r * math.sin(tip_rad)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor("#FFFFFF"))
+        painter.setBrush(QColor(TOKENS["text_primary"]))
         painter.drawEllipse(QPointF(kx, ky), 3.4, 3.4)
 
         # Center Microphone SVG
-        mic_color = TOKENS["danger"] if self._recording else "#FFFFFF"
+        mic_color = TOKENS["danger"] if self._recording else TOKENS["text_primary"]
         pm = make_pixmap("mic", color=mic_color, size=24)
         painter.drawPixmap(int(cx - 12), int(cy - 12), pm)
         painter.end()
 
 
 class WaveformStrip(QWidget):
-    """Restrained Linear-style audio waveform: Crisp White history + Muted Blue live input."""
+    """Light-theme audio waveform: Near-Black history + Muted Blue live input."""
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
@@ -170,7 +200,7 @@ class WaveformStrip(QWidget):
         cy = h / 2.0
         head_x = w * 0.58
 
-        painter.setPen(QPen(QColor("#2A2F3A"), 1.0))
+        painter.setPen(QPen(QColor("#E4E4DF"), 1.0))
         painter.drawLine(QPointF(6, cy), QPointF(w - 6, cy))
 
         bars = max(48, w // 6)
@@ -184,13 +214,13 @@ class WaveformStrip(QWidget):
             is_right = x > head_x
             if self._active:
                 wave = abs(math.sin(self._phase + i * 0.37) * math.cos(self._phase * 0.5 + i * 0.19))
-                envelope = 0.35 + 0.65 * math.exp(-((x - head_x) / (w * 0.35)) ** 2)
+                envelope = waveform_envelope(x, head_x, w)
                 bar_h = max(3.0, wave * envelope * (h - 10.0))
             else:
                 wave = abs(math.sin(i * 0.31) * math.cos(i * 0.13))
                 bar_h = max(2.0, wave * 11.0)
 
-            color = QColor(TOKENS["primary"]) if is_right else QColor(255, 255, 255, 215)
+            color = QColor(TOKENS["primary"]) if is_right else QColor(23, 23, 23, 200)
             painter.setBrush(color)
             painter.drawRoundedRect(QRectF(x - 1.1, cy - bar_h / 2.0, 2.2, bar_h), 1.1, 1.1)
 

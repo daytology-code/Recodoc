@@ -25,8 +25,9 @@ from ai.model_manager import (
 )
 from domain.ai_models import RECOMMENDED_MODELS, recommend_model_for_hardware
 from system.logger import mask_sensitive
-from .gui_icons import make_icon
+from .gui_icons import make_button_icon, make_icon
 from .gui_theme import TOKENS
+from .qt_threads import shutdown_qthread
 
 
 class _ModelActionWorker(QThread):
@@ -107,14 +108,14 @@ class AIModelManagerPage(QWidget):
 
         self.btn_install_ollama = QPushButton("Ollama 자동 설치")
         self.btn_install_ollama.setObjectName("PrimaryBtn")
-        self.btn_install_ollama.setIcon(make_icon("download", color="#FFFFFF", size=14))
+        self.btn_install_ollama.setIcon(make_button_icon("download", color="#FFFFFF", disabled_color=TOKENS["text_secondary"], size=14))
         self.btn_install_ollama.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_install_ollama.clicked.connect(self._install_ollama)
         status_row.addWidget(self.btn_install_ollama)
 
         self.btn_install_recommended = QPushButton("내 PC 추천 모델 설치")
         self.btn_install_recommended.setObjectName("PrimaryBtn")
-        self.btn_install_recommended.setIcon(make_icon("download", color="#FFFFFF", size=13))
+        self.btn_install_recommended.setIcon(make_button_icon("download", color="#FFFFFF", disabled_color=TOKENS["text_secondary"], size=13))
         self.btn_install_recommended.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_install_recommended.clicked.connect(self._pull_recommended)
         status_row.addWidget(self.btn_install_recommended)
@@ -147,7 +148,7 @@ class AIModelManagerPage(QWidget):
         self.progress_bar.setStyleSheet(
             f"""
             QProgressBar {{
-                background-color: rgba(255, 255, 255, 0.10);
+                background-color: rgba(23, 23, 23, 0.08);
                 border: none;
                 border-radius: 3px;
             }}
@@ -175,7 +176,7 @@ class AIModelManagerPage(QWidget):
 
         self.btn_use = QPushButton("이 모델 사용")
         self.btn_use.setObjectName("PrimaryBtn")
-        self.btn_use.setIcon(make_icon("check", color=TOKENS["mint"], size=14))
+        self.btn_use.setIcon(make_button_icon("check", color=TOKENS["on_primary"], disabled_color=TOKENS["text_secondary"], size=14))
         self.btn_use.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_use.clicked.connect(self._use_selected)
         l_head.addWidget(self.btn_use)
@@ -189,7 +190,7 @@ class AIModelManagerPage(QWidget):
 
         self.btn_delete = QPushButton("삭제")
         self.btn_delete.setObjectName("DangerBtn")
-        self.btn_delete.setIcon(make_icon("trash", color="#FCA5A5", size=14))
+        self.btn_delete.setIcon(make_icon("trash", color=TOKENS["danger_ink"], size=14))
         self.btn_delete.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_delete.clicked.connect(self._delete_selected)
         l_head.addWidget(self.btn_delete)
@@ -302,6 +303,10 @@ class AIModelManagerPage(QWidget):
         self._worker.succeeded.connect(self._on_success)
         self._worker.failed.connect(self._on_fail)
         self._worker.start()
+
+    def shutdown_workers(self) -> None:
+        """Called from the main window closeEvent so no QThread outlives the window."""
+        shutdown_qthread(self._worker, timeout_ms=2000)
 
     def _on_progress(self, pct: int, message: str) -> None:
         self.progress_bar.setValue(pct)

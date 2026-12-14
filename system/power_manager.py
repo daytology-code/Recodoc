@@ -61,3 +61,14 @@ def shutdown_countdown(db, *, seconds: int = 30, cancel_event=None, shutdown: bo
     if shutdown:
         execute(["shutdown", "/s", "/t", "0"], check=False, capture_output=True)
     return True
+
+
+def run_shutdown_countdown(db_path, **kwargs) -> bool:
+    """Thread entry point: SQLite connections are thread-bound, so open a dedicated one and close it."""
+    from system.database import Database
+
+    db = Database(db_path)
+    try:
+        return shutdown_countdown(db, **kwargs)
+    finally:
+        db.close()

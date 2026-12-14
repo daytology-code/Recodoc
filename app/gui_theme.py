@@ -1,30 +1,46 @@
 from __future__ import annotations
 
-# Homepage-Matched Linear / Apple Product Dashboard Palette
-# Mirrors web/styles.css (.product-frame, .frame-chrome, .dash-sidebar, .dash-main, .dash-summary)
+# Homepage-Matched Marketing Palette (mirrors web/styles.css :root)
+# Warm White canvas + White elevated cards + Near Black ink + Muted Blue accent
 TOKENS: dict[str, str] = {
-    "bg_canvas": "#111318",           # Charcoal primary background
-    "bg_charcoal": "#111318",         # Alias for Charcoal background
-    "bg_chrome": "#161920",           # Top frame chrome bar
-    "bg_sidebar": "#14171E",          # Left sidebar & right rail surface
-    "surface": "#1C2028",             # Elevated card surface
-    "surface_solid": "#1C2028",       # Dialog & modal solid surface
-    "surface_alt": "#171B22",         # Recessed waveform / input / log surface
-    "border": "#2A2F3A",              # Crisp 1px architectural hairline
-    "border_subtle": "#232833",       # Subtle divider
-    "text_primary": "#FFFFFF",        # Pure white primary ink
-    "text_secondary": "#A5A9B2",      # Restrained cool gray
-    "text_muted": "#6E7482",          # Subtle caption / metadata ink
-    "primary": "#647FA8",             # Muted Blue accent
-    "primary_hover": "#7490BA",       # Muted Blue hover
-    "primary_soft": "rgba(100, 127, 168, 0.16)",
-    "mint": "#647FA8",                # Alias for accent compatibility
-    "amber": "#D49B54",               # Restrained warm warning
+    "bg_canvas": "#F5F5F3",           # Warm White page canvas (--bg)
+    "bg_chrome": "#FFFFFF",           # Top frame chrome bar (white header)
+    "bg_sidebar": "#F5F5F3",          # Left sidebar & right rail surface
+    "surface": "#FFFFFF",             # Elevated card surface (--bg-elevated)
+    "surface_solid": "#FFFFFF",       # Dialog & modal solid surface
+    "surface_alt": "#FAFAF8",         # Recessed waveform / input / log surface
+    "border": "#E4E4DF",              # Hairline border (--border)
+    "border_strong": "#D4D4CE",       # Stronger border (--border-strong)
+    "border_subtle": "#ECECE7",       # Subtle divider
+    "text_primary": "#171717",        # Near Black primary ink (--text)
+    "text_secondary": "#777777",      # Restrained gray (--text-secondary)
+    "text_muted": "#6B6B66",          # Caption / metadata ink (WCAG AA 4.5:1+ on #F5F5F3)
+    "primary": "#647FA8",             # Muted Blue accent (--accent)
+    "primary_hover": "#536D96",       # Muted Blue hover (--accent-hover)
+    "primary_soft": "rgba(100, 127, 168, 0.12)",
+    "on_primary": "#FFFFFF",          # Ink on dark/accent buttons
+    "amber": "#B27A32",               # Restrained warm warning (light-safe) — fills/borders
+    "warning": "#B27A32",             # Warning accent (borders/dots); use warning_ink for text
+    "warning_ink": "#8A5A1C",         # Readable warning text (WCAG AA on light surfaces)
+    "warning_soft": "rgba(178, 122, 50, 0.12)",
     "danger": "#E5484D",              # Active recording / stop red
-    "danger_soft": "rgba(229, 72, 77, 0.14)",
-    "success": "#46A758",             # Verified green
-    "success_soft": "rgba(70, 167, 88, 0.14)",
+    "danger_ink": "#C62F35",          # Readable danger text on light surfaces
+    "danger_soft": "rgba(229, 72, 77, 0.10)",
+    "success": "#46A758",             # Verified green (web --dash-ok) — dots/borders
+    "success_ink": "#2B7A3B",         # Readable success text (WCAG AA on light surfaces)
+    "success_soft": "rgba(70, 167, 88, 0.12)",
 }
+
+# Deprecated: legacy dark-theme token names kept as aliases so existing references never break.
+# New code should use the right-hand token names.
+LEGACY_TOKEN_ALIASES: dict[str, str] = {
+    "bg_charcoal": "bg_canvas",
+    "mint": "primary",
+    "cyan": "primary",
+}
+for _old, _new in LEGACY_TOKEN_ALIASES.items():
+    TOKENS[_old] = TOKENS[_new]
+
 
 
 def build_stylesheet() -> str:
@@ -39,7 +55,7 @@ def build_stylesheet() -> str:
         font-size: 13px;
     }}
 
-    /* 1. Homepage-Matched Top Frame Chrome (#161920, 40px) */
+    /* 1. Homepage-Matched Top Frame Chrome (White header, 40px) */
     QFrame#FrameChrome {{
         background-color: {t["bg_chrome"]};
         border-bottom: 1px solid {t["border"]};
@@ -73,7 +89,7 @@ def build_stylesheet() -> str:
         padding: 0px;
     }}
     QPushButton#WinCtrlBtn:hover {{
-        background-color: rgba(255, 255, 255, 0.08);
+        background-color: rgba(23, 23, 23, 0.06);
     }}
     QPushButton#WinCloseBtn {{
         background: transparent;
@@ -89,7 +105,7 @@ def build_stylesheet() -> str:
         background-color: {t["danger"]};
     }}
 
-    /* 2. Left Sidebar (#14171E, 204px) — Mirrors .dash-sidebar */
+    /* 2. Left Sidebar (Warm White, 204px) — Mirrors web nav surface */
     QFrame#Sidebar {{
         background-color: {t["bg_sidebar"]};
         border-right: 1px solid {t["border"]};
@@ -115,7 +131,7 @@ def build_stylesheet() -> str:
         text-align: left;
     }}
     QPushButton#SideNavInactive:hover {{
-        background-color: rgba(255, 255, 255, 0.04);
+        background-color: rgba(23, 23, 23, 0.04);
         color: {t["text_primary"]};
     }}
 
@@ -139,7 +155,7 @@ def build_stylesheet() -> str:
         font-weight: 600;
     }}
 
-    /* 3. Center Stage & Right Rail — Mirrors .dash-main & .dash-summary */
+    /* 3. Center Stage & Right Rail — Mirrors web page canvas + white cards */
     QFrame#CenterStage {{
         background-color: {t["bg_canvas"]};
         border: none;
@@ -159,7 +175,7 @@ def build_stylesheet() -> str:
         border-radius: 10px;
     }}
     QFrame#ScheduleRow {{
-        background-color: {t["surface_alt"]};
+        background-color: {t["surface"]};
         border: 1px solid {t["border_subtle"]};
         border-radius: 8px;
     }}
@@ -189,38 +205,38 @@ def build_stylesheet() -> str:
         font-size: 11px;
     }}
 
-    /* Buttons (Crisp Linear Style) */
+    /* Buttons (mirrors web .btn-primary / .btn-secondary) */
     QPushButton#PrimaryBtn {{
-        background-color: {t["primary"]};
-        color: #FFFFFF;
-        border: 1px solid {t["primary"]};
+        background-color: {t["text_primary"]};
+        color: {t["on_primary"]};
+        border: 1px solid {t["text_primary"]};
         border-radius: 7px;
         padding: 7px 14px;
         font-weight: 600;
         font-size: 12px;
     }}
     QPushButton#PrimaryBtn:hover {{
-        background-color: {t["primary_hover"]};
-        border-color: {t["primary_hover"]};
+        background-color: #2E2E2E;
+        border-color: #2E2E2E;
     }}
     QPushButton#PrimaryBtn:disabled {{
-        background-color: #262C38;
+        background-color: {t["border"]};
         color: {t["text_muted"]};
-        border-color: {t["border_subtle"]};
+        border-color: {t["border"]};
     }}
 
     QPushButton#TonalBtn {{
         background-color: {t["surface"]};
         color: {t["text_primary"]};
-        border: 1px solid {t["border"]};
+        border: 1px solid {t["border_strong"]};
         border-radius: 7px;
         padding: 7px 12px;
         font-weight: 500;
         font-size: 12px;
     }}
     QPushButton#TonalBtn:hover {{
-        background-color: #242A35;
-        border-color: #3A4252;
+        background-color: {t["bg_canvas"]};
+        border-color: {t["text_primary"]};
     }}
     QPushButton#TonalBtn:disabled {{
         background-color: {t["surface_alt"]};
@@ -238,27 +254,62 @@ def build_stylesheet() -> str:
         font-weight: 500;
     }}
     QPushButton#MiniBtn:hover {{
-        background-color: #242A35;
-        border-color: #3A4252;
+        background-color: {t["surface"]};
+        border-color: {t["border_strong"]};
     }}
 
     QPushButton#DangerBtn {{
         background-color: {t["danger_soft"]};
-        color: #FCA5A5;
-        border: 1px solid rgba(229, 72, 77, 0.35);
+        color: {t["danger_ink"]};
+        border: 1px solid rgba(229, 72, 77, 0.30);
         border-radius: 7px;
         padding: 7px 13px;
         font-weight: 600;
         font-size: 12px;
     }}
     QPushButton#DangerBtn:hover {{
-        background-color: rgba(229, 72, 77, 0.24);
-        border-color: rgba(229, 72, 77, 0.60);
+        background-color: rgba(229, 72, 77, 0.18);
+        border-color: rgba(229, 72, 77, 0.55);
     }}
     QPushButton#DangerBtn:disabled {{
         background-color: {t["surface_alt"]};
         color: {t["text_muted"]};
         border-color: {t["border_subtle"]};
+    }}
+
+    /* Keyboard focus & pressed feedback (accessibility) */
+    QPushButton#PrimaryBtn:focus {{
+        border: 2px solid {t["primary"]};
+    }}
+    QPushButton#PrimaryBtn:pressed {{
+        background-color: #000000;
+        border-color: #000000;
+    }}
+    QPushButton#TonalBtn:focus, QPushButton#MiniBtn:focus {{
+        border: 2px solid {t["primary"]};
+    }}
+    QPushButton#TonalBtn:pressed, QPushButton#MiniBtn:pressed {{
+        background-color: {t["border"]};
+        border-color: {t["text_primary"]};
+    }}
+    QPushButton#DangerBtn:focus {{
+        border: 2px solid {t["danger_ink"]};
+    }}
+    QPushButton#DangerBtn:pressed {{
+        background-color: rgba(229, 72, 77, 0.26);
+        border-color: {t["danger_ink"]};
+    }}
+    QPushButton#SideNavInactive:focus, QPushButton#SideNavActive:focus {{
+        border: 1px solid {t["primary"]};
+    }}
+    QPushButton#SideNavInactive:pressed {{
+        background-color: rgba(23, 23, 23, 0.08);
+    }}
+    QPushButton#IconBtn:pressed, QPushButton#WinCtrlBtn:pressed {{
+        background-color: rgba(23, 23, 23, 0.10);
+    }}
+    QPushButton#WinCloseBtn:pressed {{
+        background-color: {t["danger_ink"]};
     }}
 
     QPushButton#IconBtn {{
@@ -272,12 +323,12 @@ def build_stylesheet() -> str:
         padding: 0px;
     }}
     QPushButton#IconBtn:hover {{
-        background-color: rgba(255, 255, 255, 0.07);
+        background-color: rgba(23, 23, 23, 0.05);
     }}
 
     /* Inputs, Lists & Logs */
     QLineEdit {{
-        background-color: {t["bg_canvas"]};
+        background-color: {t["surface"]};
         border: 1px solid {t["border"]};
         border-radius: 6px;
         padding: 4px 6px;
@@ -289,7 +340,7 @@ def build_stylesheet() -> str:
         border: 1px solid {t["primary"]};
     }}
     QLineEdit:disabled {{
-        background-color: #14171E;
+        background-color: {t["bg_canvas"]};
         color: {t["text_muted"]};
         border-color: {t["border_subtle"]};
     }}
@@ -310,11 +361,17 @@ def build_stylesheet() -> str:
     }}
     QListWidget#SessionList::item:selected {{
         background-color: {t["primary_soft"]};
-        color: #FFFFFF;
+        color: {t["text_primary"]};
         font-weight: 600;
     }}
     QListWidget#SessionList::item:hover:!selected {{
-        background-color: rgba(255, 255, 255, 0.04);
+        background-color: rgba(23, 23, 23, 0.04);
+    }}
+    QListWidget#SessionList:focus {{
+        border: 1px solid {t["primary"]};
+    }}
+    QListWidget#SessionList::item:pressed {{
+        background-color: rgba(100, 127, 168, 0.20);
     }}
     QPlainTextEdit#LogView {{
         background-color: {t["surface_alt"]};
@@ -325,7 +382,7 @@ def build_stylesheet() -> str:
         font-family: "Consolas", "Pretendard", "Malgun Gothic", monospace;
         font-size: 11px;
         selection-background-color: {t["primary_soft"]};
-        selection-color: #FFFFFF;
+        selection-color: {t["text_primary"]};
     }}
 
     /* Bottom Status Bar */
@@ -340,19 +397,19 @@ def build_stylesheet() -> str:
         font-size: 11px;
     }}
 
-    /* Slim Dark Scrollbars */
+    /* Slim Light Scrollbars */
     QScrollBar:vertical {{
         background: transparent;
         width: 7px;
         margin: 4px 2px;
     }}
     QScrollBar::handle:vertical {{
-        background: #343B49;
+        background: #D4D4CE;
         border-radius: 3px;
         min-height: 24px;
     }}
     QScrollBar::handle:vertical:hover {{
-        background: #4B5568;
+        background: #B9B9B1;
     }}
     QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
         height: 0px;
@@ -363,12 +420,12 @@ def build_stylesheet() -> str:
         margin: 2px 4px;
     }}
     QScrollBar::handle:horizontal {{
-        background: #343B49;
+        background: #D4D4CE;
         border-radius: 3px;
         min-width: 24px;
     }}
     QScrollBar::handle:horizontal:hover {{
-        background: #4B5568;
+        background: #B9B9B1;
     }}
     QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
         width: 0px;

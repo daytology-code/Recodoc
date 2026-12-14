@@ -123,3 +123,12 @@ def make_pixmap(name: str, *, color: str = "#1F1F1F", size: int = 16, dpr: int =
 @lru_cache(maxsize=128)
 def make_icon(name: str, *, color: str = "#1F1F1F", size: int = 16) -> QIcon:
     return QIcon(make_pixmap(name, color=color, size=size))
+
+
+@lru_cache(maxsize=64)
+def make_button_icon(name: str, *, color: str, disabled_color: str, size: int = 16) -> QIcon:
+    """Icon whose Disabled mode is drawn in a muted color (keeps icons visible on disabled buttons)."""
+    icon = QIcon()
+    icon.addPixmap(make_pixmap(name, color=color, size=size), QIcon.Mode.Normal)
+    icon.addPixmap(make_pixmap(name, color=disabled_color, size=size), QIcon.Mode.Disabled)
+    return icon

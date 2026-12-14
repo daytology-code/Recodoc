@@ -40,14 +40,14 @@ class _GradientCard(QFrame):
     def paintEvent(self, event) -> None:
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setBrush(QColor("#111318"))
-        painter.setPen(QColor("#2A2F3A"))
+        painter.setBrush(QColor("#FFFFFF"))
+        painter.setPen(QColor("#E4E4DF"))
         painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), 14, 14)
         painter.end()
 
 
 class SplashScreen(QWidget):
-    """Frameless Dark Dusk splash screen matching the reference aesthetic."""
+    """Frameless light splash screen matching the web marketing palette."""
 
     def __init__(self):
         super().__init__(
@@ -66,7 +66,7 @@ class SplashScreen(QWidget):
         shadow = QGraphicsDropShadowEffect(self)
         shadow.setBlurRadius(28)
         shadow.setOffset(0, 8)
-        shadow.setColor(QColor(0, 0, 0, 110))
+        shadow.setColor(QColor(23, 23, 23, 60))
         card.setGraphicsEffect(shadow)
 
         layout = QVBoxLayout(card)
@@ -92,8 +92,8 @@ class SplashScreen(QWidget):
             icon_box.setPixmap(pm)
         else:
             icon_box.setStyleSheet(
-                "background-color: rgba(110, 231, 183, 0.14); "
-                "border: 1px solid rgba(110, 231, 183, 0.35); border-radius: 22px;"
+                "background-color: rgba(100, 127, 168, 0.12); "
+                "border: 1px solid rgba(100, 127, 168, 0.35); border-radius: 22px;"
             )
             icon_box.setPixmap(make_pixmap("mic", color=TOKENS["mint"], size=20))
         head.addWidget(icon_box)
@@ -132,7 +132,7 @@ class SplashScreen(QWidget):
         self.progress_bar.setStyleSheet(
             f"""
             QProgressBar {{
-                background-color: rgba(255, 255, 255, 0.14);
+                background-color: rgba(23, 23, 23, 0.08);
                 border: none;
                 border-radius: 1px;
             }}

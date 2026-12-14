@@ -176,6 +176,8 @@ def launch_app() -> None:
         worker.status_changed.connect(splash.set_status)
         worker.finished_boot.connect(on_boot_ready)
         holder["worker"] = worker
+        from app.qt_threads import shutdown_qthread
+        app.aboutToQuit.connect(lambda: shutdown_qthread(worker, timeout_ms=3000))
         worker.start()
 
         code = app.exec()

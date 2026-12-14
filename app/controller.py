@@ -351,10 +351,13 @@ class Controller:
         if interrupted_session and interrupted_session not in self._pipeline_queue:
             self._pipeline_queue.insert(0, interrupted_session)
 
-    @staticmethod
-    def _safe_unload_ollama() -> None:
+    def _safe_unload_ollama(self) -> None:
         try:
-            unload_ollama()
+            model = getattr(self.config, "ollama_model", None)
+            if model:
+                unload_ollama(model=model)
+            else:
+                unload_ollama()
         except Exception as exc:
             _LOG.warning("Ollama unload failed: %s", mask_sensitive(exc))
 

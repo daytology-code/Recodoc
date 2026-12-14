@@ -31,15 +31,17 @@ from PySide6.QtWidgets import (
 from domain.updater import APP_VERSION, ReleaseInfo
 from system.config import AppConfig, load_config, save_config
 from system.logger import mask_sensitive
-from system.power_manager import PowerManager, shutdown_countdown
+from system.power_manager import PowerManager, run_shutdown_countdown
 from system.startup import is_startup_registered, register_startup, remove_startup
 from system.updater import check_for_update, download_and_verify_installer, launch_installer
 from tasks.task_manager import STAGES
 from .controller import Controller
-from .gui_icons import make_icon, make_pixmap
+from .fs_safe import list_session_metadata, read_text_safe
+from .gui_icons import make_button_icon, make_icon, make_pixmap
 from .gui_models_tab import AIModelManagerPage
 from .gui_theme import TOKENS, build_stylesheet
-from .gui_widgets import RecordingDial, ToggleSwitch, WaveformStrip
+from .gui_widgets import RecordingDial, ToggleSwitch, WaveformStrip, install_hover_icon
+from .qt_threads import shutdown_qthread
 
 _STAGE_SHORT: dict[str, str] = {
     "FINALIZE_AUDIO": "1 오디오",
@@ -131,8 +133,8 @@ class ShutdownCountdownDialog(QDialog):
             self.timer.stop()
             self.accept()
             threading.Thread(
-                target=shutdown_countdown,
-                args=(self.db,),
+                target=run_shutdown_countdown,
+                args=(self.db.path,),
                 kwargs={"seconds": 1, "cancel_event": self.cancel_event, "shutdown": True},
                 daemon=True,
             ).start()
@@ -233,7 +235,7 @@ class RecordMedWindow(QMainWindow):
         QTimer.singleShot(2500, self._check_for_updates_async)
 
     def paintEvent(self, event) -> None:
-        """Render restrained Charcoal (#111318) surface with smooth rounded corners."""
+        """Render restrained Warm White (#F5F5F3) surface with smooth rounded corners."""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         radius = 0.0 if self.isMaximized() else 14.0
@@ -257,7 +259,7 @@ class RecordMedWindow(QMainWindow):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
 
-        # ── 1. Homepage-Matched Top Frame Chrome (#161920, 40px) ──────────────
+        # ── 1. Homepage-Matched Top Frame Chrome (White, 40px) ────────────────
         chrome = _DraggableTabStrip(self)
         chrome.setObjectName("FrameChrome")
         chrome.setFixedHeight(40)
@@ -310,7 +312,11 @@ class RecordMedWindow(QMainWindow):
 
         btn_close = QPushButton()
         btn_close.setObjectName("WinCloseBtn")
-        btn_close.setIcon(make_icon("close", color=TOKENS["text_primary"], size=13))
+        install_hover_icon(
+            btn_close,
+            make_icon("close", color=TOKENS["text_primary"], size=13),
+            make_icon("close", color="#FFFFFF", size=13),
+        )
         btn_close.setToolTip("닫기")
         btn_close.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_close.clicked.connect(self.close)
@@ -320,14 +326,14 @@ class RecordMedWindow(QMainWindow):
         # ── 2. Auto-Update Banner (hidden until a newer release is detected) ──
         self.update_banner = QFrame()
         self.update_banner.setStyleSheet(
-            "QFrame { background-color: rgba(100, 127, 168, 0.18); "
-            "border-bottom: 1px solid rgba(100, 127, 168, 0.40); }"
+            "QFrame { background-color: rgba(100, 127, 168, 0.12); "
+            "border-bottom: 1px solid rgba(100, 127, 168, 0.30); }"
         )
         ub_layout = QHBoxLayout(self.update_banner)
         ub_layout.setContentsMargins(16, 6, 16, 6)
         ub_layout.setSpacing(10)
         self.update_banner_label = QLabel()
-        self.update_banner_label.setStyleSheet("color: #FFFFFF; font-size: 12px; font-weight: 600;")
+        self.update_banner_label.setStyleSheet("color: #3D5578; font-size: 12px; font-weight: 600;")
         self.btn_apply_update = QPushButton("지금 업데이트")
         self.btn_apply_update.setObjectName("PrimaryBtn")
         self.btn_apply_update.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -518,7 +524,7 @@ class RecordMedWindow(QMainWindow):
         right_head.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.status_badge = QLabel("대기 중")
         self.status_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self._set_badge("대기 중", "rgba(255,255,255,0.06)", TOKENS["text_secondary"], TOKENS["primary"])
+        self._set_badge("대기 중", "rgba(23,23,23,0.05)", TOKENS["text_secondary"], TOKENS["primary"])
         right_head.addWidget(self.status_badge, alignment=Qt.AlignmentFlag.AlignRight)
         rec_head.addLayout(right_head)
 
@@ -543,14 +549,14 @@ class RecordMedWindow(QMainWindow):
 
         self.btn_start = QPushButton("녹음 시작")
         self.btn_start.setObjectName("PrimaryBtn")
-        self.btn_start.setIcon(make_icon("mic", color="#FFFFFF", size=13))
+        self.btn_start.setIcon(make_button_icon("mic", color="#FFFFFF", disabled_color=TOKENS["text_secondary"], size=13))
         self.btn_start.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_start.clicked.connect(lambda: self.start("MANUAL"))
         btn_row.addWidget(self.btn_start)
 
         self.btn_stop = QPushButton("녹음 종료")
         self.btn_stop.setObjectName("DangerBtn")
-        self.btn_stop.setIcon(make_icon("stop", color="#FCA5A5", size=13))
+        self.btn_stop.setIcon(make_icon("stop", color=TOKENS["danger_ink"], size=13))
         self.btn_stop.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_stop.clicked.connect(lambda: self.stop(scheduled=False))
         btn_row.addWidget(self.btn_stop)
@@ -694,8 +700,8 @@ class RecordMedWindow(QMainWindow):
         ai_layout.addWidget(ai_lbl)
         ai_tag = QLabel("무료 · 로컬")
         ai_tag.setStyleSheet(
-            f"color: {TOKENS['primary']}; background: rgba(100, 127, 168, 0.16); "
-            "border: 1px solid rgba(100, 127, 168, 0.32); border-radius: 6px; "
+            f"color: {TOKENS['primary_hover']}; background: rgba(100, 127, 168, 0.12); "
+            "border: 1px solid rgba(100, 127, 168, 0.30); border-radius: 6px; "
             "padding: 1px 6px; font-size: 10px; font-weight: 700;"
         )
         ai_layout.addWidget(ai_tag)
@@ -796,7 +802,7 @@ class RecordMedWindow(QMainWindow):
 
         btn_retry = QPushButton("실패 세션 재처리")
         btn_retry.setObjectName("PrimaryBtn")
-        btn_retry.setIcon(make_icon("refresh", color=TOKENS["mint"], size=14))
+        btn_retry.setIcon(make_button_icon("refresh", color=TOKENS["on_primary"], disabled_color=TOKENS["text_secondary"], size=14))
         btn_retry.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_retry.clicked.connect(self._retry_failed_sessions)
         err_head.addWidget(btn_retry)
@@ -888,13 +894,14 @@ class RecordMedWindow(QMainWindow):
     def _refresh_saved_records(self) -> None:
         self.session_list.clear()
         out_root = Path(self.config.output_save_dir)
-        if not out_root.is_dir():
-            return
-        sessions = sorted(out_root.rglob("metadata.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        sessions = list_session_metadata(out_root)
         for meta in sessions[:50]:
             session_dir = meta.parent
-            verified = " [검증완료]" if (session_dir / ".verified").is_file() else ""
-            rel = session_dir.relative_to(out_root)
+            try:
+                verified = " [검증완료]" if (session_dir / ".verified").is_file() else ""
+                rel = session_dir.relative_to(out_root)
+            except (OSError, ValueError):
+                continue
             item = QListWidgetItem(f"{rel}{verified}")
             item.setData(Qt.ItemDataRole.UserRole, str(session_dir))
             self.session_list.addItem(item)
@@ -906,11 +913,14 @@ class RecordMedWindow(QMainWindow):
             self.error_list.addItem(QListWidgetItem(summary))
 
         log_path = self.controller.log_file_path
-        if log_path.is_file():
-            text = log_path.read_text(encoding="utf-8", errors="replace")
-            self.system_log_view.setPlainText("\n".join(text.splitlines()[-300:]))
-        else:
-            self.system_log_view.setPlainText("(아직 저장된 시스템 로그 파일이 없습니다)")
+        try:
+            if log_path.is_file():
+                text = log_path.read_text(encoding="utf-8", errors="replace")
+                self.system_log_view.setPlainText("\n".join(text.splitlines()[-300:]))
+            else:
+                self.system_log_view.setPlainText("(아직 저장된 시스템 로그 파일이 없습니다)")
+        except OSError:
+            self.system_log_view.setPlainText("(시스템 로그 파일을 읽을 수 없습니다)")
 
     def _retry_failed_sessions(self) -> None:
         retried = self.controller.retry_failed_sessions()
@@ -932,8 +942,8 @@ class RecordMedWindow(QMainWindow):
         self.preview_title.setText(f"세션: {session_dir.name}")
         sum_path = session_dir / "summary.txt"
         tr_path = session_dir / "transcript.txt"
-        self.summary_preview.setPlainText(sum_path.read_text(encoding="utf-8") if sum_path.is_file() else "(요약 파일 없음)")
-        self.transcript_preview.setPlainText(tr_path.read_text(encoding="utf-8") if tr_path.is_file() else "(전사 파일 없음)")
+        self.summary_preview.setPlainText(read_text_safe(sum_path, "(요약 파일 없음)"))
+        self.transcript_preview.setPlainText(read_text_safe(tr_path, "(전사 파일 없음)"))
 
     def _refresh_system_status(self) -> None:
         encoder_ok = importlib.util.find_spec("av") is not None
@@ -1017,22 +1027,22 @@ class RecordMedWindow(QMainWindow):
             active = (not self._stage_completed_all) and (self._current_stage_index == idx)
             if done:
                 pill.setStyleSheet(
-                    f"background-color: {TOKENS['success_soft']}; color: {TOKENS['mint']}; "
-                    "border: 1px solid rgba(110,231,183,0.35); border-radius: 10px; font-size: 11px; font-weight: 600;"
+                    f"background-color: {TOKENS['success_soft']}; color: {TOKENS['success']}; "
+                    "border: 1px solid rgba(70,167,88,0.35); border-radius: 10px; font-size: 11px; font-weight: 600;"
                 )
             elif active:
                 pill.setStyleSheet(
-                    "background-color: rgba(56, 189, 248, 0.25); color: #E0F2FE; "
-                    f"border: 1px solid {TOKENS['cyan']}; border-radius: 10px; font-size: 11px; font-weight: 700;"
+                    "background-color: rgba(100, 127, 168, 0.14); color: #3D5578; "
+                    f"border: 1px solid {TOKENS['primary']}; border-radius: 10px; font-size: 11px; font-weight: 700;"
                 )
             else:
                 pill.setStyleSheet(
-                    "background-color: rgba(255, 255, 255, 0.05); "
-                    f"color: {TOKENS['text_secondary']}; border: 1px solid rgba(255,255,255,0.09); "
+                    "background-color: rgba(23, 23, 23, 0.04); "
+                    f"color: {TOKENS['text_secondary']}; border: 1px solid rgba(23,23,23,0.08); "
                     "border-radius: 10px; font-size: 11px; font-weight: 500;"
                 )
             if idx < len(self._stage_connectors):
-                color = TOKENS["mint"] if done else TOKENS["border_subtle"]
+                color = TOKENS["success"] if done else TOKENS["border_subtle"]
                 self._stage_connectors[idx].setStyleSheet(f"background-color: {color};")
 
     def _set_badge(self, text: str, bg: str, fg: str, tab_color: str) -> None:
@@ -1042,7 +1052,7 @@ class RecordMedWindow(QMainWindow):
         self._badge_state = state
         self.status_badge.setText(text)
         self.status_badge.setStyleSheet(
-            f"background-color: {bg}; color: {fg}; border: 1px solid rgba(255,255,255,0.16); "
+            f"background-color: {bg}; color: {fg}; border: 1px solid rgba(23,23,23,0.10); "
             "border-radius: 12px; padding: 4px 12px; font-size: 11px; font-weight: 600;"
         )
         if not hasattr(self, "stack") or self.stack.currentIndex() == 0:
@@ -1113,7 +1123,7 @@ class RecordMedWindow(QMainWindow):
             self._current_stage_index = -1
             self._stage_completed_all = False
             self._refresh_stepper()
-            self._set_badge("REC 녹음 중", TOKENS["danger_soft"], "#FCA5A5", "#F87171")
+            self._set_badge("REC 녹음 중", TOKENS["danger_soft"], TOKENS["danger_ink"], TOKENS["danger"])
             self.append_log(f"녹음 시작 ({sid})")
             self._sync_controls()
         except Exception as exc:
@@ -1204,7 +1214,7 @@ class RecordMedWindow(QMainWindow):
             etype = event.get("type")
             if etype == "error":
                 msg = mask_sensitive(event.get("message", ""))
-                self._set_badge("녹음 오류", TOKENS["warning_soft"], TOKENS["warning"], TOKENS["warning"])
+                self._set_badge("녹음 오류", TOKENS["warning_soft"], TOKENS["warning_ink"], TOKENS["warning"])
                 self.append_log(f"오류: {msg}")
             elif etype == "audio_error":
                 self.append_log(f"오디오 경고: {mask_sensitive(event.get('message', ''))}")
@@ -1217,7 +1227,7 @@ class RecordMedWindow(QMainWindow):
                 self._stage_completed_all = False
                 self._refresh_stepper()
                 self.stage_status_label.setText("후처리 시작")
-                self._set_badge("후처리 중", TOKENS["primary_soft"], TOKENS["cyan"], TOKENS["cyan"])
+                self._set_badge("후처리 중", TOKENS["primary_soft"], TOKENS["primary_hover"], TOKENS["primary"])
                 self.append_log("녹음 종료 → 후처리 파이프라인 시작")
             elif etype == "pipeline_stage":
                 stage = event.get("stage", "")
@@ -1227,13 +1237,13 @@ class RecordMedWindow(QMainWindow):
                     self._refresh_stepper()
                     self.stage_status_label.setText(f"진행 중 · {_STAGE_SHORT[stage]}")
                 if not self.controller.recording:
-                    self._set_badge("후처리 중", TOKENS["primary_soft"], TOKENS["cyan"], TOKENS["cyan"])
+                    self._set_badge("후처리 중", TOKENS["primary_soft"], TOKENS["primary_hover"], TOKENS["primary"])
             elif etype == "pipeline_complete":
                 self._stage_completed_all = True
                 self._refresh_stepper()
                 self.stage_status_label.setText("검증 및 정리 완료")
                 if not self.controller.recording:
-                    self._set_badge("저장 검증 완료", TOKENS["success_soft"], TOKENS["mint"], TOKENS["mint"])
+                    self._set_badge("저장 검증 완료", TOKENS["success_soft"], TOKENS["success_ink"], TOKENS["success"])
                     self.power.stop()
                 sid = event.get("session_id", "")
                 self._refresh_saved_records()
@@ -1247,7 +1257,7 @@ class RecordMedWindow(QMainWindow):
                 else:
                     msg = mask_sensitive(event.get("message", ""))
                     self.stage_status_label.setText("후처리 오류")
-                    self._set_badge("후처리 오류", TOKENS["warning_soft"], TOKENS["warning"], TOKENS["warning"])
+                    self._set_badge("후처리 오류", TOKENS["warning_soft"], TOKENS["warning_ink"], TOKENS["warning"])
                     self.append_log(f"후처리 오류: {msg}")
                     self._refresh_error_logs()
                 if not self.controller.recording:
@@ -1277,9 +1287,9 @@ class RecordMedWindow(QMainWindow):
         self.waveform.set_active(recording)
 
         if recording:
-            self._set_badge("REC 녹음 중", TOKENS["danger_soft"], "#FCA5A5", "#F87171")
+            self._set_badge("REC 녹음 중", TOKENS["danger_soft"], TOKENS["danger_ink"], TOKENS["danger"])
         elif not self.controller.processing and self.status_badge.text() == "REC 녹음 중":
-            self._set_badge("대기 중", "rgba(255,255,255,0.08)", TOKENS["text_secondary"], TOKENS["mint"])
+            self._set_badge("대기 중", "rgba(23,23,23,0.05)", TOKENS["text_secondary"], TOKENS["primary"])
 
         self._sync_controls()
 
@@ -1298,6 +1308,9 @@ class RecordMedWindow(QMainWindow):
         self._timer.stop()
         if self._shutdown_cancel:
             self._shutdown_cancel.set()
+        shutdown_qthread(self._update_check_worker)
+        shutdown_qthread(self._update_dl_worker)
+        self.models_page.shutdown_workers()
         self.power.stop()
         self.controller.close()
         event.accept()

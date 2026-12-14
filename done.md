@@ -171,3 +171,12 @@
   - 앱 UI 개선: [gui_models_tab.py](file:///c:/Users/neff/Desktop/Dev/record_med/app/gui_models_tab.py) — 감지된 전체 PC 사양 배너 표시 및 **「추천 모델 설치」** 1클릭 버튼 추가
   - 웹 랜딩 페이지 반영: [index.html](file:///c:/Users/neff/Desktop/Dev/record_med/web/index.html), [app.js](file:///c:/Users/neff/Desktop/Dev/record_med/web/app.js) 한/영 양쪽에 100% 완전 무료(구독료 0원) 및 PC 사양 자동 감지 맞춤 AI 모델 추천 강조
   - 빌드·검증·배포: [Recodoc_Setup_v1.2.9.exe](file:///c:/Users/neff/Desktop/Dev/record_med/dist/Recodoc_Setup_v1.2.9.exe) (`78.62 MB`), 단위 테스트 12/12 통과, 샌드박스 설치 + 동결 `--self-test`(`RESULT: PASS`) + 완전 제거 통과, GitHub `main` + `v1.2.9` 태그 푸시 완료
+
+## 2026-12-14
+- **랜딩 페이지(web) 디자인 기반 데스크톱 앱 라이트 테마 전면 통일**
+  - `app/gui_theme.py`: 토큰 팔레트를 웹 `styles.css` 마케팅 팔레트로 교체 — Warm White 캔버스(`#F5F5F3`) · 흰색 리프티드 카드(`#FFFFFF`) · Near Black 잉크(`#171717`) · Gray 보조 텍스트(`#777777`) · Muted Blue 악센트(`#647FA8`/hover `#536D96`) · 헤어라인 테두리(`#E4E4DF`/`#D4D4CE`), QSS 전면 라이트화(상단 크롬 흰색, PrimaryBtn은 웹 `.btn-primary`와 동일한 Near Black, TonalBtn 흰색+강테두리, DangerBtn 라이트 레드, 라이트 스크롤바)
+  - 결함 수정: `gui.py`가 참조했으나 미정의였던 `TOKENS["cyan"]`/`TOKENS["warning"]`/`TOKENS["warning_soft"]` 키 추가(런타임 KeyError 잠재 버그 해소) 및 `danger_ink`/`on_primary`/`border_strong` 토큰 신설
+  - `app/gui.py`: 업데이트 배너·상태 배지·7단계 스테퍼 필·AI 태그·REC/검증 배지 색상을 라이트 팔레트로 전환(완료=검증 그린, 진행=머티드 블루, 오류=웜 앰버, REC=레드)
+  - `app/gui_widgets.py`: `ToggleSwitch`(라이트 트랙+화이트 놉), `RecordingDial`(라이트 틱/링, Near Black 인디케이터·마이크), `WaveformStrip`(Near Black 히스토리 + Muted Blue 라이브) 라이트화
+  - `app/gui_splash.py`: 흰색 카드 + `#E4E4DF` 테두리 + 머티드 블루 진행 바, `app/gui_models_tab.py`: 진행바 트랙·삭제 버튼·체크 아이콘 색상 보정
+  - 검증: `compileall` 통과, 오프스크린 4탭+스플래시 스모크(`UI_LIGHT_SMOKE_OK`) 및 렌더링 스크린샷 시각 점검 완료

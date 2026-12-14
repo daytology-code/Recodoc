@@ -1,0 +1,20 @@
+아래 기록된 record_med의 PySide6 앱(app/ 폴더) 결함을 전부 수정해줘. 모든 수정은 실제 파일에 직접 해. dist/, build/, web/, assets/ 폴더는 건드리지 마. 터미널 명령 실행은 하지 마(검증은 내가 별도 수행).
+
+[우선순위 1 - 결함 수정]
+1. app/gui_widgets.py WaveformStrip.paintEvent: 폭 w가 0일 때 (x-head_x)/(w*0.35) ZeroDivisionError 위험 -> w=0 가드.
+2. PrimaryBtn:disabled(#E4E4DF) 배경 위 흰색(#FFFFFF) 아이콘 비가시 문제 -> disabled 상태에서 아이콘이 muted 색상(text_secondary)으로 보이게 가장 단순하고 확실한 방법으로 수정.
+3. WinCloseBtn:hover 빨간 배경(#E5484D) 위 검정 닫기 아이콘 -> hover 시 흰색 아이콘 등 가시화.
+4. app/selftest.py 최상위 import av -> try/except로 감싸고 av 누락 시 리포트에 반영.
+
+[우선순위 2 - 런타임 위험]
+5. app/gui.py가 스레드로 띄우는 shutdown_countdown(system/power_manager.py)이 GUI 스레드 SQLite 커넥션을 그대로 사용 -> 워커 스레드가 자체 DB 커넥션을 열고 종료 시 닫기.
+6. QThread 안전 종료: app/gui.py(_update_check_worker, _update_dl_worker), app/gui_models_tab.py(_worker), app/launcher.py(BootWorker)가 창 종료 시 정리되지 않음 -> closeEvent에서 안전 종료 처리.
+7. app/gui.py의 NAS/SMB 경로 rglob/stat/read_text 호출에 OSError/UnicodeDecodeError 예외 처리 추가.
+8. app/controller.py _safe_unload_ollama(): unload_ollama 시그니처 확인 후 현재 설정 모델(self.config.ollama_model) 전달.
+
+[우선순위 3 - 디자인 규범]
+9. WCAG AA 대비 보강 토큰 추가: success_ink, warning_ink(텍스트용 진한 색상), text_muted를 #F5F5F3 배경에서 4.5:1 이상으로 조정하고 텍스트 사용처에 적용.
+10. 구 다크 테마 이름 잔존 토큰(mint/cyan/bg_charcoal): 신임 토큰 이름으로 정리하거나 deprecation 주석, 네가 판단하되 참조처 깨지지 않게.
+11. app/gui_theme.py QSS에 버튼/리스트 :focus 와 :pressed 상태 추가.
+
+규칙: 버그 수정 외 기존 동작 변경 금지, 한국어 UI 문자열 유지, 새 의존성 추가 금지, 기존 라이트 테마 팔레트(#F5F5F3/#FFFFFF/#171717/#647FA8) 유지. 마지막에 수정한 파일과 변경 내용을 한국어로 짧게 요약.

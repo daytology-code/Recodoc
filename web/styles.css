@@ -3,7 +3,7 @@
   --bg: #f5f5f3;
   --bg-elevated: #ffffff;
   --text: #171717;
-  --text-secondary: #777777;
+  --text-secondary: #55554F; /* WCAG AA 4.5:1+ on --bg */
   --border: #e4e4df;
   --border-strong: #d4d4ce;
   --accent: #647fa8;

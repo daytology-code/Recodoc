@@ -13,7 +13,7 @@ TOKENS: dict[str, str] = {
     "border_strong": "#D4D4CE",       # Stronger border (--border-strong)
     "border_subtle": "#ECECE7",       # Subtle divider
     "text_primary": "#171717",        # Near Black primary ink (--text)
-    "text_secondary": "#777777",      # Restrained gray (--text-secondary)
+    "text_secondary": "#55554F",      # Secondary ink (WCAG AA 4.5:1+ on canvas/surface)
     "text_muted": "#6B6B66",          # Caption / metadata ink (WCAG AA 4.5:1+ on #F5F5F3)
     "primary": "#647FA8",             # Muted Blue accent (--accent)
     "primary_hover": "#536D96",       # Muted Blue hover (--accent-hover)
@@ -52,7 +52,7 @@ def build_stylesheet() -> str:
     QWidget {{
         font-family: "Pretendard", "Inter", "Segoe UI", "Malgun Gothic", sans-serif;
         color: {t["text_primary"]};
-        font-size: 13px;
+        font-size: 14px;
     }}
 
     /* 1. Homepage-Matched Top Frame Chrome (White header, 40px) */
@@ -64,18 +64,18 @@ def build_stylesheet() -> str:
     }}
     QLabel#ChromeTitle {{
         color: {t["text_primary"]};
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.2px;
     }}
     QLabel#DateText {{
         color: {t["text_muted"]};
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 500;
     }}
     QLabel#ClockText {{
         color: {t["text_secondary"]};
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
     }}
     QPushButton#WinCtrlBtn {{
@@ -116,7 +116,7 @@ def build_stylesheet() -> str:
         border: 1px solid {t["border"]};
         border-radius: 7px;
         padding: 8px 12px;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         text-align: left;
     }}
@@ -126,7 +126,7 @@ def build_stylesheet() -> str:
         border: 1px solid transparent;
         border-radius: 7px;
         padding: 8px 12px;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 500;
         text-align: left;
     }}
@@ -142,16 +142,16 @@ def build_stylesheet() -> str:
     }}
     QLabel#StorageTitle {{
         color: {t["text_primary"]};
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
     }}
     QLabel#OmniboxPath {{
         color: {t["text_secondary"]};
-        font-size: 10px;
+        font-size: 11px;
     }}
     QLabel#StorageVerified {{
         color: {t["primary"]};
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 600;
     }}
 
@@ -183,7 +183,7 @@ def build_stylesheet() -> str:
     /* Typography */
     QLabel#HeroMeta {{
         color: {t["text_secondary"]};
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.3px;
     }}
@@ -196,13 +196,13 @@ def build_stylesheet() -> str:
     }}
     QLabel#PanelHeading {{
         color: {t["text_primary"]};
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         letter-spacing: -0.1px;
     }}
     QLabel#MutedLabel {{
         color: {t["text_secondary"]};
-        font-size: 11px;
+        font-size: 12px;
     }}
 
     /* Buttons (mirrors web .btn-primary / .btn-secondary) */
@@ -213,7 +213,7 @@ def build_stylesheet() -> str:
         border-radius: 7px;
         padding: 7px 14px;
         font-weight: 600;
-        font-size: 12px;
+        font-size: 13px;
     }}
     QPushButton#PrimaryBtn:hover {{
         background-color: #2E2E2E;
@@ -232,7 +232,7 @@ def build_stylesheet() -> str:
         border-radius: 7px;
         padding: 7px 12px;
         font-weight: 500;
-        font-size: 12px;
+        font-size: 13px;
     }}
     QPushButton#TonalBtn:hover {{
         background-color: {t["bg_canvas"]};
@@ -250,7 +250,7 @@ def build_stylesheet() -> str:
         border: 1px solid {t["border"]};
         border-radius: 6px;
         padding: 4px 8px;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 500;
     }}
     QPushButton#MiniBtn:hover {{
@@ -265,7 +265,7 @@ def build_stylesheet() -> str:
         border-radius: 7px;
         padding: 7px 13px;
         font-weight: 600;
-        font-size: 12px;
+        font-size: 13px;
     }}
     QPushButton#DangerBtn:hover {{
         background-color: rgba(229, 72, 77, 0.18);
@@ -333,7 +333,7 @@ def build_stylesheet() -> str:
         border-radius: 6px;
         padding: 4px 6px;
         font-weight: 600;
-        font-size: 11px;
+        font-size: 12px;
         color: {t["text_primary"]};
     }}
     QLineEdit:focus {{
@@ -350,7 +350,7 @@ def build_stylesheet() -> str:
         border: 1px solid {t["border_subtle"]};
         border-radius: 8px;
         padding: 4px;
-        font-size: 12px;
+        font-size: 13px;
         color: {t["text_primary"]};
         outline: none;
     }}
@@ -380,7 +380,7 @@ def build_stylesheet() -> str:
         border-radius: 10px;
         padding: 10px 12px;
         font-family: "Consolas", "Pretendard", "Malgun Gothic", monospace;
-        font-size: 11px;
+        font-size: 12px;
         selection-background-color: {t["primary_soft"]};
         selection-color: {t["text_primary"]};
     }}
@@ -394,7 +394,7 @@ def build_stylesheet() -> str:
     }}
     QLabel#StatusBarText {{
         color: {t["text_muted"]};
-        font-size: 11px;
+        font-size: 12px;
     }}
 
     /* Slim Light Scrollbars */

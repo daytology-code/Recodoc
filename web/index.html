@@ -7,6 +7,19 @@
   <title>RECODOC. — 녹음부터 기록까지, 더 간결하게.</title>
   <meta name="description"
     content="진료실 대화를 외부 전송 없이 내 PC에서 자동 녹음하고, 15초 공백 타임스탬프로 깔끔하게 전사·보관하는 의료진 전용 로컬 기록 플랫폼 Recodoc." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://daytology-code.github.io/Recodoc/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="RECODOC." />
+  <meta property="og:title" content="RECODOC. — 녹음부터 기록까지, 더 간결하게." />
+  <meta property="og:description"
+    content="진료실 대화를 외부 전송 없이 내 PC에서 자동 녹음하고, 15초 공백 타임스탬프로 깔끔하게 전사·보관하는 의료진 전용 로컬 기록 플랫폼 Recodoc." />
+  <meta property="og:image" content="https://daytology-code.github.io/Recodoc/assets/recodoc.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="RECODOC. — 녹음부터 기록까지, 더 간결하게." />
+  <meta name="twitter:description"
+    content="구독료 0원, 외부 전송 없는 로컬 진료 녹음·전사·AI 요약 플랫폼." />
+  <meta name="twitter:image" content="https://daytology-code.github.io/Recodoc/assets/recodoc.png" />
   <link rel="icon" type="image/png" href="./assets/recodoc.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +79,7 @@
           <div class="frame-chrome">
             <span class="frame-title"><span class="status-dot"></span> <span data-i18n="frame_title">RECODOC. — 진료실
                 워크스페이스</span></span>
-            <span data-i18n="frame_sched">오전 진료 · 09:00 – 13:10 (KST) · 30분 자동 분할</span>
+            <span data-i18n="frame_sched">오전 진료 · 09:00 – 13:00 (KST) · 30분 자동 분할</span>
           </div>
           <div class="frame-grid">
             <aside class="dash-sidebar" aria-hidden="true">
@@ -79,7 +92,7 @@
               <div class="dash-nav-item"><span data-i18n="dash_nav_log">시스템 로그</span><span data-i18n="dash_nav_err">오류
                   0</span></div>
               <div class="dash-meta-box">
-                <div style="color:#fff; font-weight:600; margin-bottom:4px;" data-i18n="dash_storage_title">로컬 저장소</div>
+                <div style="color:var(--dash-text); font-weight:600; margin-bottom:4px;" data-i18n="dash_storage_title">로컬 저장소</div>
                 <div data-i18n="dash_storage_path">\\원내-NAS\진료기록</div>
                 <div style="margin-top:6px; color:#647fa8;" data-i18n="dash_storage_ver">SHA-256 무결성 검증</div>
               </div>
@@ -97,8 +110,8 @@
 
               <div class="dash-wave-box">
                 <svg viewBox="0 0 460 44" width="100%" height="44" fill="none" aria-hidden="true">
-                  <line x1="0" y1="22" x2="460" y2="22" stroke="#2a2f3a" />
-                  <g fill="#ffffff" opacity="0.88">
+                  <line x1="0" y1="22" x2="460" y2="22" stroke="#E4E4DF" />
+                  <g fill="#171717" opacity="0.75">
                     <rect x="14" y="16" width="3" height="12" rx="1.5" />
                     <rect x="26" y="10" width="3" height="24" rx="1.5" />
                     <rect x="38" y="14" width="3" height="16" rx="1.5" />
@@ -183,9 +196,9 @@
                 보호합니다.</p>
             </div>
             <div class="mini-preview">
-              <div class="mini-row"><strong data-i18n="v1_r1_k">평일 오전</strong><span data-i18n="v1_r1_v">09:00 – 13:10 ·
+              <div class="mini-row"><strong data-i18n="v1_r1_k">평일 오전</strong><span data-i18n="v1_r1_v">09:00 – 13:00 ·
                   자동 녹음</span></div>
-              <div class="mini-row"><strong data-i18n="v1_r2_k">평일 오후</strong><span data-i18n="v1_r2_v">14:00 – 18:10 ·
+              <div class="mini-row"><strong data-i18n="v1_r2_k">평일 오후</strong><span data-i18n="v1_r2_v">14:00 – 18:00 ·
                   완료 후 종료</span></div>
               <div class="mini-row"><strong data-i18n="v1_r3_k">토요일 오전</strong><span data-i18n="v1_r3_v">09:00 – 13:10 ·
                   완료 후 종료</span></div>
@@ -313,9 +326,9 @@
               <div class="dash-card">
                 <h4 data-i18n="sc_dash_c2_title">자동 진료 스케줄 (한국시간)</h4>
                 <div class="mini-row"><strong data-i18n="sc_sched_r1_k">평일 오전</strong><span
-                    data-i18n="sc_sched_r1_v">09:00 – 13:10 (13:50 후처리 중단)</span></div>
+                    data-i18n="sc_sched_r1_v">09:00 – 13:00 (13:50 후처리 중단)</span></div>
                 <div class="mini-row"><strong data-i18n="sc_sched_r2_k">평일 오후</strong><span
-                    data-i18n="sc_sched_r2_v">14:00 – 18:10 (완료 후 PC 자동 종료)</span></div>
+                    data-i18n="sc_sched_r2_v">14:00 – 18:00 (완료 후 PC 자동 종료)</span></div>
                 <div class="mini-row"><strong data-i18n="sc_sched_r3_k">토요일 오전</strong><span
                     data-i18n="sc_sched_r3_v">09:00 – 13:10 (완료 후 PC 자동 종료)</span></div>
                 <div class="mini-row"><strong data-i18n="sc_sched_r4_k">일요일</strong><span data-i18n="sc_sched_r4_v">휴진

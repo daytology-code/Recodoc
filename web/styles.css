@@ -3,7 +3,7 @@
   --bg: #f5f5f3;
   --bg-elevated: #ffffff;
   --text: #171717;
-  --text-secondary: #777777;
+  --text-secondary: #55554F; /* WCAG AA 4.5:1+ on --bg */
   --border: #e4e4df;
   --border-strong: #d4d4ce;
   --accent: #647fa8;
@@ -11,12 +11,12 @@
   --accent-soft: rgba(100, 127, 168, 0.12);
 
   /* Product Dashboard Palette (Linear-inspired Charcoal) */
-  --dash-bg: #111318;
-  --dash-surface: #1c2028;
-  --dash-surface-alt: #161920;
-  --dash-border: #2a2f3a;
-  --dash-text: #ffffff;
-  --dash-muted: #a5a9b2;
+  --dash-bg: #F5F5F3; /* matches app canvas */
+  --dash-surface: #FFFFFF;
+  --dash-surface-alt: #EFEFEC;
+  --dash-border: #E4E4DF;
+  --dash-text: #171717;
+  --dash-muted: #55554F;
   --dash-rec: #e5484d;
   --dash-ok: #46a758;
 
@@ -234,7 +234,7 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Realistic Dark Product Frame (Charcoal #111318) ──────────────────────── */
+/* ── Product Frame (light, matches desktop app) ──────────────────────── */
 .product-frame {
   background: var(--dash-bg);
   color: var(--dash-text);
@@ -249,7 +249,7 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 12px 18px;
-  background: #0d0f13;
+  background: #EFEFEC;
   border-bottom: 1px solid var(--dash-border);
   font-size: 0.8rem;
   color: var(--dash-muted);
@@ -341,7 +341,7 @@ button {
   padding: 4px 10px;
   border-radius: 6px;
   background: rgba(229, 72, 77, 0.16);
-  color: #ff8e91;
+  color: #C62F35;
   border: 1px solid rgba(229, 72, 77, 0.35);
 }
 
@@ -357,7 +357,7 @@ button {
   flex-direction: column;
   gap: 10px;
   font-size: 0.84rem;
-  color: #d6dae2;
+  color: #333330;
 }
 
 .tr-line {
@@ -407,7 +407,7 @@ button {
 
 .soap-text {
   font-size: 0.8rem;
-  color: #d6dae2;
+  color: #333330;
   line-height: 1.5;
 }
 

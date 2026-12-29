@@ -4,8 +4,8 @@
   --bg-elevated: #ffffff;
   --bg-recessed: #fafaf8;
   --text: #171717;
-  --text-secondary: #62625d;
-  --text-muted: #6b6b66;
+  --text-secondary: #55554f; /* WCAG AA 4.5:1+ on --bg */
+  --text-muted: #62625d;
   --border: #e4e4df;
   --border-subtle: #ecece7;
   --border-strong: #d4d4ce;
@@ -20,8 +20,8 @@
   --dash-surface-alt: #fafaf8;
   --dash-border: #e4e4df;
   --dash-text: #171717;
-  --dash-text-soft: #3a3a38;
-  --dash-muted: #62625d;
+  --dash-text-soft: #333330;
+  --dash-muted: #55554f;
   --dash-rec: #e5484d;
   --dash-rec-ink: #c62f35;
   --dash-ok: #2b7a3b;
@@ -391,9 +391,9 @@ button {
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(229, 72, 77, 0.10);
+  background: rgba(229, 72, 77, 0.14);
   color: var(--dash-rec-ink);
-  border: 1px solid rgba(229, 72, 77, 0.30);
+  border: 1px solid rgba(229, 72, 77, 0.32);
 }
 
 .dash-wave-box {

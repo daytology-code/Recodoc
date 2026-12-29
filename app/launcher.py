@@ -166,12 +166,16 @@ def launch_app() -> None:
             window.show()
             splash.close()
 
+        from ai.summary_worker import is_default_ollama_endpoint
         from system.config import load_config
+
         cfg = load_config()
+        # Only boot the local Ollama daemon when the stock localhost endpoint is active;
+        # a remote Tailscale / OpenAI-compatible server is managed outside this PC.
         worker = BootWorker(
             ensure_path_fn=ensure_runtime_path,
             ensure_ollama_fn=ensure_ollama_running,
-            start_ollama=cfg.ai_summary_enabled,
+            start_ollama=cfg.ai_summary_enabled and is_default_ollama_endpoint(cfg.summary_endpoint),
         )
         worker.status_changed.connect(splash.set_status)
         worker.finished_boot.connect(on_boot_ready)

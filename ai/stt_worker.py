@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import wave
 
+from system.config import DEFAULT_STT_COMPUTE_TYPE, DEFAULT_STT_INITIAL_PROMPT, DEFAULT_STT_MODEL
 from system.database import Database
 from system.logger import mask_sensitive
 
@@ -112,6 +113,7 @@ def _faster_whisper_transcriber(wav_path: str, model_name: str, device: str, com
             language="ko",
             condition_on_previous_text=False,
             vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 500},
             initial_prompt=initial_prompt,
             word_timestamps=False,
             clip_timestamps=f"{offset}",
@@ -131,8 +133,9 @@ def _faster_whisper_transcriber(wav_path: str, model_name: str, device: str, com
 
 
 def stt_process(session_id: str, wav_path: str, db_path: str, event_queue,
-                stop_event=None, *, model_name: str = "large-v3", device: str = "cuda",
-                compute_type: str = "float16", initial_prompt: str = "한국어 진료 대화입니다. 의학 용어를 정확히 기록하세요.") -> None:
+                stop_event=None, *, model_name: str = DEFAULT_STT_MODEL, device: str = "cuda",
+                compute_type: str = DEFAULT_STT_COMPUTE_TYPE,
+                initial_prompt: str = DEFAULT_STT_INITIAL_PROMPT) -> None:
     """Standalone process entrypoint; model/GPU context is released when process exits."""
     _ensure_stdio()
     db = Database(db_path)

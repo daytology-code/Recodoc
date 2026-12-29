@@ -180,3 +180,40 @@
   - `app/gui_widgets.py`: `ToggleSwitch`(라이트 트랙+화이트 놉), `RecordingDial`(라이트 틱/링, Near Black 인디케이터·마이크), `WaveformStrip`(Near Black 히스토리 + Muted Blue 라이브) 라이트화
   - `app/gui_splash.py`: 흰색 카드 + `#E4E4DF` 테두리 + 머티드 블루 진행 바, `app/gui_models_tab.py`: 진행바 트랙·삭제 버튼·체크 아이콘 색상 보정
   - 검증: `compileall` 통과, 오프스크린 4탭+스플래시 스모크(`UI_LIGHT_SMOKE_OK`) 및 렌더링 스크린샷 시각 점검 완료
+
+- **[2026-12-14] `heydamir/unslop` UI 디자인 스킬 글로벌 설치**
+  - 설치 경로: [SKILL.md](file:///C:/Users/neff/.agents/skills/unslop/SKILL.md) (모든 프로젝트에서 사용 가능한 글로벌 `.agents/skills` 경로, 한국어 CJK 타이포그래피 가이드 `references/cjk.md` 및 스냅샷 스크립트 포함)
+
+## 2026-12-19
+- **보안 · 모델 · 디자인 전면 개편 및 `record_med` → `recodoc` 리네임 (v1.3.0)**
+  - **보안**
+    - `system/updater.py`: 업데이트 매니페스트·다운로드 URL HTTPS 강제(로컬 테스트만 localhost 허용), URL 자격 증명 포함 차단, 매니페스트 크기 상한(256 KB), SHA-256 형식 검증 및 `hmac.compare_digest`, 임시 파일 정리 강화
+    - `ai/summary_worker.py`·`system/config.py`: 요약 엔드포인트 localhost 전용 검증(스킴·호스트·자격 증명·포트) 및 `AppConfig` 로드 시 검증
+    - `ai/model_manager.py`: Ollama 설치 파일 HTTPS·허용 호스트 검증, 최소 크기 확인, Authenticode 서명 검증 후 실행, 모델명 화이트리스트 검증
+    - `system/logger.py`: 신규 `recodoc.log`로 로그 마이그레이션, `system/database.py`: `record_med.sqlite3`(WAL/SHM 포함) → `recodoc.sqlite3` 자동 마이그레이션, `storage/paths.py` 쓰기 프로브 prefix 변경
+  - **모델**
+    - `domain/ai_models.py`: 비상업·별도 계약 모델(EXAONE) 추천 목록 제외, Apache-2.0·Gemma 약관 기반 상업 안전 카탈로그(Qwen 3.5 2B/4B/9B · Gemma 4 E4B)로 교체, 구형 모델은 호환용으로만 유지, VRAM/RAM 기반 `recommend_model_for_hardware` 티어 갱신
+    - STT 기본값 `large-v3-turbo` + VAD(`min_silence_duration_ms=500`) + 한국어 진료 initial prompt (`system/config.py`, `ai/stt_worker.py`, `tasks/pipeline.py`)
+    - `ai/summary_worker.py`: Thinking OFF(`think: false` / `enable_thinking: false`), Ollama 기본 엔드포인트와 OpenAI 호환 로컬 서버(`/v1`, 예: Amperite `127.0.0.1:18080`) 라우팅 지원
+    - `app/gui_models_tab.py`: 상업 안전 모델 카탈로그·라이선스 배지·비상업 모델 경고 배너, 로컬 서버 주소 입력 및 전환, `app/controller.py` 엔드포인트 저장·파이프라인 전달
+    - `packaging/setup_ollama.bat`: `qwen3.5:4b`(Apache-2.0) 설치로 변경
+  - **디자인**
+    - `app/gui_theme.py`: InfoBanner/WarnBanner/InfoText/WarnText·툴팁 QSS 추가(기존 WCAG 토큰·별칭 유지), `app/gui.py` 로컬 LLM/서버 안내 문구 및 상태바 STT 모델명 표시
+    - `web/index.html`·`web/styles.css`·`web/app.js`: 랜딩 제품 프리뷰를 실제 앱과 동일한 Warm White 라이트 워크스페이스로 통일, 대비 개선(`--text-secondary #62625d`, `--accent-ink #3d5478`), CJK `word-break: keep-all`, 상업 안전 모델/로컬 서버/업데이트·서명 검증 카피 반영(한/영 138키 100% 동치)
+    - 버전·해시 정합성: `web/latest.json`·`web/index.html`·`web/app.js` 모두 v1.3.0 (`78.61 MB`, SHA-256 `e19931e4…`), GitHub Releases 절대 URL로 통일, `pyproject.toml` 1.3.0
+  - **검증**: `pytest` 44/44 통과(신규 `tests/test_license_model_security.py` 22건 포함), `compileall` 통과, `node --check web/app.js` 통과, i18n 누락 0건
+  - **v1.3.1 재빌드(1차)**: `packaging/release.ps1`로 `dist/Recodoc_Setup_v1.3.1.exe` 빌드(78.63 MB, SHA-256 `e3b0b5f2…`). `domain/updater.py`, `packaging/Recodoc.iss`, `pyproject.toml`, `web/index.html`, `web/app.js`, `web/latest.json` 모두 v1.3.1로 정합성 갱신. 기존 설치(1.3.0)는 GitHub Release 업로드 + `web/latest.json` Pages 배포 후 앱 내 [지금 업데이트] 배너로 업데이트 가능.
+
+## 2026-12-21
+- **Tailscale 원격 Qwen4 서버 연동**
+  - `system/config.py`: `is_allowed_ai_host()` 추가 — loopback + Tailscale 사설 주소(`100.64.0.0/10`, `fd7a:115c:a1e0::/48`, `*.ts.net`)만 허용. 일반 LAN(192.168.x, 10.x)·공용 호스트·자격 증명 포함 URL은 계속 차단
+  - `ai/summary_worker.py`: 엔드포인트 검증을 공용 정책으로 통일, `qwen4` 모델 Thinking OFF 패턴 추가, `clean_summary_text()`로 일부 llama.cpp/Qwen4 템플릿이 `message.content` 앞에 흘리는 추론 preamble 제거 후 `[화자 구분 대화 정리]`부터 반환
+  - `app/gui_models_tab.py`·`README.md`·`web/index.html`·`web/app.js`: Tailscale 주소 허용 안내 및 보안 카피 갱신(한/영 동치 유지)
+  - 원격 서버 `qwen4-server` (`100.97.61.97`, Tailscale online): llama.cpp OpenAI 호환 서버 `http://100.97.61.97:35741/v1` (모델 `qwen4`, GGUF Q2_K, 32K ctx) 확인. 실제 SOAP 요약 호출로 한국어 응답·추론 preamble 제거 검증
+  - `tests/test_license_model_security.py`: Tailscale 주소 허용/차단 경계, qwen4 Thinking OFF, reasoning preamble 제거, 원격 `/v1` summarize 라우팅 테스트 추가 (55/55 통과)
+  - `app/launcher.py`: 부팅 시 로컬 Ollama 자동 기동을 기본 localhost 엔드포인트일 때만 수행하도록 제한(Tailscale/OpenAI 호환 원격 서버 사용 시 불필요한 로컬 데몬 기동 방지)
+  - 로컬 설정 적용: `%LOCALAPPDATA%\Recodoc\config.json` 및 프로젝트 `config.json`에 `summary_endpoint=http://100.97.61.97:35741/v1`, `ollama_model=qwen4`, `ai_summary_enabled=true` 저장. 실제 `summarize()` 호출로 한국어 SOAP 요약 정상 생성 확인(약 8초, 추론 preamble 없음)
+  - **v1.3.1 최종 재빌드**: Tailscale 지원 포함 `dist/Recodoc_Setup_v1.3.1.exe` (82,448,331 bytes, 78.63 MB, SHA-256 `3cb58acc0646ac0c9d89b413f1b5af9d05c22bbd8a4102a3673fcbbd8ffb1c85`, released_at 2026-12-21). `web/latest.json`·`web/index.html`·`web/app.js` 해시·노트 정합성 갱신
+  - **엔드포인트 안정화**: llama.cpp 러너 포트(35741→33815)는 재시작마다 바뀌므로, 설정을 상시 포트인 Ollama `http://100.97.61.97:11435/v1` · 모델 `qwen4-uncensored:latest`로 변경(`config.json` 2곳). `summarize()` 실호출 한국어 SOAP 요약 정상(약 13초)
+  - **Claude Code 연결**: `C:\Users\neff\Desktop\Dev\claude.ps1` 기본 대상을 Tailscale Qwen4 Ollama(`http://100.97.61.97:11435`, Anthropic `/v1/messages` + tool calling)로 변경. 모델 `qwen4-uncensored:latest`, 컨텍스트 32768, 타임아웃 600초 설정, 서버 미응답 시 안내 후 종료, `-Local` 옵션으로 기존 로컬 Basalt(127.0.0.1:18080) 유지. `claude -p` 텍스트 응답·Write/Bash 도구 호출(파일 생성→읽기→응답) 실동작 검증
+  - **로컬 Basalt/Qwen4 정리**: `C:\Users\neff\Desktop\Dev\amperite`(34.02 GB, Basalt 바이너리 + `models\Qwen4-35B-A3B.basalt` 33.71 GB)와 HuggingFace 캐시의 Qwen4 항목(`models--Qwen--Qwen4-35B-A3B-FP8`, `models--RadixArk--Qwen4-35B-A3B-Dflash2`) 삭제 → C: 여유 공간 34.03 GB 확보. `claude.ps1`에서 `-Local`(Basalt) 분기 제거. Whisper·Qwen3-ASR·기타 캐시와 원격 `qwen4-server`는 유지

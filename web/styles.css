@@ -2,23 +2,29 @@
   /* Marketing Palette (Warm White + Near Black + Muted Blue) */
   --bg: #f5f5f3;
   --bg-elevated: #ffffff;
+  --bg-recessed: #fafaf8;
   --text: #171717;
-  --text-secondary: #777777;
+  --text-secondary: #62625d;
+  --text-muted: #6b6b66;
   --border: #e4e4df;
+  --border-subtle: #ecece7;
   --border-strong: #d4d4ce;
   --accent: #647fa8;
   --accent-hover: #536d96;
+  --accent-ink: #3d5478;
   --accent-soft: rgba(100, 127, 168, 0.12);
 
-  /* Product Dashboard Palette (Linear-inspired Charcoal) */
-  --dash-bg: #111318;
-  --dash-surface: #1c2028;
-  --dash-surface-alt: #161920;
-  --dash-border: #2a2f3a;
-  --dash-text: #ffffff;
-  --dash-muted: #a5a9b2;
+  /* Product Preview Palette — mirrors the light desktop workspace */
+  --dash-bg: #f5f5f3;
+  --dash-surface: #ffffff;
+  --dash-surface-alt: #fafaf8;
+  --dash-border: #e4e4df;
+  --dash-text: #171717;
+  --dash-text-soft: #3a3a38;
+  --dash-muted: #62625d;
   --dash-rec: #e5484d;
-  --dash-ok: #46a758;
+  --dash-rec-ink: #c62f35;
+  --dash-ok: #2b7a3b;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -42,6 +48,8 @@ body {
   font-family: "Inter", "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
   line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -53,6 +61,11 @@ a {
 
 button {
   font-family: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -70,7 +83,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(245, 245, 243, 0.86);
+  background: rgba(245, 245, 243, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -107,6 +120,10 @@ button {
   color: var(--text-secondary);
 }
 
+.nav-links a {
+  transition: color 140ms ease;
+}
+
 .nav-links a:hover {
   color: var(--text);
 }
@@ -126,6 +143,7 @@ button {
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
 }
 
 .lang-toggle:hover {
@@ -145,7 +163,11 @@ button {
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary {
@@ -158,12 +180,12 @@ button {
 }
 
 .btn-accent {
-  background-color: var(--accent);
+  background-color: var(--accent-hover);
   color: #ffffff;
 }
 
 .btn-accent:hover {
-  background-color: var(--accent-hover);
+  background-color: #465d83;
 }
 
 .btn-secondary {
@@ -181,9 +203,15 @@ button {
   font-size: 0.84rem;
 }
 
+.btn-version {
+  opacity: 0.72;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ── Section 1: Hero ──────────────────────────────────────────────────────── */
 .hero {
-  padding: 96px 0 88px;
+  padding: 100px 0 92px;
 }
 
 .hero-copy {
@@ -205,13 +233,13 @@ button {
   margin: 0 0 14px;
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-ink);
   letter-spacing: -0.01em;
 }
 
 .hero-sub {
   margin: 0 auto 32px;
-  max-width: 54ch;
+  max-width: 56ch;
   font-size: 1.05rem;
   color: var(--text-secondary);
 }
@@ -228,19 +256,19 @@ button {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 8px 20px;
   font-size: 0.84rem;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Realistic Dark Product Frame (Charcoal #111318) ──────────────────────── */
+/* ── Product Preview (light workspace mirroring the desktop app) ──────────── */
 .product-frame {
   background: var(--dash-bg);
   color: var(--dash-text);
-  border: 1px solid var(--dash-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 28px 64px rgba(17, 19, 24, 0.16), 0 4px 14px rgba(17, 19, 24, 0.08);
+  box-shadow: 0 26px 60px rgba(23, 23, 23, 0.08), 0 3px 10px rgba(23, 23, 23, 0.04);
   overflow: hidden;
 }
 
@@ -248,8 +276,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   padding: 12px 18px;
-  background: #0d0f13;
+  background: var(--dash-surface);
   border-bottom: 1px solid var(--dash-border);
   font-size: 0.8rem;
   color: var(--dash-muted);
@@ -260,7 +289,7 @@ button {
   align-items: center;
   gap: 8px;
   color: var(--dash-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .status-dot {
@@ -290,6 +319,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 8px 10px;
   border-radius: 6px;
   font-size: 0.82rem;
@@ -299,7 +329,8 @@ button {
 .dash-nav-item.active {
   background: var(--dash-surface);
   color: var(--dash-text);
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--dash-border);
 }
 
 .dash-meta-box {
@@ -313,8 +344,21 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.dash-meta-title {
+  color: var(--dash-text);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dash-meta-accent {
+  margin-top: 6px;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
 .dash-main {
   padding: 22px 24px;
+  background: var(--dash-bg);
   border-right: 1px solid var(--dash-border);
   display: flex;
   flex-direction: column;
@@ -327,11 +371,18 @@ button {
   justify-content: space-between;
 }
 
+.dash-elapsed {
+  font-size: 0.75rem;
+  color: var(--dash-muted);
+  margin-bottom: 2px;
+}
+
 .dash-timer {
   font-family: "Consolas", "Inter", monospace;
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--dash-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -340,9 +391,9 @@ button {
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(229, 72, 77, 0.16);
-  color: #ff8e91;
-  border: 1px solid rgba(229, 72, 77, 0.35);
+  background: rgba(229, 72, 77, 0.10);
+  color: var(--dash-rec-ink);
+  border: 1px solid rgba(229, 72, 77, 0.30);
 }
 
 .dash-wave-box {
@@ -357,7 +408,7 @@ button {
   flex-direction: column;
   gap: 10px;
   font-size: 0.84rem;
-  color: #d6dae2;
+  color: var(--dash-text-soft);
 }
 
 .tr-line {
@@ -369,7 +420,8 @@ button {
 .tr-time {
   font-family: "Consolas", monospace;
   font-size: 0.76rem;
-  color: var(--accent);
+  font-weight: 500;
+  color: var(--accent-ink);
 }
 
 .dash-summary {
@@ -387,6 +439,12 @@ button {
   color: var(--dash-text);
   display: flex;
   justify-content: space-between;
+  gap: 10px;
+}
+
+.dash-sum-tag {
+  color: var(--dash-muted);
+  font-weight: 400;
 }
 
 .soap-item {
@@ -399,15 +457,13 @@ button {
 .soap-label {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--accent-ink);
   margin-bottom: 4px;
 }
 
 .soap-text {
   font-size: 0.8rem;
-  color: #d6dae2;
+  color: var(--dash-text-soft);
   line-height: 1.5;
 }
 
@@ -426,7 +482,7 @@ button {
   margin: 0 0 12px;
   font-size: clamp(1.85rem, 3.2vw, 2.5rem);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.18;
   letter-spacing: -0.03em;
 }
 
@@ -452,6 +508,12 @@ button {
   flex-direction: column;
   justify-content: space-between;
   gap: 22px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.value-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px rgba(23, 23, 23, 0.04);
 }
 
 .value-card h3 {
@@ -461,6 +523,13 @@ button {
   letter-spacing: -0.015em;
 }
 
+.card-badge {
+  font-size: 0.78rem;
+  color: var(--accent-ink);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .value-card p {
   margin: 0;
   color: var(--text-secondary);
@@ -468,21 +537,22 @@ button {
 }
 
 .mini-preview {
-  background: var(--dash-bg);
+  background: var(--bg-recessed);
   color: var(--dash-text);
-  border: 1px solid var(--dash-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 14px 16px;
+  padding: 12px 16px;
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
 
 .mini-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-subtle);
   color: var(--dash-muted);
 }
 
@@ -493,6 +563,16 @@ button {
 .mini-row strong {
   color: var(--dash-text);
   font-weight: 500;
+  text-align: left;
+}
+
+.mini-row span {
+  text-align: right;
+}
+
+.ok-text {
+  color: var(--dash-ok);
+  font-weight: 600;
 }
 
 /* ── Section 3: Product Workflow ──────────────────────────────────────────── */
@@ -508,12 +588,17 @@ button {
   border-radius: var(--radius-md);
   padding: 24px 20px;
   position: relative;
+  transition: border-color 160ms ease;
+}
+
+.workflow-step:hover {
+  border-color: var(--border-strong);
 }
 
 .wf-index {
   font-family: "Consolas", monospace;
   font-size: 0.78rem;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -522,7 +607,6 @@ button {
   margin: 0 0 8px;
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
 }
 
 .wf-desc {
@@ -548,6 +632,12 @@ button {
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.showcase-tab:hover {
+  color: var(--text);
+  border-color: var(--text-secondary);
 }
 
 .showcase-tab.active {
@@ -568,13 +658,13 @@ button {
 .showcase-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
+  gap: 20px;
   align-items: start;
 }
 
 .dash-card {
   background: var(--dash-surface);
-  border: 1px solid var(--dash-border);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 18px;
 }
@@ -586,16 +676,26 @@ button {
   font-weight: 600;
 }
 
+.showcase-panel .dash-transcript {
+  font-size: 0.88rem;
+}
+
 /* ── Section 5: Security & Privacy ────────────────────────────────────────── */
 .security-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px 20px;
 }
 
 .security-item {
+  grid-column: span 2;
   border-top: 1px solid var(--border-strong);
   padding-top: 18px;
+}
+
+.security-item:nth-child(4),
+.security-item:nth-child(5) {
+  grid-column: span 3;
 }
 
 .security-item h3 {
@@ -626,7 +726,7 @@ button {
 
 .final-cta p {
   margin: 0 auto 32px;
-  max-width: 50ch;
+  max-width: 52ch;
   color: var(--text-secondary);
 }
 
@@ -650,6 +750,7 @@ button {
   font-family: "Consolas", monospace;
   color: var(--text);
   word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 /* ── Minimal Footer ───────────────────────────────────────────────────────── */
@@ -674,6 +775,10 @@ button {
   gap: 22px;
 }
 
+.footer-links a {
+  transition: color 140ms ease;
+}
+
 .footer-links a:hover {
   color: var(--text);
 }
@@ -690,9 +795,18 @@ button {
     border-right: none;
     border-bottom: 1px solid var(--dash-border);
   }
-  .workflow-track,
+  .workflow-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .security-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .security-item,
+  .security-item:nth-child(4) {
+    grid-column: span 1;
+  }
+  .security-item:nth-child(5) {
+    grid-column: span 2;
   }
   .showcase-split {
     grid-template-columns: 1fr;
@@ -708,11 +822,25 @@ button {
   .security-grid {
     grid-template-columns: 1fr;
   }
+  .security-item:nth-child(5) {
+    grid-column: span 1;
+  }
   .hero {
     padding: 64px 0 56px;
   }
   .section {
     padding: 64px 0;
+  }
+  .frame-chrome {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .showcase-panel {
+    padding: 18px;
+  }
+  .mini-row {
+    gap: 10px;
   }
 }
 

@@ -120,6 +120,6 @@ def test_safe_unload_ollama_passes_configured_model(monkeypatch):
     calls: list[dict] = []
     monkeypatch.setattr(ctrl_mod, "unload_ollama", lambda **kw: calls.append(kw))
     obj = ctrl_mod.Controller.__new__(ctrl_mod.Controller)
-    obj.config = SimpleNamespace(ollama_model="exaone3.5:7.8b")
+    obj.config = SimpleNamespace(ollama_model="qwen3.5:4b")
     obj._safe_unload_ollama()
-    assert calls == [{"model": "exaone3.5:7.8b"}]
+    assert calls == [{"model": "qwen3.5:4b"}]

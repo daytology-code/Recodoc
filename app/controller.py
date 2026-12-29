@@ -8,24 +8,31 @@ import queue
 import subprocess
 import threading
 
+from ai.summary_worker import validate_ollama_endpoint
 from domain.models import SessionStatus
 from recording.recorder_proc import recorder_process
 from storage.paths import validate_save_dir
 from system.config import AppConfig, ScheduleConfig, save_config
-from system.database import Database
-from system.logger import attach_file_handler, configure_logger, mask_sensitive
+from system.database import Database, migrate_legacy_database
+from system.logger import attach_file_handler, configure_logger, mask_sensitive, migrate_legacy_log
 from system.power_manager import can_shutdown
 from system.scheduler import Scheduler
 from tasks.pipeline import run_pipeline, unload_ollama
 
-_LOG = configure_logger("record_med.controller")
+_LOG = configure_logger("recodoc.controller")
 
 
 class Controller:
     def __init__(self, config: AppConfig, config_path="config.json", db_path=None):
         self.config, self.config_path = config, Path(config_path)
-        self.db = Database(db_path or (Path(config.local_work_dir) / "record_med.sqlite3"))
-        self.log_file_path = self.db.path.parent / "record_med.log"
+        work_dir = Path(config.local_work_dir)
+        if db_path is None:
+            migrate_legacy_database(work_dir)
+            db_path = work_dir / "recodoc.sqlite3"
+        db_resolved = Path(db_path)
+        migrate_legacy_log(db_resolved.parent)
+        self.db = Database(db_resolved)
+        self.log_file_path = self.db.path.parent / "recodoc.log"
         attach_file_handler(_LOG, self.log_file_path)
         self.scheduler = Scheduler(config.schedule, config.timezone)
         self.process = None
@@ -87,7 +94,13 @@ class Controller:
             raise ValueError("모델 이름이 비어 있습니다.")
         self.config.ollama_model = cleaned
         save_config(self.config, self.config_path)
-        _LOG.info("Active Ollama model updated: %s", cleaned)
+        _LOG.info("Active summary model updated: %s", cleaned)
+
+    def set_summary_endpoint(self, endpoint: str) -> None:
+        cleaned = validate_ollama_endpoint(endpoint)
+        self.config.summary_endpoint = cleaned
+        save_config(self.config, self.config_path)
+        _LOG.info("Local summary endpoint updated: %s", cleaned)
 
     def open_output_dir(self, *, opener=None) -> Path:
         resolved = validate_save_dir(self.config.output_save_dir, create=True)
@@ -176,7 +189,7 @@ class Controller:
                 "session_id": self.session_id,
                 "db_path": str(self.db.path),
             },
-            name="record-med-recorder",
+            name="recodoc-recorder",
         )
         self.process.start()
         _LOG.info("Recording started: session=%s scheduled=%s", self.session_id, scheduled)
@@ -257,7 +270,11 @@ class Controller:
                 self.pipeline_stop_event,
             ),
             kwargs={
+                "model_name": self.config.stt_model,
+                "compute_type": self.config.stt_compute_type,
+                "stt_initial_prompt": self.config.stt_initial_prompt,
                 "ollama_model": self.config.ollama_model,
+                "ollama_endpoint": self.config.summary_endpoint,
                 "ai_summary_enabled": self.config.ai_summary_enabled,
                 "transcript_gap_seconds": self.config.transcript_gap_seconds,
             },
@@ -354,12 +371,17 @@ class Controller:
     def _safe_unload_ollama(self) -> None:
         try:
             model = getattr(self.config, "ollama_model", None)
-            if model:
+            endpoint = getattr(self.config, "summary_endpoint", None)
+            if model and endpoint:
+                unload_ollama(model=model, endpoint=endpoint)
+            elif model:
                 unload_ollama(model=model)
+            elif endpoint:
+                unload_ollama(endpoint=endpoint)
             else:
                 unload_ollama()
         except Exception as exc:
-            _LOG.warning("Ollama unload failed: %s", mask_sensitive(exc))
+            _LOG.warning("Local LLM unload failed: %s", mask_sensitive(exc))
 
     def close(self) -> None:
         self.stop_recording()

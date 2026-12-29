@@ -34,7 +34,7 @@ class PrivacyFilter(logging.Filter):
         return True
 
 
-def configure_logger(name: str = "record_med", level: int = logging.INFO) -> logging.Logger:
+def configure_logger(name: str = "recodoc", level: int = logging.INFO) -> logging.Logger:
     logger = logging.getLogger(name)
     logger.setLevel(level)
     if not logger.handlers:
@@ -42,6 +42,27 @@ def configure_logger(name: str = "record_med", level: int = logging.INFO) -> log
         handler.addFilter(PrivacyFilter())
         logger.addHandler(handler)
     return logger
+
+
+def migrate_legacy_log(
+    log_dir: str | Path,
+    *,
+    legacy_name: str = "record_med.log",
+    new_name: str = "recodoc.log",
+) -> Path | None:
+    """Rename a pre-rename log file once so existing history stays visible."""
+    base = Path(log_dir)
+    legacy = base / legacy_name
+    target = base / new_name
+    if not legacy.is_file() or target.exists():
+        return None
+    legacy.replace(target)
+    for index in range(1, 4):
+        old_backup = base / f"{legacy_name}.{index}"
+        new_backup = base / f"{new_name}.{index}"
+        if old_backup.is_file() and not new_backup.exists():
+            old_backup.replace(new_backup)
+    return target
 
 
 def attach_file_handler(

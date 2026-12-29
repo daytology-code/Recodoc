@@ -40,8 +40,28 @@ CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
 """
 
 
+def migrate_legacy_database(
+    directory: str | Path,
+    *,
+    legacy_name: str = "record_med.sqlite3",
+    new_name: str = "recodoc.sqlite3",
+) -> Path | None:
+    """Move a pre-rename Recodoc database (and WAL/SHM sidecars) to its new filename."""
+    base = Path(directory)
+    legacy = base / legacy_name
+    target = base / new_name
+    if not legacy.is_file() or target.exists():
+        return None
+    legacy.replace(target)
+    for suffix in ("-wal", "-shm"):
+        sidecar = base / f"{legacy_name}{suffix}"
+        if sidecar.exists():
+            sidecar.replace(base / f"{new_name}{suffix}")
+    return target
+
+
 class Database:
-    def __init__(self, path: str | Path = "./work/record_med.sqlite3") -> None:
+    def __init__(self, path: str | Path = "./work/recodoc.sqlite3") -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(self.path, timeout=30)

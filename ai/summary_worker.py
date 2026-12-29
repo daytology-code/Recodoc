@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import json
+import re
 from urllib.parse import urlparse
 import urllib.request
 
+from system.config import DEFAULT_OLLAMA_MODEL, DEFAULT_SUMMARY_ENDPOINT, is_allowed_ai_host
 from system.logger import mask_sensitive
 
 SECTIONS = (
@@ -12,16 +14,62 @@ SECTIONS = (
     "A (Assessment · 평가 및 추정 진단)",
     "P (Plan · 처치, 처방 및 추후 계획)",
 )
-_ALLOWED_OLLAMA_HOSTS = {"127.0.0.1", "localhost", "::1"}
+# Qwen 3/3.5/4 and Gemma 4 can emit long reasoning traces; for SOAP summaries we
+# always ask for thinking OFF so small clinic PCs answer in seconds, not minutes.
+_THINKING_MODEL_PATTERN = re.compile(
+    r"(?:qwen[34](?:\.\d+)?|gemma4|deepseek-r1|exaone4|magistral)", re.IGNORECASE
+)
+_SUMMARY_START_MARKER = "[화자 구분 대화 정리]"
 
 
 def validate_ollama_endpoint(endpoint: str) -> str:
-    parsed = urlparse(endpoint)
+    cleaned = str(endpoint).strip()
+    parsed = urlparse(cleaned)
     if parsed.scheme not in ("http", "https"):
-        raise ValueError(f"Unsupported Ollama endpoint scheme: {parsed.scheme!r}")
-    if (parsed.hostname or "").lower() not in _ALLOWED_OLLAMA_HOSTS:
-        raise ValueError(f"Ollama endpoint must target localhost only: {parsed.hostname!r}")
-    return endpoint
+        raise ValueError(f"Unsupported local AI endpoint scheme: {parsed.scheme!r}")
+    if not is_allowed_ai_host(parsed.hostname):
+        raise ValueError(
+            f"Local AI endpoint must target localhost or a Tailscale private address: {parsed.hostname!r}"
+        )
+    if parsed.username or parsed.password:
+        raise ValueError("Local AI endpoint must not embed credentials")
+    _ = parsed.port  # raises ValueError on a malformed port
+    return cleaned
+
+
+def is_openai_compatible_endpoint(endpoint: str) -> bool:
+    """True when the endpoint speaks the OpenAI /v1/chat/completions protocol."""
+    path = urlparse(str(endpoint).strip()).path.rstrip("/").lower()
+    return path.endswith("/v1") or path.endswith("/chat/completions")
+
+
+def is_default_ollama_endpoint(endpoint: str) -> bool:
+    """True only for the stock Ollama daemon address (127.0.0.1:11434)."""
+    try:
+        parsed = urlparse(str(endpoint).strip())
+        host = (parsed.hostname or "").lower()
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    except ValueError:
+        return False
+    return host in ("127.0.0.1", "localhost") and port == 11434
+
+
+def supports_thinking_toggle(model: str) -> bool:
+    return bool(_THINKING_MODEL_PATTERN.search(str(model or "")))
+
+
+def clean_summary_text(text: str) -> str:
+    """Drop leaked chain-of-thought preamble emitted before the structured SOAP summary.
+
+    Some servers/templates (e.g. Qwen 4 through a raw llama.cpp ChatML template) ignore
+    ``enable_thinking=false`` and prepend English reasoning to ``message.content``.
+    Keeping only the section starting at ``[화자 구분 대화 정리]`` removes that noise.
+    """
+    cleaned = str(text or "").strip()
+    marker_index = cleaned.find(_SUMMARY_START_MARKER)
+    if marker_index > 0:
+        return cleaned[marker_index:].lstrip()
+    return cleaned
 
 
 def build_summary_prompt(transcript: str) -> str:
@@ -46,24 +94,70 @@ def build_summary_prompt(transcript: str) -> str:
 def ollama_payload(model: str, prompt: str, *, num_ctx: int = 16384) -> dict:
     if num_ctx < 16384:
         raise ValueError("num_ctx must be at least 16384")
-    return {"model": model, "prompt": prompt, "stream": False,
-            "options": {"num_ctx": num_ctx, "temperature": 0}, "keep_alive": "0"}
+    payload = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False,
+        "options": {"num_ctx": num_ctx, "temperature": 0, "num_predict": 1600},
+        "keep_alive": "0",
+    }
+    if supports_thinking_toggle(model):
+        payload["think"] = False
+    return payload
 
 
-def summarize(transcript: str, *, model: str = "qwen2.5:7b-instruct-q4_K_M",
-              endpoint: str = "http://127.0.0.1:11434/api/generate", num_ctx: int = 16384,
+def openai_chat_payload(model: str, prompt: str, *, max_tokens: int = 1600) -> dict:
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0,
+        "stream": False,
+        "max_tokens": max_tokens,
+    }
+    if supports_thinking_toggle(model):
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    return payload
+
+
+def openai_chat_url(endpoint: str) -> str:
+    cleaned = validate_ollama_endpoint(endpoint).rstrip("/")
+    if cleaned.lower().endswith("/chat/completions"):
+        return cleaned
+    return cleaned + "/chat/completions"
+
+
+def summarize(transcript: str, *, model: str = DEFAULT_OLLAMA_MODEL,
+              endpoint: str = DEFAULT_SUMMARY_ENDPOINT, num_ctx: int = 16384,
               timeout: int = 600, opener=urllib.request.urlopen) -> str:
     safe_endpoint = validate_ollama_endpoint(endpoint)
-    if opener is urllib.request.urlopen:
+    prompt = build_summary_prompt(transcript)
+
+    if is_openai_compatible_endpoint(safe_endpoint):
+        url = openai_chat_url(safe_endpoint)
+        payload = openai_chat_payload(model, prompt)
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with opener(request, timeout=timeout) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        try:
+            return clean_summary_text(result["choices"][0]["message"]["content"])
+        except (KeyError, IndexError, TypeError) as exc:
+            raise RuntimeError("로컬 추론 서버 응답 형식을 해석할 수 없습니다.") from exc
+
+    if opener is urllib.request.urlopen and is_default_ollama_endpoint(safe_endpoint):
         from app.launcher import ensure_ollama_running
         ensure_ollama_running(wait_seconds=15.0)
-    payload = ollama_payload(model, build_summary_prompt(transcript), num_ctx=num_ctx)
+    payload = ollama_payload(model, prompt, num_ctx=num_ctx)
     request = urllib.request.Request(safe_endpoint, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                                      headers={"Content-Type": "application/json"}, method="POST")
     try:
         with opener(request, timeout=timeout) as response:
             result = json.loads(response.read().decode("utf-8"))
-            return result["response"]
+            return clean_summary_text(result["response"])
     finally:
         # Explicit unload even if the generation request failed partway through.
         unload = {"model": model, "keep_alive": 0}
@@ -76,7 +170,9 @@ def summarize(transcript: str, *, model: str = "qwen2.5:7b-instruct-q4_K_M",
             pass
 
 
-def summary_process(session_id: str, transcript: str, event_queue, *, model: str = "qwen2.5:7b-instruct-q4_K_M", endpoint: str = "http://127.0.0.1:11434/api/generate") -> None:
+def summary_process(session_id: str, transcript: str, event_queue, *,
+                    model: str = DEFAULT_OLLAMA_MODEL,
+                    endpoint: str = DEFAULT_SUMMARY_ENDPOINT) -> None:
     try:
         text = summarize(transcript, model=model, endpoint=endpoint)
         event_queue.put({"type": "summary_complete", "session_id": session_id, "text": text})

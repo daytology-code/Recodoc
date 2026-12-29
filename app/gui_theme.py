@@ -205,6 +205,35 @@ def build_stylesheet() -> str:
         font-size: 11px;
     }}
 
+    /* Inline info & warning banners (AI model tab) */
+    QFrame#InfoBanner {{
+        background-color: rgba(100, 127, 168, 0.08);
+        border: 1px solid rgba(100, 127, 168, 0.24);
+        border-radius: 8px;
+    }}
+    QLabel#InfoText {{
+        color: #3D5478;
+        font-size: 11px;
+        font-weight: 500;
+    }}
+    QFrame#WarnBanner {{
+        background-color: {t["warning_soft"]};
+        border: 1px solid rgba(178, 122, 50, 0.38);
+        border-radius: 8px;
+    }}
+    QLabel#WarnText {{
+        color: {t["warning_ink"]};
+        font-size: 11px;
+        font-weight: 600;
+    }}
+    QToolTip {{
+        background-color: {t["surface"]};
+        color: {t["text_primary"]};
+        border: 1px solid {t["border_strong"]};
+        padding: 5px 7px;
+        font-size: 11px;
+    }}
+
     /* Buttons (mirrors web .btn-primary / .btn-secondary) */
     QPushButton#PrimaryBtn {{
         background-color: {t["text_primary"]};

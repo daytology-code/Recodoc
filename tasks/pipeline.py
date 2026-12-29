@@ -10,22 +10,32 @@ from datetime import datetime
 
 from ai.segmenter import split_patients
 from ai.stt_worker import start_stt_process
-from ai.summary_worker import summarize, validate_ollama_endpoint
+from ai.summary_worker import is_openai_compatible_endpoint, summarize, validate_ollama_endpoint
 from ai.timeline import concatenate_wav_segments, wav_duration
 from ai.transcript_formatter import detect_silence_intervals, format_transcript_with_timestamps
 from app.launcher import ensure_runtime_path
 from recording.encoder import encode_opus
 from recording.recovery import recover_wav
 from storage.output_storage import cleanup_local_wavs, transfer_session, verify_session
+from system.config import (
+    DEFAULT_OLLAMA_MODEL,
+    DEFAULT_STT_COMPUTE_TYPE,
+    DEFAULT_STT_INITIAL_PROMPT,
+    DEFAULT_STT_MODEL,
+    DEFAULT_SUMMARY_ENDPOINT,
+)
 from system.database import Database
 from system.logger import attach_file_handler, configure_logger, mask_sensitive
 from .task_manager import TaskContext, TaskManager
 
-_LOG = configure_logger("record_med.pipeline")
+_LOG = configure_logger("recodoc.pipeline")
 
 
-def unload_ollama(endpoint: str = "http://127.0.0.1:11434/api/generate", model: str = "qwen2.5:7b-instruct-q4_K_M") -> None:
+def unload_ollama(endpoint: str = DEFAULT_SUMMARY_ENDPOINT, model: str = DEFAULT_OLLAMA_MODEL) -> None:
     safe_endpoint = validate_ollama_endpoint(endpoint)
+    if is_openai_compatible_endpoint(safe_endpoint):
+        # OpenAI-compatible local servers keep the model resident; nothing to unload.
+        return
     request = urllib.request.Request(safe_endpoint, data=json.dumps({"model": model, "keep_alive": 0}).encode(),
                                      headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(request, timeout=10):
@@ -33,16 +43,17 @@ def unload_ollama(endpoint: str = "http://127.0.0.1:11434/api/generate", model: 
 
 
 def run_pipeline(session_id: str, session_dir: str, db_path: str, output_dir: str, event_queue,
-                 stop_event, *, model_name: str = "large-v3", device: str = "cuda",
-                 compute_type: str = "float16", ollama_model: str = "qwen2.5:7b-instruct-q4_K_M",
-                 ollama_endpoint: str = "http://127.0.0.1:11434/api/generate",
+                 stop_event, *, model_name: str = DEFAULT_STT_MODEL, device: str = "cuda",
+                 compute_type: str = DEFAULT_STT_COMPUTE_TYPE, ollama_model: str = DEFAULT_OLLAMA_MODEL,
+                 ollama_endpoint: str = DEFAULT_SUMMARY_ENDPOINT,
+                 stt_initial_prompt: str = DEFAULT_STT_INITIAL_PROMPT,
                  ai_summary_enabled: bool = False,
                  transcript_gap_seconds: float = 15.0) -> None:
     """Run the durable session pipeline in order, reporting stage changes to the UI."""
     ensure_runtime_path()
     folder = Path(session_dir)
     db = Database(db_path)
-    attach_file_handler(_LOG, Path(db_path).parent / "record_med.log")
+    attach_file_handler(_LOG, Path(db_path).parent / "recodoc.log")
     context = TaskContext(session_id, {"session_dir": folder, "output_dir": Path(output_dir)})
 
     def stage(name, function):
@@ -71,7 +82,8 @@ def run_pipeline(session_id: str, session_dir: str, db_path: str, output_dir: st
         timeline = concatenate_wav_segments(ctx.values["wav_files"], ctx.values["session_dir"] / "timeline.wav")
         child_events = mp.Queue()
         process = start_stt_process(session_id, str(timeline), db_path, child_events, stop_event,
-                                    model_name=model_name, device=device, compute_type=compute_type)
+                                    model_name=model_name, device=device, compute_type=compute_type,
+                                    initial_prompt=stt_initial_prompt or DEFAULT_STT_INITIAL_PROMPT)
         last_stt_error = ""
         try:
             while process.is_alive():

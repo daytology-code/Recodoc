@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import hashlib
+import hmac
 import json
 from pathlib import Path
+import string
 import subprocess
 import tempfile
 from urllib.parse import urlparse
@@ -11,14 +13,26 @@ import urllib.request
 
 from domain.updater import APP_VERSION, ReleaseInfo, is_newer_version
 
+_MAX_MANIFEST_BYTES = 256 * 1024
+
 
 def _validate_update_url(url: str) -> str:
-    parsed = urlparse(url.strip())
+    cleaned = url.strip()
+    parsed = urlparse(cleaned)
+    if parsed.username or parsed.password:
+        raise ValueError("Update URL must not embed credentials")
     if parsed.scheme == "https":
-        return url.strip()
+        return cleaned
     if parsed.scheme == "http" and (parsed.hostname or "").lower() in ("127.0.0.1", "localhost"):
-        return url.strip()
+        return cleaned
     raise ValueError(f"Update URL must use HTTPS: {url!r}")
+
+
+def _validate_sha256(value: str) -> str:
+    digest = value.strip().lower()
+    if len(digest) != 64 or any(ch not in string.hexdigits for ch in digest):
+        raise ValueError("Invalid SHA-256 checksum in update manifest")
+    return digest
 
 
 def check_for_update(
@@ -32,14 +46,17 @@ def check_for_update(
     safe_url = _validate_update_url(manifest_url)
     req = urllib.request.Request(safe_url, headers={"User-Agent": f"Recodoc/{current_version}"})
     with opener(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+        final_url = resp.geturl() if hasattr(resp, "geturl") else safe_url
+        _validate_update_url(final_url)
+        raw = resp.read(_MAX_MANIFEST_BYTES + 1)
+    if len(raw) > _MAX_MANIFEST_BYTES:
+        raise ValueError("Update manifest is too large")
+    data = json.loads(raw.decode("utf-8"))
     latest_ver = str(data.get("version", "")).strip()
     if not latest_ver or not is_newer_version(current_version, latest_ver):
         return None
     download_url = _validate_update_url(str(data.get("download_url", "")))
-    sha256 = str(data.get("sha256", "")).strip().lower()
-    if len(sha256) != 64:
-        raise ValueError("Invalid SHA-256 checksum in update manifest")
+    sha256 = _validate_sha256(str(data.get("sha256", "")))
     return ReleaseInfo(
         version=latest_ver,
         released_at=str(data.get("released_at", "")),
@@ -60,6 +77,7 @@ def download_and_verify_installer(
 ) -> Path:
     """Download installer to a temporary path, emit % progress, and verify SHA-256."""
     safe_url = _validate_update_url(release.download_url)
+    expected_sha256 = _validate_sha256(release.sha256)
     target_dir = Path(dest_dir) if dest_dir is not None else Path(tempfile.gettempdir())
     target_dir.mkdir(parents=True, exist_ok=True)
     final_path = target_dir / f"Recodoc_Setup_v{release.version}.exe"
@@ -72,6 +90,8 @@ def download_and_verify_installer(
 
     try:
         with opener(req, timeout=timeout) as resp:
+            final_url = resp.geturl() if hasattr(resp, "geturl") else safe_url
+            _validate_update_url(final_url)
             total = int(resp.headers.get("Content-Length") or 0)
             downloaded = 0
             with tmp_path.open("wb") as fh:
@@ -84,7 +104,7 @@ def download_and_verify_installer(
                         on_progress(pct, f"v{release.version} 다운로드 중... {pct}% ({downloaded / 1048576:.1f} MB)")
 
         actual = digest.hexdigest().lower()
-        if actual != release.sha256.lower():
+        if not hmac.compare_digest(actual, expected_sha256):
             tmp_path.unlink(missing_ok=True)
             raise ValueError("설치 파일 무결성(SHA-256) 검증에 실패했습니다.")
 

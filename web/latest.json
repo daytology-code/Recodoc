@@ -1,8 +1,8 @@
 ﻿{
-    "version":  "1.2.9",
-    "released_at":  "2026-12-11",
-    "size_mb":  78.62,
-    "download_url":  "https://github.com/daytology-code/Recodoc/releases/download/v1.2.9/Recodoc_Setup_v1.2.9.exe",
-    "sha256":  "45db7ff70e06bdb17fe363b391896d6b5e8db710daedfb1bfe68de381db4400d",
-    "notes":  "PC 사양(GPU/VRAM·RAM·CPU) 자동 감지 및 맞춤 로컬 AI 모델 원클릭 추천 설치, 웹 100% 완전 무료·사양별 모델 선택 반영"
+    "version":  "1.3.1",
+    "released_at":  "2026-12-21",
+    "size_mb":  78.63,
+    "download_url":  "https://github.com/daytology-code/Recodoc/releases/download/v1.3.1/Recodoc_Setup_v1.3.1.exe",
+    "sha256":  "3cb58acc0646ac0c9d89b413f1b5af9d05c22bbd8a4102a3673fcbbd8ffb1c85",
+    "notes":  "보안·모델·디자인 릴리스: 비상업 모델(EXAONE) 추천 목록 제외 및 Apache-2.0 중심 상업 안전 카탈로그(Qwen 3.5 2B/4B/9B · Gemma 4 E4B), Whisper large-v3-turbo 전사, 로컬 OpenAI 호환 서버 및 Tailscale 원격 Qwen4 서버 지원, 업데이트·자격증명·엔드포인트 검증 강화, 라이트 테마 UI 정리"
 }

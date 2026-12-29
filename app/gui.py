@@ -686,8 +686,8 @@ class RecordMedWindow(QMainWindow):
         ai_row = QFrame()
         ai_row.setObjectName("ScheduleRow")
         ai_row.setToolTip(
-            "100% 로컬 Ollama LLM으로 의사/환자 화자 구분 및 SOAP 요약을 무료로 생성합니다.\n"
-            "좌측 'AI 요약 · 모델' 탭에서 PC 사양에 맞는 모델을 선택해 다운로드할 수 있습니다."
+            "100% 로컬 LLM(Ollama 또는 OpenAI 호환 로컬 서버)으로 의사/환자 화자 구분 및 SOAP 요약을 무료로 생성합니다.\n"
+            "좌측 'AI 요약 · 모델' 탭에서 PC 사양에 맞는 모델을 추천·설치하고 로컬 서버 주소를 바꿀 수 있습니다."
         )
         ai_layout = QHBoxLayout(ai_row)
         ai_layout.setContentsMargins(12, 7, 10, 7)
@@ -949,9 +949,13 @@ class RecordMedWindow(QMainWindow):
         encoder_ok = importlib.util.find_spec("av") is not None
         self.sb_encoder.setText("오디오 인코더: 내장(Opus)" if encoder_ok else "오디오 인코더: 미감지")
         if self.config.ai_summary_enabled:
-            self.sb_ai.setText(f"Recodoc v{APP_VERSION} · 로컬 AI 요약 ({self.config.ollama_model}) · faster-whisper")
+            self.sb_ai.setText(
+                f"Recodoc v{APP_VERSION} · 로컬 AI 요약 ({self.config.ollama_model}) · {self.config.stt_model}"
+            )
         else:
-            self.sb_ai.setText(f"Recodoc v{APP_VERSION} · 로컬 전사 전용 (faster-whisper) · 로컬 AI 요약 꺼짐")
+            self.sb_ai.setText(
+                f"Recodoc v{APP_VERSION} · 로컬 전사 전용 ({self.config.stt_model}) · 로컬 AI 요약 꺼짐"
+            )
         sched = self.config.schedule
         if sched.enabled:
             self.sb_next.setText(f"자동 스케줄 활성 (월~금 {sched.am_start}–{sched.am_end} / {sched.pm_start}–{sched.pm_end})")

@@ -11,7 +11,7 @@ def validate_save_dir(path: str | Path, *, create: bool = True) -> Path:
     if not destination.is_dir():
         raise NotADirectoryError(f"Save path is not a directory: {destination}")
     try:
-        fd, probe = tempfile.mkstemp(prefix=".record_med_write_test_", dir=destination)
+        fd, probe = tempfile.mkstemp(prefix=".recodoc_write_test_", dir=destination)
         os.close(fd)
         os.unlink(probe)
     except OSError as exc:

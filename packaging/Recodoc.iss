@@ -1,4 +1,4 @@
-﻿[Setup]
+[Setup]
 AppId={{8F6E2A14-4C9B-4B73-A9D2-7E5C1B09F341}
 AppName=Recodoc
 AppVersion=1.3.2
@@ -193,6 +193,7 @@ begin
     end;
   end;
 end;
+
 
 
 
